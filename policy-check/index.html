@@ -3,88 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Responsible-Financing-Check: Erste Group Policy v5.0</title>
+<title>Responsible-Financing-Check · Prototyp</title>
+<link rel="stylesheet" href="../shared/theme.css">
 <style>
-  :root {
-    color-scheme: light;
-    --page: #f9f9f9; --surface: #ffffff; --text: #191919; --muted: #666666; --grid: #e7e7e7; --border: rgba(11,11,11,0.10);
-    --accent: #1b64be; --ok: #006c10; --ok-bg: #e6f4e8; --cond: #8a5a00; --cond-bg: #fff4d6;
-    --ne: #b4481b; --ne-bg: #fde9df; --ex: #b22a2b; --ex-bg: #fbe3e3; --out: #555; --out-bg: #eeeeee; --info-bg: #eef4fc;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { color-scheme: dark; --page: #0b0b0b; --surface: #191919; --text: #efefef; --muted: #9c9c9c; --grid: #303030; --border: rgba(255,255,255,0.10);
-      --accent: #6aabf1; --ok: #53c556; --ok-bg: #14301a; --cond: #fbb315; --cond-bg: #3a2d0c; --ne: #f18a59; --ne-bg: #3c2218;
-      --ex: #eb6263; --ex-bg: #3d1a1a; --out: #bbb; --out-bg: #2a2a2a; --info-bg: #15243a; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
-  h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 0 0 10px; } h3 { font-size: 14px; margin: 14px 0 6px; }
-  .sub { color: var(--muted); margin: 0 0 18px; max-width: 90ch; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-  .layout { display: grid; grid-template-columns: 420px 1fr; gap: 16px; align-items: start; }
-  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-  .cases { display: flex; flex-wrap: wrap; gap: 6px; }
-  .cases button, button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-align: left; }
-  .cases button.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  fieldset { border: 1px solid var(--grid); border-radius: 10px; margin: 0 0 10px; padding: 8px 12px 10px; }
-  legend { font-weight: 650; padding: 0 4px; }
-  details > summary { cursor: pointer; font-weight: 650; padding: 4px 0; }
-  .f { display: grid; grid-template-columns: 1fr 140px; gap: 8px; align-items: center; padding: 3px 0; }
-  .f.cb { grid-template-columns: 20px 1fr; }
-  .f label { font-size: 13px; }
-  input[type=number], input[type=text], select { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); width: 100%; }
-  .verdict { border-radius: 10px; padding: 14px 16px; font-size: 18px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
-  .verdict .icon { font-size: 22px; }
-  .lv-OK { background: var(--ok-bg); color: var(--ok); } .lv-COND { background: var(--cond-bg); color: var(--cond); }
-  .lv-NE { background: var(--ne-bg); color: var(--ne); } .lv-EX { background: var(--ex-bg); color: var(--ex); } .lv-OUT { background: var(--out-bg); color: var(--out); }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
-  .tag { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 12px; font-weight: 650; white-space: nowrap; }
-  .sec { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
-  ul.ev { margin: 6px 0 0; padding-left: 18px; } ul.ev li { margin: 2px 0; }
-  .interp { background: var(--info-bg); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
-  .interp b { display: block; }
-  .meta { color: var(--muted); font-size: 12px; margin-top: 12px; }
-  .matrix td:first-child { width: 46%; }
-  footer { color: var(--muted); font-size: 12px; margin-top: 20px; max-width: 100ch; }
+  .picker { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picker button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; text-align: left; }
+  .picker button:hover { border-color: var(--brand); color: var(--brand); }
+  .picker button.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .layout { display: grid; grid-template-columns: 440px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+  .sticky { position: sticky; top: 16px; }
+  @media (max-width: 960px) { .sticky { position: static; } }
+
+  /* Formular */
+  .sec-block { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .sec-block > summary { list-style: none; cursor: pointer; padding: 11px 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .sec-block > summary::-webkit-details-marker { display: none; }
+  .sec-block > summary::before { content: "›"; color: var(--brand); font-size: 18px; line-height: 1; transition: transform .15s; width: 10px; }
+  .sec-block[open] > summary::before { transform: rotate(90deg); }
+  .sec-block .badge { margin-left: auto; background: var(--brand-soft); color: var(--brand); border-radius: 999px; font-size: 12px; padding: 1px 9px; font-weight: 700; }
+  .sec-block .badge:empty { display: none; }
+  .fields { padding: 2px 14px 12px; }
+  .f { display: grid; grid-template-columns: 1fr 150px; gap: 10px; align-items: center; padding: 4px 0; }
+  .f.cb { grid-template-columns: 18px 1fr; gap: 10px; }
+  .f label { font-size: 14px; }
+
+  /* Ergebnis */
+  .verdict { border-radius: 14px; padding: 18px 20px; display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center; }
+  .verdict .icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 800; background: rgba(255,255,255,.75); }
+  .verdict .v-title { font-size: 20px; font-weight: 800; line-height: 1.25; }
+  .verdict .v-sub { font-size: 14px; margin-top: 2px; opacity: .9; color: var(--text); }
+  .counts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .next { margin-top: 14px; }
+  .next b { display: block; margin-bottom: 2px; }
+  .actions { margin-top: 14px; }
+  .chapter { margin-top: 18px; }
+  .chapter h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  .finding { display: grid; grid-template-columns: 150px 70px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; align-items: start; }
+  .finding .sec { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 2px; }
+  @media (max-width: 560px) { .finding { grid-template-columns: 1fr; gap: 4px; } }
+  .progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 6px 0 10px; }
+  .progress i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .2s; }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 6px 0; font-size: 14px; border-top: 1px solid var(--line); }
+  .checklist li.done span { color: var(--muted); text-decoration: line-through; }
+  .interp { background: var(--info-bg); border-radius: 10px; padding: 11px 14px; margin-top: 8px; font-size: 14px; }
+  .interp b { display: block; margin-bottom: 2px; }
+  .scope { margin: 6px 0 0; padding-left: 18px; font-size: 14px; } .scope li { margin: 2px 0; }
+  .meta { color: var(--muted); font-size: 12.5px; margin-top: 16px; }
+
+  /* Richtlinie im Test */
+  .dist { display: flex; height: 34px; gap: 2px; margin: 6px 0 8px; }
+  .dist div { display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .dist div:first-child { border-radius: 6px 0 0 6px; } .dist div:last-child { border-radius: 0 6px 6px 0; }
+  .terms td:first-child { white-space: nowrap; color: var(--muted); }
+  ol.formal li { margin: 6px 0; max-width: 100ch; }
+  .levels td:first-child { width: 190px; }
 </style>
 </head>
 <body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small>Prototypen</small></a>
+    <nav class="nav">
+      <a href="../">Übersicht</a>
+      <a href="./" aria-current="page">Policy-Check</a>
+      <a href="../pcaf-demo/">PCAF-Rechner</a>
+    </nav>
+  </div>
+</header>
+<section class="hero no-print">
+  <div class="hero-in">
+    <div class="eyebrow">Prototyp · Group Responsible Financing Policy v5.0</div>
+    <h1>Responsible-Financing-Check</h1>
+    <p>Prüft einen Kunden oder eine Finanzierung gegen die öffentliche Group Responsible Financing Policy der Erste Group (gültig ab 1.12.2025). Jeder Befund nennt den Abschnitt der Richtlinie. Wo die Richtlinie unbestimmt ist, meldet der Check <strong>Auslegungsbedarf</strong>, statt eine Entscheidung vorzutäuschen.</p>
+    <div class="chips"><span class="chip">Regelbasiert und nachvollziehbar</span><span class="chip">13 Testfälle</span><span class="chip">Nachweis-Checkliste</span><span class="chip">Läuft lokal im Browser</span></div>
+  </div>
+</section>
+
 <main>
-  <h1>Responsible-Financing-Check</h1>
-  <p class="sub">Prüft einen Kunden oder eine Finanzierung gegen die öffentliche <em>Group Responsible Financing Policy</em> der Erste Group (Version 5.0, gültig ab 1.12.2025). Jeder Befund nennt den Abschnitt der Richtlinie. Wo die Richtlinie unbestimmt ist, meldet der Check <strong>Auslegungsbedarf</strong> statt eine Entscheidung vorzutäuschen.</p>
+  <div class="tabs no-print" role="tablist">
+    <button role="tab" data-tab="check" aria-selected="true">Einzelprüfung</button>
+    <button role="tab" data-tab="test" aria-selected="false">Richtlinie im Test</button>
+    <button role="tab" data-tab="method" aria-selected="false">Methodik</button>
+  </div>
 
-  <section class="card">
-    <h2>Testfälle aus der Richtlinie</h2>
-    <div class="cases" id="cases"></div>
-  </section>
+  <!-- ============ Einzelprüfung ============ -->
+  <div data-panel="check">
+    <section class="card no-print">
+      <div class="row"><h2 style="margin:0">Testfall laden</h2><span class="spacer"></span>
+        <button class="btn small ghost" id="btnReset">Leeren Fall beginnen</button></div>
+      <p class="sub" style="margin-top:4px">Fiktive Fälle, die je eine Regel oder eine Lücke der Richtlinie zeigen. Alle Felder lassen sich danach ändern.</p>
+      <div class="picker" id="cases"></div>
+    </section>
 
-  <div class="layout">
-    <section class="card" id="form"></section>
-    <section>
-      <div class="card" id="result"></div>
+    <div class="layout">
+      <section class="card no-print" id="formCard">
+        <h2>Fall erfassen</h2>
+        <div id="form"></div>
+      </section>
+      <section class="sticky">
+        <div class="card" id="result"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ Richtlinie im Test ============ -->
+  <div data-panel="test" hidden>
+    <div class="tiles" id="testTiles"></div>
+    <section class="card">
+      <h2>Ergebnis über alle Testfälle</h2>
+      <p class="sub">Alle Testfälle laufen durch den Check. Die Tabelle zeigt das Ergebnis und die Stellen, an denen die Richtlinie keine eindeutige Antwort gibt. Klick auf eine Zeile öffnet den Fall in der Einzelprüfung.</p>
+      <div class="dist" id="dist" role="img"></div>
+      <div class="row muted" id="distLegend" style="font-size:13px;margin-bottom:12px"></div>
+      <div class="tablewrap"><table id="matrix"></table></div>
+    </section>
+    <section class="card">
+      <h2>Wo die Richtlinie nachgeschärft werden könnte</h2>
+      <p class="sub">Unbestimmte Begriffe und Lücken, die der Check in den Testfällen gemeldet hat, nach Abschnitt sortiert.</p>
+      <div class="tablewrap"><table class="terms" id="terms"></table></div>
+    </section>
+    <section class="card">
+      <h2>Formale Befunde aus dem Lesen der Richtlinie</h2>
+      <ol class="formal">
+        <li><strong>Verweis ins Leere, 5.5:</strong> Die Verlängerung des Kohleausstiegs verweist viermal auf „Chapter 5.5.1 … Decision Grid for Extension Period“. Dieses Kapitel fehlt in der öffentlichen Fassung, im Text wie im Inhaltsverzeichnis.</li>
+        <li><strong>Falsche Querverweise:</strong> 3.1 verweist für die Eskalation auf Kapitel 3.3 (dort steht der Länderindex). 4.3.2 verweist auf „Chapter 3.4 – NFR-CI“, das es nicht gibt.</li>
+        <li><strong>Uneinheitliche Begriffe:</strong> „NFR-CI“ und „NFR-CPI“ für denselben Index (4.3).</li>
+        <li><strong>Abkürzungsfehler:</strong> „IFC – Industry Foundation Classes“ (Kap. 8). Gemeint ist die International Finance Corporation (IFC Performance Standards in 6.1 und 6.5).</li>
+        <li><strong>Widerspruch im Rüstungskapitel:</strong> Unter „Not eligible“ steht als Punkt iii, dass die Transaktion bei Compliance-Bedenken (AML, Sanktionen, Exportkontrolle) unter der Standard-Governance „may proceed“.</li>
+        <li><strong>Kohleausstieg ist eskalierbar:</strong> Alle Kohleregeln sind „Not eligible“ und keine „Exclusion criteria“. Der Ausstieg 2030/2035 kann damit formal per NFR-Entscheid übersteuert werden.</li>
+      </ol>
     </section>
   </div>
 
-  <section class="card">
-    <h2>Die Richtlinie im Check: Ergebnis über alle Testfälle</h2>
-    <p class="sub">Alle Testfälle wurden durch den Check gejagt. Die Tabelle zeigt das Ergebnis und, wo die Richtlinie keine eindeutige Antwort gibt, die Stelle, die nachgeschärft werden müsste.</p>
-    <table class="matrix" id="matrix"></table>
-    <h3>Formale Befunde aus dem Lesen der Richtlinie</h3>
-    <ul class="ev">
-      <li><strong>Verweis ins Leere, 5.5:</strong> Die Verlängerung des Kohleausstiegs verweist viermal auf „Chapter 5.5.1 … Decision Grid for Extension Period“ (einmal mit „below“). Dieses Kapitel fehlt in der öffentlichen Fassung, im Text wie im Inhaltsverzeichnis. Seite 18 endet nach den Förderkriterien.</li>
-      <li><strong>Falsche Querverweise:</strong> 3.1 verweist für die Eskalation auf Kapitel 3.3 (dort steht aber der Länderindex). 4.3.2 verweist auf „Chapter 3.4 – NFR-CI“, das es nicht gibt.</li>
-      <li><strong>Uneinheitliche Begriffe:</strong> „NFR-CI“ und „NFR-CPI“ für denselben Index (4.3).</li>
-      <li><strong>Abkürzungsfehler:</strong> „IFC – Industry Foundation Classes“ (Kap. 8). Gemeint ist die International Finance Corporation (IFC Performance Standards in 6.1 und 6.5).</li>
-      <li><strong>Widerspruch im Rüstungskapitel:</strong> Unter „Not eligible“ steht als Punkt iii, dass die Transaktion bei Compliance-Bedenken (AML, Sanktionen, Exportkontrolle) unter der Standard-Governance „may proceed“.</li>
-      <li><strong>Kohleausstieg ist eskalierbar:</strong> Alle Kohleregeln sind „Not eligible“ und keine „Exclusion criteria“. Der Ausstieg 2030/2035 kann damit formal per NFR-Entscheid übersteuert werden.</li>
-    </ul>
-  </section>
-
-  <footer>Eigenständiges Demo-Projekt auf Basis des öffentlich verfügbaren Dokuments „Group Responsible Financing Policy“ (EG_A_40017, Disclosure: Public, Version 5.0). Keine Anwendung der Erste Group und keine Rechtsberatung. Interne Werte (NFR-Country-Index, Score Card, Entscheidungsraster als Grafik) sind nicht öffentlich und werden hier als Eingaben behandelt. Alle Kundennamen sind erfunden.</footer>
+  <!-- ============ Methodik ============ -->
+  <div data-panel="method" hidden>
+    <section class="card">
+      <h2>Ergebnisstufen</h2>
+      <p class="sub">Die Stufen folgen der Unterscheidung in Abschnitt 3.1 und den Prozessschritten in 3.2 der Richtlinie. Bei mehreren Befunden bestimmt der strengste das Gesamtergebnis.</p>
+      <div class="tablewrap"><table class="levels" id="levels"></table></div>
+    </section>
+    <section class="card">
+      <h2>Wie der Check arbeitet</h2>
+      <ul>
+        <li><strong>Feste Regeln statt Modell:</strong> Jede Regel ist eine Bedingung im Code mit Verweis auf den Abschnitt der Richtlinie. Gleiche Eingaben führen immer zum gleichen Ergebnis. Das macht den Check prüfbar, auch für Revision und Aufsicht.</li>
+        <li><strong>Unbestimmte Begriffe werden sichtbar:</strong> Wo die Richtlinie Begriffe wie „credible transition plan“ oder „severe controversy“ nicht definiert, gibt der Check keine Scheinsicherheit, sondern meldet Auslegungsbedarf.</li>
+        <li><strong>Nachweise statt Häkchen:</strong> Für jede bedingte Freigabe listet der Check die Unterlagen, die vor der Entscheidung vorliegen müssen.</li>
+        <li><strong>Getestet:</strong> 20 automatische Tests sichern die Regeln und die Testfälle ab.</li>
+      </ul>
+      <h3>Nicht abgebildet</h3>
+      <p class="sub" style="margin:0">Interne Werte, die nicht öffentlich sind: NFR-Country-Index, Responsible Gaming Score Card, die Entscheidungsraster (nur als Grafik bzw. fehlend). Sie werden als Eingaben behandelt. Ebenfalls nicht abgebildet: Sanktionsprüfung, Kreditentscheidung und die interne Governance.</p>
+    </section>
+  </div>
 </main>
+
+<footer class="sitefoot">
+  <p>Eigenständiges Demo-Projekt auf Basis des öffentlich verfügbaren Dokuments „Group Responsible Financing Policy“ (EG_A_40017, Disclosure: Public, Version 5.0). Nicht mit der Erste Group verbunden, keine Anwendung der Erste Group und keine Rechtsberatung. Alle Kundennamen sind erfunden.</p>
+</footer>
+<div class="toast" id="toast"></div>
 
 <script src="policy-engine.js"></script>
 <script>
@@ -93,8 +169,20 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ICON = { OK: "✓", COND: "!", NE: "↑", EX: "✕", OUT: "–" };
   const SHORT = { OK: "Konform", COND: "Mit Nachweisen", NE: "Eskalation", EX: "Ausgeschlossen", OUT: "Nicht im Scope" };
+  const ORDER = ["EX", "NE", "COND", "OK", "OUT"];
+  let current = null, currentTitle = "", checked = new Set();
 
-  // Formular-Spezifikation: [feld, label, typ, optionen]
+  const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); };
+  const tag = (level) => `<span class="tag lv-${level}">${ICON[level]} ${SHORT[level]}</span>`;
+
+  // ---------- Tabs ----------
+  function showTab(name) {
+    document.querySelectorAll("[role=tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+    document.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== name));
+  }
+  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[role=tab]"); if (b) showTab(b.dataset.tab); });
+
+  // ---------- Formular ----------
   const FORM = [
     ["Geschäft", true, [
       ["kunde", "Kunde", "text"],
@@ -153,21 +241,23 @@
       ["kontroverse", "Schwere Kontroverse", "cb"], ["kundengelder", "Hält Kundengelder über Minimum", "cb"],
     ]],
   ];
+  const NULLABLE = new Set(["nfr_ci", "scorecard", "laufzeit_bis"]);
 
   function renderForm() {
-    $("form").innerHTML = "<h2>Fall erfassen</h2>" + FORM.map(([title, open, fields]) =>
-      `<details ${open ? "open" : ""}><summary>${title}</summary><fieldset>` + fields.map(([k, label, type, opts]) => {
+    $("form").innerHTML = FORM.map(([title, open, fields], i) =>
+      `<details class="sec-block" data-sec="${i}" ${open ? "open" : ""}><summary>${esc(title)}<span class="badge"></span></summary><div class="fields">` +
+      fields.map(([k, label, type, opts]) => {
         const id = "f_" + k;
-        if (type === "cb") return `<div class="f cb"><input type="checkbox" id="${id}" data-k="${k}"><label for="${id}">${label}</label></div>`;
-        if (type === "select") return `<div class="f"><label for="${id}">${label}</label><select id="${id}" data-k="${k}">${Object.entries(opts).map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></div>`;
-        return `<div class="f"><label for="${id}">${label}</label><input type="${type}" id="${id}" data-k="${k}" ${type === "number" ? 'step="any"' : ""}></div>`;
-      }).join("") + "</fieldset></details>").join("");
-    $("form").addEventListener("input", () => { markCase(null); run(); });
+        if (type === "cb") return `<div class="f cb"><input type="checkbox" id="${id}" data-k="${k}"><label for="${id}">${esc(label)}</label></div>`;
+        if (type === "select") return `<div class="f"><label for="${id}">${esc(label)}</label><select id="${id}" data-k="${k}">${Object.entries(opts).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select></div>`;
+        return `<div class="f"><label for="${id}">${esc(label)}</label><input type="${type}" id="${id}" data-k="${k}" ${type === "number" ? 'step="any" inputmode="decimal"' : ""}></div>`;
+      }).join("") + `</div></details>`).join("");
+    $("form").addEventListener("input", () => { markCase(null); currentTitle = ""; checked = new Set(); run(); });
   }
 
   function setForm(input) {
     const c = { ...PolicyCheck.DEFAULTS, ...input };
-    document.querySelectorAll("[data-k]").forEach((el) => {
+    document.querySelectorAll("#form [data-k]").forEach((el) => {
       const v = c[el.dataset.k];
       if (el.type === "checkbox") el.checked = !!v;
       else el.value = v === null || v === undefined ? "" : v;
@@ -176,51 +266,129 @@
 
   function readForm() {
     const o = {};
-    document.querySelectorAll("[data-k]").forEach((el) => {
+    document.querySelectorAll("#form [data-k]").forEach((el) => {
       const k = el.dataset.k;
       if (el.type === "checkbox") o[k] = el.checked;
-      else if (el.type === "number") o[k] = el.value === "" ? (k === "nfr_ci" || k === "scorecard" || k === "laufzeit_bis" ? null : 0) : Number(el.value);
+      else if (el.type === "number") o[k] = el.value === "" ? (NULLABLE.has(k) ? null : 0) : Number(el.value);
       else o[k] = el.value;
     });
     return o;
   }
 
-  function tag(level) { return `<span class="tag lv-${level}">${ICON[level]} ${SHORT[level]}</span>`; }
+  // Zähler: wie viele Angaben je Abschnitt vom Standard abweichen; betroffene Abschnitte öffnen
+  function updateBadges(input) {
+    const D = PolicyCheck.DEFAULTS;
+    FORM.forEach(([, , fields], i) => {
+      const n = fields.filter(([k]) => k !== "kunde" && input[k] !== D[k] && !(input[k] === 0 && D[k] === null)).length;
+      const box = document.querySelector(`.sec-block[data-sec="${i}"]`);
+      box.querySelector(".badge").textContent = n ? n : "";
+      if (n && i > 1) box.open = true;
+    });
+  }
 
+  // ---------- Ergebnis ----------
   function run() {
-    const r = PolicyCheck.evaluate(readForm());
+    const input = readForm();
+    updateBadges(input);
+    const r = PolicyCheck.evaluate(input);
+    current = { input, r };
+    history.replaceState(null, "", "#fall=" + PolicyCheck.encodeCase(input));
+
+    const groups = {};
+    r.findings.forEach((f) => (groups[PolicyCheck.chapterOf(f.section)] ??= []).push(f));
+    const done = r.evidence.filter((e) => checked.has(e)).length;
+    const counts = ORDER.filter((l) => r.counts[l]).map((l) => `<span class="tag lv-${l}">${r.counts[l]} × ${SHORT[l]}</span>`).join("");
+
     $("result").innerHTML =
-      `<div class="verdict lv-${r.verdict}"><span class="icon">${ICON[r.verdict]}</span><span>${esc(r.verdictLabel)}</span></div>` +
-      (r.kunde ? `<p class="meta">${esc(r.kunde)}</p>` : "") +
-      (r.scopeReasons.length ? `<h3>Geltungsbereich</h3><ul class="ev">${r.scopeReasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "") +
-      `<h3>Befunde</h3><table><tr><th>Ergebnis</th><th>Abschnitt</th><th>Begründung</th></tr>` +
-      r.findings.map((f) => `<tr><td>${tag(f.level)}</td><td class="sec">${esc(f.section)}</td><td>${esc(f.text)}</td></tr>`).join("") + `</table>` +
-      (r.evidence.length ? `<h3>Benötigte Nachweise</h3><ul class="ev">${r.evidence.map((e) => `<li>☐ ${esc(e)}</li>`).join("")}</ul>` : "") +
+      `<div class="print-only"><h2>Prüfbericht Responsible Financing</h2><p class="muted">Erstellt am ${new Date().toLocaleDateString("de-AT")} mit dem Prototyp „Responsible-Financing-Check“. ${esc(r.source)}.</p></div>` +
+      `<div class="verdict lv-${r.verdict}"><span class="icon">${ICON[r.verdict]}</span><div><div class="v-title">${esc(r.verdictLabel)}</div>` +
+      `<div class="v-sub">${esc(r.kunde || "Ohne Kundennamen")}${currentTitle ? " · " + esc(currentTitle) : ""}</div></div></div>` +
+      `<div class="counts">${counts}</div>` +
+      `<div class="note-box next"><b>Nächster Schritt (${esc(r.nextStep.section)})</b>${esc(r.nextStep.text)}</div>` +
+      `<div class="row actions no-print"><button class="btn small primary" id="btnPrint">Prüfbericht drucken / PDF</button><button class="btn small" id="btnLink">Link zu diesem Fall kopieren</button><button class="btn small ghost" id="btnJson">JSON</button></div>` +
+      (r.scopeReasons.length ? `<h3>Geltungsbereich</h3><ul class="scope">${r.scopeReasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "") +
+      `<h3>Befunde</h3>` +
+      Object.entries(groups).map(([ch, fs]) => `<div class="chapter"><h4>${esc(ch)}</h4>` +
+        fs.map((f) => `<div class="finding"><div>${tag(f.level)}</div><div class="sec">${esc(f.section)}</div><div>${esc(f.text)}</div></div>`).join("") + `</div>`).join("") +
+      (r.evidence.length ? `<h3>Benötigte Nachweise <span class="muted" style="font-weight:500">(${done} von ${r.evidence.length} abgehakt)</span></h3>` +
+        `<div class="progress"><i style="width:${(done / r.evidence.length) * 100}%"></i></div>` +
+        `<ul class="checklist">${r.evidence.map((e, i) => `<li class="${checked.has(e) ? "done" : ""}"><input type="checkbox" id="ev${i}" data-ev="${esc(e)}" ${checked.has(e) ? "checked" : ""}><label for="ev${i}"><span>${esc(e)}</span></label></li>`).join("")}</ul>` : "") +
       (r.interpretation.length ? `<h3>Auslegungsbedarf in der Richtlinie</h3>` + r.interpretation.map((i) =>
         `<div class="interp"><b>${esc(i.section)}: ${esc(i.term)}</b>${esc(i.why)}</div>`).join("") : "") +
-      `<p class="meta">Quelle: ${esc(r.source)}</p>`;
+      `<p class="meta">Quelle: ${esc(r.source)}. Ergebnis eines regelbasierten Prototyps, keine Kreditentscheidung.</p>`;
+
+    $("btnPrint").onclick = () => window.print();
+    $("btnLink").onclick = () => navigator.clipboard.writeText(location.href).then(() => toast("Link kopiert"), () => toast("Kopieren nicht möglich"));
+    $("btnJson").onclick = () => {
+      const blob = new Blob([JSON.stringify({ eingabe: input, ergebnis: r }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "policy-check.json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    $("result").querySelectorAll("[data-ev]").forEach((cb) => cb.onchange = () => {
+      cb.checked ? checked.add(cb.dataset.ev) : checked.delete(cb.dataset.ev); run();
+    });
   }
 
   function markCase(id) { document.querySelectorAll("#cases button").forEach((b) => b.classList.toggle("active", b.dataset.id === id)); }
 
-  $("cases").innerHTML = PolicyCheck.CASES.map((c) => `<button data-id="${c.id}">${esc(c.titel)}</button>`).join("");
-  $("cases").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    const c = PolicyCheck.CASES.find((x) => x.id === b.dataset.id);
+  function loadCase(id, scroll) {
+    const c = PolicyCheck.CASES.find((x) => x.id === id);
+    if (!c) return;
+    checked = new Set(); currentTitle = c.titel;
     setForm(c.input); markCase(c.id); run();
-    if (innerWidth < 900) $("result").scrollIntoView({ behavior: "smooth" });
-  });
+    if (scroll) window.scrollTo({ top: $("formCard").getBoundingClientRect().top + scrollY - 12, behavior: "smooth" });
+  }
 
-  // Matrix über alle Testfälle
+  $("cases").innerHTML = PolicyCheck.CASES.map((c) => `<button data-id="${c.id}">${esc(c.titel)}</button>`).join("");
+  $("cases").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) loadCase(b.dataset.id, innerWidth < 960); });
+  $("btnReset").onclick = () => { setForm({}); markCase(null); currentTitle = ""; checked = new Set(); run(); };
+
+  // ---------- Richtlinie im Test ----------
+  const all = PolicyCheck.CASES.map((c) => ({ c, r: PolicyCheck.evaluate(c.input) }));
+  const byLevel = {}; all.forEach(({ r }) => (byLevel[r.verdict] = (byLevel[r.verdict] || 0) + 1));
+  const termMap = new Map();
+  all.forEach(({ c, r }) => r.interpretation.forEach((i) => {
+    const key = i.section + "|" + i.term;
+    if (!termMap.has(key)) termMap.set(key, { ...i, cases: [] });
+    termMap.get(key).cases.push(c.titel);
+  }));
+  const terms = [...termMap.values()].sort((a, b) => a.section.localeCompare(b.section, "de", { numeric: true }));
+
+  $("testTiles").innerHTML = [
+    ["Testfälle", all.length, "aus den Kapiteln 1, 4, 5, 6 und 7"],
+    ["Ausgeschlossen", byLevel.EX || 0, "keine Risikoakzeptanz möglich"],
+    ["Eskalation", byLevel.NE || 0, "NFR-Entscheid nötig"],
+    ["Stellen mit Auslegungsbedarf", terms.length, "unbestimmte Begriffe oder Lücken"],
+  ].map(([l, v, n]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
+
+  const lvls = ORDER.filter((l) => byLevel[l]);
+  $("dist").setAttribute("aria-label", lvls.map((l) => `${SHORT[l]}: ${byLevel[l]}`).join(", "));
+  $("dist").innerHTML = lvls.map((l) => `<div class="lv-${l}" style="flex:${byLevel[l]}" title="${SHORT[l]}: ${byLevel[l]}">${byLevel[l]}</div>`).join("");
+  $("distLegend").innerHTML = lvls.map((l) => tag(l)).join(" ");
+
   $("matrix").innerHTML = `<tr><th>Testfall</th><th>Ergebnis</th><th>Wo die Richtlinie unklar ist</th></tr>` +
-    PolicyCheck.CASES.map((c) => {
-      const r = PolicyCheck.evaluate(c.input);
-      return `<tr><td>${esc(c.titel)}</td><td>${tag(r.verdict)}</td><td>${r.interpretation.map((i) => `<div><span class="sec">${esc(i.section)}</span> ${esc(i.term)}</div>`).join("") || "–"}</td></tr>`;
-    }).join("");
+    all.map(({ c, r }) => `<tr class="clickable" data-id="${c.id}"><td>${esc(c.titel)}</td><td>${tag(r.verdict)}</td><td>${r.interpretation.map((i) => `<div><span class="muted">${esc(i.section)}</span> ${esc(i.term)}</div>`).join("") || "–"}</td></tr>`).join("");
+  $("matrix").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) { showTab("check"); loadCase(tr.dataset.id, true); } });
 
+  $("terms").innerHTML = `<tr><th>Abschnitt</th><th>Begriff / Lücke</th><th>Warum das ein Problem ist</th></tr>` +
+    terms.map((t) => `<tr><td>${esc(t.section)}</td><td><strong>${esc(t.term)}</strong></td><td>${esc(t.why)}</td></tr>`).join("");
+
+  // ---------- Methodik ----------
+  const MEANING = {
+    EX: "Ausschlusskriterium nach 3.1. Nicht genehmigungsfähig.",
+    NE: "Außerhalb des vorab genehmigten Risikoappetits. Abbruch oder Eskalation im NFR-Rahmen.",
+    COND: "Konform, sofern die genannten Nachweise vorliegen (Lesart des Prototyps).",
+    OK: "Richtlinienkonform, fortfahren ohne weitere Schritte.",
+    OUT: "Nicht im Geltungsbereich nach 1.2.",
+  };
+  $("levels").innerHTML = `<tr><th>Stufe</th><th>Bedeutung</th></tr>` + ORDER.map((l) => `<tr><td>${tag(l)}</td><td>${MEANING[l]}</td></tr>`).join("");
+
+  // ---------- Start ----------
   renderForm();
-  const first = PolicyCheck.CASES[1];
-  setForm(first.input); markCase(first.id); run();
+  const m = location.hash.match(/fall=([\w-]+)/);
+  const fromLink = m && PolicyCheck.decodeCase(m[1]);
+  if (fromLink) { setForm(fromLink); run(); }
+  else loadCase("kohle_verlaengerung");
 })();
 </script>
 </body>

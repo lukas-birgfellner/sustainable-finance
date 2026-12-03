@@ -154,9 +154,29 @@
       ? sum(loans, (l) => (engageIds.has(l.id) ? 2 : l.score) * l.outstanding) / totalOutstanding
       : null;
 
+    // PCAF-Offenlegung je Anlageklasse
+    const byAssetClass = [
+      { key: "kredit", name: "Unternehmenskredite & nicht börsennotiertes Eigenkapital", listed: false },
+      { key: "boersennotiert", name: "Börsennotierte Aktien & Unternehmensanleihen", listed: true },
+    ].map((ac) => {
+      const ls = loans.filter((l) => l.listed === ac.listed);
+      const out = sum(ls, (l) => l.outstanding), fin = sum(ls, (l) => l.financed);
+      return {
+        ...ac, count: ls.length, outstanding: out, financed: fin,
+        intensity: out ? fin / (out / 1e6) : null,
+        weightedScore: out ? sum(ls, (l) => l.score * l.outstanding) / out : null,
+      };
+    }).filter((ac) => ac.count > 0);
+
+    // Konzentration: Anteil der 5 größten Emittenten an den finanzierten Emissionen
+    const top5Share = totalFinanced ? sum([...loans].sort((a, b) => b.financed - a.financed).slice(0, 5), (l) => l.financed) / totalFinanced : 0;
+    // Abdeckung mit Unternehmensdaten (Score 1–3) nach Kreditvolumen
+    const dataCoverage = totalOutstanding ? sum(loans.filter((l) => l.score <= 3), (l) => l.outstanding) / totalOutstanding : 0;
+
     return {
-      loans, errors,
+      loans, errors, byAssetClass,
       totals: {
+        top5Share, dataCoverage,
         count: loans.length,
         outstanding: totalOutstanding,
         financed: totalFinanced,
@@ -276,6 +296,22 @@
         row.bilanzsumme_eur = ""; // nur Kreditbetrag bekannt
       }
       rows.push(row);
+    }
+    // Rund 10 % börsennotierte Positionen (Aktien / Anleihen): EVIC als Nenner, meist berichtete Emissionen
+    const nListed = Math.round(n / 10);
+    for (let j = 0; j < nListed; j++) {
+      const row = rows[n - 1 - j];
+      const s = SECTORS[row.nace];
+      const assets = Number(row.bilanzsumme_eur) || Math.round(row.ausstehend_eur * 4);
+      const evic = Math.round(assets * 6 * (0.8 + rnd() * 0.6) / 1000) * 1000;
+      const revenue = Math.round(evic * s.turnover * 0.6 / 1000) * 1000;
+      Object.assign(row, {
+        kreditnehmer: row.kreditnehmer.replace(" GmbH (fiktiv)", " AG (fiktiv, börsennotiert)"),
+        anlageklasse: "boersennotiert", bilanzsumme_eur: "", evic_eur: evic,
+        ausstehend_eur: Math.round(evic * (0.002 + rnd() * 0.01) / 1000) * 1000,
+        emissionen_t: Math.round((revenue / 1e6) * s.revEF * (0.6 + rnd() * 0.8)), verifiziert: "ja",
+        umsatz_eur: "", strom_mwh: "", gas_mwh: "",
+      });
     }
     return rows;
   }

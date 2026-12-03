@@ -288,12 +288,53 @@
     let worst = findings.reduce((a, f) => (LEVELS[f.level].rank > LEVELS[a].rank ? f.level : a), "OUT");
     if (findings.length && worst === "OUT") worst = "OUT";
     const verdict = worst;
+    const counts = { OK: 0, COND: 0, NE: 0, EX: 0, OUT: 0 };
+    findings.forEach((f) => counts[f.level]++);
     return {
       kunde: c.kunde, inScope, scopeReasons,
-      verdict, verdictLabel: LEVELS[verdict].label,
-      findings: findings.sort((a, b) => LEVELS[b.level].rank - LEVELS[a.level].rank),
+      verdict, verdictLabel: LEVELS[verdict].label, nextStep: NEXT_STEP[verdict], counts,
+      findings: findings.sort((a, b) => LEVELS[b.level].rank - LEVELS[a.level].rank || a.section.localeCompare(b.section, "de", { numeric: true })),
       evidence: [...evidence], interpretation, source: SOURCE,
     };
+  }
+
+  /** Nächster Prozessschritt nach Abschnitt 3.1 / 3.2 der Richtlinie. */
+  const NEXT_STEP = {
+    OUT: { section: "3.2 (1)", text: "Kein Policy-Check erforderlich: Das Geschäft fällt nicht in den Geltungsbereich." },
+    OK: { section: "3.2 (2)", text: "Richtlinienkonform: ohne weitere Schritte fortfahren." },
+    COND: { section: "3.2 (2)", text: "Fortfahren, sobald die genannten Nachweise vorliegen und geprüft sind. Fehlt ein Nachweis, gilt das Geschäft als nicht konform." },
+    NE: { section: "3.1 / 3.2 (2)", text: "Nicht im vorab genehmigten Risikoappetit: Geschäft abbrechen oder zur Prüfung im Group-Non-Financial-Risk-Rahmen eskalieren (Risikoakzeptanz per NFR-Entscheid möglich)." },
+    EX: { section: "3.1 / 3.2 (2)", text: "Ausschlusskriterium: nicht genehmigungsfähig. Eine Risikoakzeptanz per NFR-Entscheid ist ausgeschlossen." },
+  };
+
+  /** Kapitel der Richtlinie, für die Gruppierung der Befunde. */
+  const CHAPTERS = {
+    "1": "Geltungsbereich", "3": "Prozess", "4": "Rüstung", "5": "Energie", "6": "Biodiversität & Landwirtschaft", "7": "Glücksspiel",
+  };
+  const chapterOf = (section) => CHAPTERS[String(section).trim().charAt(0)] || "Sonstiges";
+
+  /** Fall als kompakte URL-taugliche Zeichenkette (nur Abweichungen von DEFAULTS). */
+  function encodeCase(input) {
+    const diff = {};
+    for (const [k, v] of Object.entries(input || {})) {
+      if (!(k in DEFAULTS)) continue;
+      if (v === DEFAULTS[k] || (v === "" && DEFAULTS[k] === null)) continue;
+      diff[k] = v;
+    }
+    const json = JSON.stringify(diff);
+    const b64 = typeof btoa === "function" ? btoa(unescape(encodeURIComponent(json))) : Buffer.from(json, "utf8").toString("base64");
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeCase(str) {
+    try {
+      const b64 = String(str).replace(/-/g, "+").replace(/_/g, "/");
+      const json = typeof atob === "function" ? decodeURIComponent(escape(atob(b64))) : Buffer.from(b64, "base64").toString("utf8");
+      const obj = JSON.parse(json);
+      const out = {};
+      for (const [k, v] of Object.entries(obj)) if (k in DEFAULTS) out[k] = v;
+      return out;
+    } catch (e) { return null; }
   }
 
   // ---------------- Testfälle aus der Richtlinie ----------------
@@ -326,5 +367,5 @@
       input: { kunde: "Agrar Marchfeld (fiktiv)", monokultur_jahre: 7, bodenbearbeitung_pro_jahr: 4, betrag_eur: 2e6 } },
   ];
 
-  return { LEVELS, DEFAULTS, CASES, SCORECARD_MIN, SOURCE, evaluate };
+  return { LEVELS, DEFAULTS, CASES, SCORECARD_MIN, SOURCE, NEXT_STEP, CHAPTERS, chapterOf, evaluate, encodeCase, decodeCase };
 });
