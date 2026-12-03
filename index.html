@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustainable-Finance-Prototypen</title>
+<style>
+  :root { color-scheme: light; --page: #f6f6f4; --surface: #fff; --text: #1a1a1a; --muted: #5f5f5f; --border: rgba(0,0,0,.10); --link: #1f5fbf; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page: #0b0b0b; --surface: #191919; --text: #efefef; --muted: #9c9c9c; --border: rgba(255,255,255,.10); --link: #7fb0ff; } }
+  body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 28px; }
+  a.card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; color: inherit; text-decoration: none; }
+  a.card:hover { border-color: var(--link); }
+  a.card h2 { font-size: 17px; margin: 0 0 6px; color: var(--link); }
+  a.card p { margin: 0; color: var(--muted); }
+  footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sustainable-Finance-Prototypen</h1>
+  <p class="lead">Zwei kleine Werkzeuge, die zeigen, wie Richtlinien und Methoden der nachhaltigen Finanzierung in prüfbare Regeln und Daten übersetzt werden können.</p>
+
+  <a class="card" href="policy-check/">
+    <h2>Responsible-Financing-Check →</h2>
+    <p>Prüft einen Kunden oder eine Finanzierung gegen die öffentliche Group Responsible Financing Policy v5.0 der Erste Group. Jeder Befund nennt den Abschnitt der Richtlinie; wo sie unbestimmt ist, meldet der Check Auslegungsbedarf. 13 Testfälle, regelbasiert.</p>
+  </a>
+
+  <a class="card" href="pcaf-demo/">
+    <h2>PCAF-Rechner →</h2>
+    <p>Berechnet die finanzierten Emissionen eines KMU-Kreditportfolios nach dem PCAF-Standard: Attributionsfaktor, Datenqualitäts-Score, Sektorverteilung und Engagement-Liste. CSV-Upload möglich.</p>
+  </a>
+
+  <footer>Eigenständige Demo-Projekte. Keine Anwendung einer Bank und keine Rechts- oder Anlageberatung. Alle Kundennamen und Portfoliodaten sind erfunden; die Emissionsfaktoren sind illustrativ.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCAF-Rechner: Finanzierte Emissionen eines KMU-Kreditportfolios</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --series-1: #257de0; --series-2: #f47230;
+    --q1: #0f4a96; --q2: #1b64be; --q3: #257de0; --q4: #519ced; --q5: #84b9f3;
+    --q-ink-1: #fff; --q-ink-5: #0b0b0b;
+    --accent: #1b64be; --warn-bg: #fff6e0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --series-1: #338ced; --series-2: #e76624;
+      --q1: #9dc8f7; --q2: #6aabf1; --q3: #338ced; --q4: #2370cd; --q5: #1757ac;
+      --q-ink-1: #0b0b0b; --q-ink-5: #fff;
+      --accent: #6aabf1; --warn-bg: #2d2610;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text-primary);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 20px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  button, .filebtn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+           border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+  button.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #0b0b0b; } }
+  .filebtn input { display: none; }
+  .source { color: var(--text-secondary); font-size: 13px; margin-left: 4px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .tile .label { color: var(--text-secondary); font-size: 13px; }
+  .tile .value { font-size: 30px; font-weight: 650; line-height: 1.2; margin-top: 4px; }
+  .tile .unit { display: block; font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+  .tile .note { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+  .grid2 { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .chart-sub { color: var(--text-secondary); font-size: 13px; margin: 0 0 12px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  /* gruppierte Balken */
+  .bars { display: grid; grid-template-columns: minmax(150px, 210px) 1fr; column-gap: 12px; row-gap: 10px; align-items: center; }
+  .bars .cat { font-size: 13px; text-align: right; }
+  .track { position: relative; background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+           background-size: 25% 100%; border-left: 1px solid var(--axis); padding: 2px 0; }
+  .bar-row { display: flex; align-items: center; gap: 6px; height: 12px; margin: 2px 0; }
+  .bar { height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar-val { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .axis { display: grid; grid-template-columns: minmax(150px, 210px) 1fr; column-gap: 12px; margin-top: 6px; }
+  .axis .ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  /* gestapelter Datenqualitäts-Balken */
+  .stack { display: flex; gap: 2px; height: 44px; margin: 8px 0 12px; }
+  .seg { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; overflow: hidden; }
+  .seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; }
+  .qrow { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; font-size: 13px; padding: 3px 0; align-items: center; }
+  .qrow i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .qrow .n { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .scenario { background: var(--page); border-radius: 8px; padding: 12px; font-size: 14px; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; min-width: 22px; text-align: center; border-radius: 6px; padding: 0 6px; font-weight: 600; }
+  .warn { background: var(--warn-bg); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 10px; }
+  .tablewrap { overflow-x: auto; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .method p, .method li { max-width: 76ch; }
+  code { background: var(--page); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+         border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px;
+         box-shadow: 0 4px 16px rgba(0,0,0,0.12); display: none; max-width: 280px; }
+  #tip b { display: block; margin-bottom: 2px; }
+  .hit { cursor: default; }
+  footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PCAF-Rechner: Finanzierte Emissionen eines KMU-Kreditportfolios</h1>
+  <p class="sub">Wie viel CO₂ steckt in den Krediten einer Bank, wie gut sind die Daten, und mit welchen Kreditnehmern sollte die Bank zuerst sprechen? Berechnung nach dem PCAF-Standard (Teil A, Unternehmenskredite und Beteiligungen).</p>
+
+  <div class="toolbar">
+    <button class="primary" id="btnSample">Beispielportfolio laden</button>
+    <label class="filebtn">Eigene CSV hochladen<input type="file" id="fileInput" accept=".csv,text/csv"></label>
+    <button id="btnTemplate">CSV-Vorlage herunterladen</button>
+    <button id="btnExport">Ergebnis als CSV</button>
+    <span class="source" id="source"></span>
+  </div>
+
+  <div id="errors"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Wo das Kreditvolumen liegt und wo die Emissionen</h2>
+      <p class="chart-sub">Anteil je Branche am Kreditvolumen und an den finanzierten Emissionen, in %</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Anteil Kreditvolumen</span><span><i style="background:var(--series-2)"></i>Anteil finanzierte Emissionen</span></div>
+      <div class="bars" id="sectorBars"></div>
+      <div class="axis"><span></span><div class="ticks" id="sectorTicks"></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Datenqualität (PCAF-Score)</h2>
+      <p class="chart-sub">Kreditvolumen nach Datenqualität; 1 = verifizierte Angaben, 5 = grobe Schätzung</p>
+      <div class="stack" id="qualityStack" role="img"></div>
+      <div id="qualityLegend"></div>
+      <div class="scenario" id="scenario"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Mit wem die Bank zuerst sprechen sollte</h2>
+    <p class="chart-sub">Kreditnehmer mit den höchsten <em>geschätzten</em> Emissionen (Score 4–5). Echte Daten von ihnen verbessern die Genauigkeit am stärksten und sind die Basis für Transitionsgespräche.</p>
+    <div class="tablewrap"><table id="engageTable"></table></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Alle Finanzierungen im Detail</summary>
+      <div class="tablewrap" style="margin-top:12px"><table id="loanTable"></table></div>
+    </details>
+  </section>
+
+  <section class="card method">
+    <h2>Methodik</h2>
+    <p><strong>Finanzierte Emissionen</strong> = Zurechnungsfaktor × Emissionen des Kreditnehmers (Scope 1+2).</p>
+    <p><strong>Zurechnungsfaktor</strong> = ausstehender Betrag ÷ (Eigenkapital + Fremdkapital) bei nicht börsennotierten Firmen bzw. ÷ EVIC bei börsennotierten Firmen, höchstens 1. Hier wird die Bilanzsumme als Näherung für Eigen- plus Fremdkapital verwendet.</p>
+    <p>Für jede Finanzierung wird automatisch die beste verfügbare Datenquelle gewählt:</p>
+    <table>
+      <tr><th>Score</th><th>Datenbasis</th><th>Berechnung</th></tr>
+      <tr><td>1</td><td>Berichtete Emissionen, extern verifiziert</td><td>Faktor × berichtete t CO₂e</td></tr>
+      <tr><td>2</td><td>Berichtete Emissionen, nicht verifiziert</td><td>Faktor × berichtete t CO₂e</td></tr>
+      <tr><td>3</td><td>Energieverbrauch (Strom, Gas)</td><td>Faktor × MWh × Emissionsfaktor</td></tr>
+      <tr><td>4</td><td>Umsatz des Kreditnehmers</td><td>Faktor × Umsatz × Branchenfaktor je Mio. € Umsatz</td></tr>
+      <tr><td>5</td><td>Nur Kreditbetrag und Branche</td><td>Kreditbetrag × Branchenfaktor je Mio. € Bilanzsumme</td></tr>
+    </table>
+    <p><strong>Kennzahlen:</strong> Die Emissionsintensität ist finanzierte Emissionen ÷ Kreditvolumen in Mio. €. Der Datenqualitäts-Score ist nach ausstehendem Betrag gewichtet, wie PCAF es für die Offenlegung verlangt.</p>
+    <p><strong>Grenzen dieser Demo:</strong> Die Emissionsfaktoren sind <em>illustrative Werte</em> in der Größenordnung öffentlicher Input-Output-Datenbanken, keine geprüften Werte. In der Praxis kommen sie aus der PCAF-Emissionsfaktor-Datenbank oder EXIOBASE. Scope 3 der Kreditnehmer, Immobilien- und Projektfinanzierungen sowie Hypotheken sind nicht abgebildet. Das Beispielportfolio und alle Firmennamen sind erfunden. Alle Berechnungen laufen lokal im Browser, und hochgeladene Daten verlassen den Rechner nicht.</p>
+    <details>
+      <summary>CSV-Format</summary>
+      <p>Spalten (Semikolon oder Komma, deutsches oder englisches Zahlenformat): <code>id</code>, <code>kreditnehmer</code>, <code>nace</code> (Branchenschlüssel, siehe unten), <code>anlageklasse</code> (<code>kredit</code> oder <code>boersennotiert</code>), <code>ausstehend_eur</code>, <code>bilanzsumme_eur</code>, <code>evic_eur</code>, <code>umsatz_eur</code>, <code>emissionen_t</code>, <code>verifiziert</code> (ja/nein), <code>strom_mwh</code>, <code>gas_mwh</code>. Leere Felder sind erlaubt.</p>
+      <div class="tablewrap"><table id="factorTable"></table></div>
+    </details>
+  </section>
+
+  <footer>Demo-Projekt · PCAF = Partnership for Carbon Accounting Financials, „The Global GHG Accounting and Reporting Standard for the Financial Industry“, Teil A.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const nf0 = new Intl.NumberFormat("de-AT", { maximumFractionDigits: 0 });
+  const nf1 = new Intl.NumberFormat("de-AT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nf2 = new Intl.NumberFormat("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = (x) => nf1.format(x * 100) + " %";
+  const mio = (x) => nf1.format(x / 1e6) + " Mio. €";
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  let current = null;
+
+  // ---------- Tooltip ----------
+  const tip = $("tip");
+  document.addEventListener("mousemove", (e) => {
+    const t = e.target.closest("[data-tip]");
+    if (!t) { tip.style.display = "none"; return; }
+    tip.innerHTML = t.dataset.tip;
+    tip.style.display = "block";
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+    if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+
+  function render(rows, sourceLabel) {
+    const p = PCAF.calcPortfolio(rows);
+    current = p;
+    $("source").textContent = sourceLabel + ` · ${p.totals.count} Finanzierungen`;
+
+    $("errors").innerHTML = p.errors.length
+      ? `<div class="warn card"><strong>${p.errors.length} Zeile(n) übersprungen:</strong> ` +
+        p.errors.map((e) => `${esc(e.id || "ohne id")}: ${esc(e.error)}`).join(" · ") + `</div>`
+      : "";
+
+    if (!p.totals.count) {
+      $("tiles").innerHTML = ""; return;
+    }
+
+    // Kennzahlen
+    const t = p.totals;
+    $("tiles").innerHTML = [
+      ["Finanzierte Emissionen", nf0.format(t.financed), "t CO₂e", `aus ${mio(t.outstanding)} Kreditvolumen`],
+      ["Emissionsintensität", nf0.format(t.intensity), "t CO₂e je Mio. €", "Vergleichswert über Portfolios und Jahre"],
+      ["Datenqualität (gewichtet)", nf2.format(t.weightedScore), "von 5", "1 = beste, 5 = schlechteste Datenqualität"],
+      ["Davon nur geschätzt", pct(t.estimatedShare), "", "Anteil der Emissionen mit Score 4–5"],
+    ].map(([l, v, u, n]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v} <span class="unit">${u}</span></div><div class="note">${n}</div></div>`).join("");
+
+    // Branchen: gruppierte Balken (Anteile)
+    const secs = p.sectors.slice(0, 8);
+    const rest = p.sectors.slice(8);
+    if (rest.length) {
+      secs.push(rest.reduce((a, s) => ({ ...a, outstanding: a.outstanding + s.outstanding, financed: a.financed + s.financed,
+        shareOutstanding: a.shareOutstanding + s.shareOutstanding, shareFinanced: a.shareFinanced + s.shareFinanced, count: a.count + s.count }),
+        { name: "Übrige Branchen", outstanding: 0, financed: 0, shareOutstanding: 0, shareFinanced: 0, count: 0 }));
+    }
+    const maxShare = Math.max(...secs.flatMap((s) => [s.shareOutstanding, s.shareFinanced]));
+    const axisMax = Math.ceil(maxShare * 10) / 10 || 0.1;
+    $("sectorBars").innerHTML = secs.map((s) => {
+      const tipHtml = `<b>${esc(s.name)}</b>${s.count} Finanzierung(en)<br>Kreditvolumen: ${mio(s.outstanding)} (${pct(s.shareOutstanding)})<br>Finanzierte Emissionen: ${nf0.format(s.financed)} t (${pct(s.shareFinanced)})`;
+      return `<div class="cat">${esc(s.name)}</div>
+        <div class="track hit" data-tip="${esc(tipHtml)}">
+          <div class="bar-row"><div class="bar" style="width:${(s.shareOutstanding / axisMax) * 100}%;background:var(--series-1)"></div><span class="bar-val">${pct(s.shareOutstanding)}</span></div>
+          <div class="bar-row"><div class="bar" style="width:${(s.shareFinanced / axisMax) * 100}%;background:var(--series-2)"></div><span class="bar-val">${pct(s.shareFinanced)}</span></div>
+        </div>`;
+    }).join("");
+    $("sectorTicks").innerHTML = [0, 0.25, 0.5, 0.75, 1].map((f) => `<span>${nf0.format(axisMax * f * 100)}</span>`).join("");
+
+    // Datenqualität: gestapelter Balken
+    const total = t.outstanding;
+    $("qualityStack").setAttribute("aria-label", p.byScore.map((q) => `Score ${q.score}: ${pct(q.outstanding / total)}`).join(", "));
+    $("qualityStack").innerHTML = p.byScore.filter((q) => q.outstanding > 0).map((q) => {
+      const share = q.outstanding / total;
+      const ink = q.score <= 3 ? "var(--q-ink-1)" : "var(--q-ink-5)";
+      const tipHtml = `<b>Score ${q.score}</b>${esc(PCAF.METHODS[q.score])}<br>${q.count} Finanzierung(en), ${mio(q.outstanding)} (${pct(share)})<br>${nf0.format(q.financed)} t CO₂e`;
+      return `<div class="seg hit" style="flex:${share};background:var(--q${q.score});color:${ink}" data-tip="${esc(tipHtml)}">${share > 0.06 ? q.score : ""}</div>`;
+    }).join("");
+    $("qualityLegend").innerHTML = p.byScore.map((q) =>
+      `<div class="qrow"><i style="background:var(--q${q.score})"></i><span>Score ${q.score}: ${esc(PCAF.METHODS[q.score].replace(/ \(Option.*\)/, ""))}</span><span class="n">${pct(q.outstanding / total)}</span></div>`).join("");
+    const e = p.engagement;
+    $("scenario").innerHTML = e.loans.length
+      ? `<strong>Hebel:</strong> Liefern die ${e.loans.length} Kreditnehmer aus der Liste unten eigene Emissionsdaten, verbessert sich der gewichtete Score von <strong>${nf2.format(t.weightedScore)}</strong> auf <strong>${nf2.format(e.scenarioScore)}</strong>. Sie stehen für ${pct(e.financedShare)} der finanzierten Emissionen.`
+      : "Alle Finanzierungen beruhen bereits auf berichteten oder Energiedaten.";
+
+    // Engagement-Tabelle
+    $("engageTable").innerHTML = `<tr><th>#</th><th>Kreditnehmer</th><th>Branche</th><th class="num">Kredit</th><th class="num">Finanzierte Emissionen</th><th class="num">Anteil</th><th class="num">Score</th></tr>` +
+      e.loans.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(l.name)}</td><td>${esc(l.sectorName)}</td><td class="num">${mio(l.outstanding)}</td><td class="num">${nf0.format(l.financed)} t</td><td class="num">${pct(l.financed / t.financed)}</td><td class="num">${pill(l.score)}</td></tr>`).join("");
+
+    // Detailtabelle
+    $("loanTable").innerHTML = `<tr><th>ID</th><th>Kreditnehmer</th><th>Branche</th><th class="num">Kredit</th><th class="num">Zurechnungsfaktor</th><th class="num">Emissionen Firma</th><th class="num">Finanziert</th><th class="num">Score</th><th>Methode / Hinweise</th></tr>` +
+      [...p.loans].sort((a, b) => b.financed - a.financed).map((l) =>
+        `<tr><td>${esc(l.id)}</td><td>${esc(l.name)}</td><td>${esc(l.sectorName)}</td><td class="num">${mio(l.outstanding)}</td>` +
+        `<td class="num">${l.af === null ? "–" : nf1.format(l.af * 100) + " %"}</td>` +
+        `<td class="num">${l.companyEmissions === null ? "–" : nf0.format(l.companyEmissions) + " t"}</td>` +
+        `<td class="num">${nf0.format(l.financed)} t</td><td class="num">${pill(l.score)}</td>` +
+        `<td>${esc(l.method)}${l.warnings.length ? `<br><em>${esc(l.warnings.join("; "))}</em>` : ""}</td></tr>`).join("");
+  }
+
+  function pill(score) {
+    const ink = score <= 3 ? "var(--q-ink-1)" : "var(--q-ink-5)";
+    return `<span class="pill" style="background:var(--q${score});color:${ink}">${score}</span>`;
+  }
+
+  function download(name, text) {
+    const blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // Branchenfaktoren-Tabelle
+  $("factorTable").innerHTML = `<tr><th>nace</th><th>Branche</th><th class="num">t CO₂e je Mio. € Umsatz</th><th class="num">t CO₂e je Mio. € Bilanzsumme</th></tr>` +
+    Object.entries(PCAF.SECTORS).map(([k, s]) => `<tr><td><code>${k}</code></td><td>${esc(s.name)}</td><td class="num">${nf0.format(s.revEF)}</td><td class="num">${nf0.format(PCAF.assetEF(s))}</td></tr>`).join("");
+
+  $("btnSample").onclick = () => render(PCAF.samplePortfolio(), "Beispielportfolio (fiktiv)");
+  $("btnTemplate").onclick = () => download("pcaf-vorlage.csv", PCAF.toCSV(PCAF.samplePortfolio(5, 7), PCAF.COLUMNS));
+  $("btnExport").onclick = () => {
+    if (!current) return;
+    const cols = ["id", "name", "sectorKey", "sectorName", "outstanding", "af", "companyEmissions", "financed", "score", "method", "hinweise"];
+    const rows = current.loans.map((l) => ({ ...l, af: l.af === null ? "" : l.af.toFixed(6), companyEmissions: l.companyEmissions === null ? "" : l.companyEmissions.toFixed(2), financed: l.financed.toFixed(2), hinweise: l.warnings.join("; ") }));
+    download("pcaf-ergebnis.csv", PCAF.toCSV(rows, cols));
+  };
+  $("fileInput").onchange = (ev) => {
+    const f = ev.target.files[0];
+    if (!f) return;
+    f.text().then((txt) => render(PCAF.parseCSV(txt), `Datei: ${f.name}`));
+    ev.target.value = "";
+  };
+
+  render(PCAF.samplePortfolio(), "Beispielportfolio (fiktiv)");
+})();
+</script>
+</body>
+</html>
