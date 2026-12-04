@@ -18,25 +18,32 @@
   // Scope 1+2, t CO2e je Mio. € Umsatz (illustrativ) und typischer Kapitalumschlag
   // (Umsatz / Bilanzsumme), aus dem der vermögensbasierte Faktor abgeleitet wird.
   const SECTORS = {
-    A:   { name: "Landwirtschaft",               revEF: 600,  turnover: 0.4 },
-    C10: { name: "Lebensmittelherstellung",      revEF: 150,  turnover: 1.2 },
-    C23: { name: "Zement, Glas, Baustoffe",      revEF: 1500, turnover: 0.5 },
-    C24: { name: "Metallerzeugung",              revEF: 1000, turnover: 0.8 },
-    C28: { name: "Maschinenbau",                 revEF: 60,   turnover: 1.0 },
-    D:   { name: "Energieversorgung",            revEF: 1800, turnover: 0.3 },
-    F:   { name: "Bau",                          revEF: 50,   turnover: 1.2 },
-    G:   { name: "Handel",                       revEF: 25,   turnover: 2.0 },
-    H:   { name: "Transport & Logistik",         revEF: 400,  turnover: 0.8 },
-    I:   { name: "Beherbergung & Gastronomie",   revEF: 80,   turnover: 0.5 },
-    J:   { name: "Information & Kommunikation",  revEF: 10,   turnover: 0.9 },
-    L:   { name: "Immobilien",                   revEF: 40,   turnover: 0.1 },
-    M:   { name: "Freiberufliche Dienstleistungen", revEF: 12, turnover: 1.0 },
+    A:   { name: "Landwirtschaft", name_en: "Agriculture",               revEF: 600,  turnover: 0.4 },
+    C10: { name: "Lebensmittelherstellung", name_en: "Food manufacturing",      revEF: 150,  turnover: 1.2 },
+    C23: { name: "Zement, Glas, Baustoffe", name_en: "Cement, glass, building materials",      revEF: 1500, turnover: 0.5 },
+    C24: { name: "Metallerzeugung", name_en: "Basic metals",              revEF: 1000, turnover: 0.8 },
+    C28: { name: "Maschinenbau", name_en: "Machinery",                 revEF: 60,   turnover: 1.0 },
+    D:   { name: "Energieversorgung", name_en: "Energy supply",            revEF: 1800, turnover: 0.3 },
+    F:   { name: "Bau", name_en: "Construction",                          revEF: 50,   turnover: 1.2 },
+    G:   { name: "Handel", name_en: "Trade",                       revEF: 25,   turnover: 2.0 },
+    H:   { name: "Transport & Logistik", name_en: "Transport & logistics",         revEF: 400,  turnover: 0.8 },
+    I:   { name: "Beherbergung & Gastronomie", name_en: "Accommodation & food service",   revEF: 80,   turnover: 0.5 },
+    J:   { name: "Information & Kommunikation", name_en: "Information & communication",  revEF: 10,   turnover: 0.9 },
+    L:   { name: "Immobilien", name_en: "Real estate",                   revEF: 40,   turnover: 0.1 },
+    M:   { name: "Freiberufliche Dienstleistungen", name_en: "Professional services", revEF: 12, turnover: 1.0 },
   };
 
   // t CO2e je MWh (illustrativ; Strom standortbasiert für Österreich grob gerundet);
   // Diesel in t CO2e je Liter (Verbrennung, gerundet)
   const ENERGY_EF = { strom: 0.15, gas: 0.201, diesel_l: 0.00265 };
 
+  const METHODS_EN = {
+    1: "Reported emissions, verified (option 1a)",
+    2: "Reported emissions, unverified (option 1b)",
+    3: "Energy consumption × factor (option 2a)",
+    4: "Revenue × sector factor (option 3a)",
+    5: "Outstanding amount × asset-based sector factor (option 3b)",
+  };
   const METHODS = {
     1: "Berichtete Emissionen, verifiziert (Option 1a)",
     2: "Berichtete Emissionen, nicht verifiziert (Option 1b)",
@@ -55,7 +62,8 @@
   const assetEF = (s) => s.revEF * s.turnover; // t je Mio. € Bilanzsumme
 
   /** Berechnet eine einzelne Finanzierung. Gibt {ok:false, error} oder das Ergebnis zurück. */
-  function calcLoan(raw) {
+  function calcLoan(raw, lang = "de") {
+    const T = (de, en) => (lang === "en" ? en : de);
     const warnings = [];
     const id = String(raw.id ?? "").trim();
     const name = String(raw.kreditnehmer ?? "").trim() || id;
@@ -64,13 +72,13 @@
     const outstanding = num(raw.ausstehend_eur);
     const listed = /^(boersennotiert|börsennotiert|listed)$/i.test(String(raw.anlageklasse ?? "").trim());
 
-    if (!sector) return { ok: false, id, name, error: `Unbekannte Branche „${raw.nace ?? ""}“` };
-    if (!(outstanding > 0)) return { ok: false, id, name, error: "Ausstehender Betrag fehlt oder ist nicht positiv" };
+    if (!sector) return { ok: false, id, name, error: T(`Unbekannte Branche „${raw.nace ?? ""}“`, `Unknown sector “${raw.nace ?? ""}”`) };
+    if (!(outstanding > 0)) return { ok: false, id, name, error: T("Ausstehender Betrag fehlt oder ist nicht positiv", "Outstanding amount missing or not positive") };
 
     const denominator = listed ? num(raw.evic_eur) : num(raw.bilanzsumme_eur);
     let af = denominator > 0 ? outstanding / denominator : null;
     if (af !== null && af > 1) {
-      warnings.push("Zurechnungsfaktor > 1, auf 1 begrenzt");
+      warnings.push(T("Zurechnungsfaktor > 1, auf 1 begrenzt", "Attribution factor > 1, capped at 1"));
       af = 1;
     }
 
@@ -93,7 +101,7 @@
     } else {
       score = 5;
       if (af === null && (reported !== null || strom !== null || gas !== null || diesel !== null || revenue > 0)) {
-        warnings.push(listed ? "EVIC fehlt: bessere Daten nicht nutzbar" : "Bilanzsumme fehlt: bessere Daten nicht nutzbar");
+        warnings.push(listed ? T("EVIC fehlt: bessere Daten nicht nutzbar", "EVIC missing: better data cannot be used") : T("Bilanzsumme fehlt: bessere Daten nicht nutzbar", "Total assets missing: better data cannot be used"));
       }
     }
 
@@ -105,18 +113,19 @@
     }
 
     return {
-      ok: true, id, name, sectorKey, sectorName: sector.name, listed,
+      ok: true, id, name, sectorKey, sectorName: lang === "en" ? sector.name_en : sector.name, listed,
       outstanding, af, companyEmissions, financed, score,
-      method: METHODS[score], warnings,
+      method: (lang === "en" ? METHODS_EN : METHODS)[score], warnings,
     };
   }
 
   /** Portfolio-Auswertung. */
   function calcPortfolio(rows, opts = {}) {
     const engageTop = opts.engageTop ?? 10;
+    const lang = opts.lang === "en" ? "en" : "de";
     const loans = [], errors = [];
     for (const r of rows) {
-      const res = calcLoan(r);
+      const res = calcLoan(r, lang);
       (res.ok ? loans : errors).push(res);
     }
     const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
@@ -158,8 +167,8 @@
 
     // PCAF-Offenlegung je Anlageklasse
     const byAssetClass = [
-      { key: "kredit", name: "Unternehmenskredite & nicht börsennotiertes Eigenkapital", listed: false },
-      { key: "boersennotiert", name: "Börsennotierte Aktien & Unternehmensanleihen", listed: true },
+      { key: "kredit", name: lang === "en" ? "Business loans & unlisted equity" : "Unternehmenskredite & nicht börsennotiertes Eigenkapital", listed: false },
+      { key: "boersennotiert", name: lang === "en" ? "Listed equity & corporate bonds" : "Börsennotierte Aktien & Unternehmensanleihen", listed: true },
     ].map((ac) => {
       const ls = loans.filter((l) => l.listed === ac.listed);
       const out = sum(ls, (l) => l.outstanding), fin = sum(ls, (l) => l.financed);
@@ -318,5 +327,5 @@
     return rows;
   }
 
-  return { SECTORS, ENERGY_EF, METHODS, COLUMNS, calcLoan, calcPortfolio, parseCSV, toCSV, samplePortfolio, assetEF };
+  return { SECTORS, ENERGY_EF, METHODS, METHODS_EN, COLUMNS, calcLoan, calcPortfolio, parseCSV, toCSV, samplePortfolio, assetEF };
 });

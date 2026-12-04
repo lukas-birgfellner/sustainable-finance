@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Responsible-Financing-Check · Prototyp</title>
+<title>Policy-Check · Prototyp</title>
+<meta name="title-en" content="Policy check · prototype">
+<script src="../shared/i18n.js"></script>
 <link rel="stylesheet" href="../shared/theme.css">
 <style>
   .picker { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -64,43 +66,62 @@
 <body>
 <header class="topbar no-print">
   <div class="topbar-in">
-    <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small>Prototypen</small></a>
+    <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small data-en="Prototypes">Prototypen</small></a>
     <nav class="nav">
-      <a href="../">Übersicht</a>
+      <a href="../" data-en="Overview">Übersicht</a>
       <a href="./" aria-current="page">Policy-Check</a>
-      <a href="../pcaf-demo/">PCAF-Rechner</a>
-      <a href="../pcaf-demo/datenaufnahme.html">Datenaufnahme</a>
+      <a href="../pcaf-demo/" data-en="PCAF calculator">PCAF-Rechner</a>
+      <a href="../pcaf-demo/datenaufnahme.html" data-en="Data intake">Datenaufnahme</a>
     </nav>
   </div>
 </header>
 <section class="hero no-print">
   <div class="hero-in">
-    <div class="eyebrow">Prototyp · Group Responsible Financing Policy v5.0</div>
-    <h1>Responsible-Financing-Check</h1>
-    <p>Prüft einen Kunden oder eine Finanzierung gegen die öffentliche Group Responsible Financing Policy der Erste Group (gültig ab 1.12.2025). Jeder Befund nennt den Abschnitt der Richtlinie. Wo die Richtlinie unbestimmt ist, meldet der Check <strong>Auslegungsbedarf</strong>, statt eine Entscheidung vorzutäuschen.</p>
-    <div class="chips"><span class="chip">Regelbasiert und nachvollziehbar</span><span class="chip">13 Testfälle</span><span class="chip">Nachweis-Checkliste</span><span class="chip">Läuft lokal im Browser</span></div>
+    <div class="eyebrow" data-en="Prototype · based on Erste Group’s public Responsible Financing Policy v5.0">Prototyp · auf Basis der öffentlichen Responsible Financing Policy v5.0 der Erste Group</div>
+    <h1 data-en="Does this loan comply with the bank’s financing policy?">Ist dieser Kredit mit der Finanzierungsrichtlinie vereinbar?</h1>
+    <p data-en="Pick a client, get the answer in seconds: compliant or not, which section of the policy applies, what evidence is missing and what the next step is.">Kunde auswählen, Antwort in Sekunden: konform oder nicht, welcher Abschnitt der Richtlinie greift, welche Nachweise fehlen und was der nächste Schritt ist.</p>
   </div>
 </section>
 
 <main>
+  <div class="intro no-print">
+    <div>
+      <div class="k problem" data-en="The problem">Das Problem</div>
+      <p data-en="A bank’s responsible financing policy has dozens of sector rules (coal, oil &amp; gas, defence, biodiversity, gambling). For every deal someone has to work out by hand which rules apply. That is slow and not always consistent.">Die Finanzierungsrichtlinie einer Bank hat dutzende Sektorregeln (Kohle, Öl &amp; Gas, Rüstung, Biodiversität, Glücksspiel). Für jedes Geschäft muss jemand von Hand herausfinden, welche greifen. Das ist langsam und nicht immer einheitlich.</p>
+    </div>
+    <div>
+      <div class="k solution" data-en="What this tool does">Was das Werkzeug macht</div>
+      <p data-en="It turns the published policy into fixed, tested rules. Same input, same answer, every time, and every result points to the policy section behind it. Where the policy itself is vague, it says so instead of guessing.">Es übersetzt die veröffentlichte Richtlinie in feste, getestete Regeln. Gleiche Angaben, gleiche Antwort, und jedes Ergebnis nennt den Abschnitt der Richtlinie. Wo die Richtlinie selbst unklar ist, sagt es das, statt zu raten.</p>
+    </div>
+    <div>
+      <div class="k how" data-en="Try it in 3 steps">In 3 Schritten ausprobieren</div>
+      <ol>
+        <li data-en="Pick an example client below, e.g. the coal power producer.">Unten einen Beispielkunden wählen, z. B. den Kohleverstromer.</li>
+        <li data-en="Read the result on the right: verdict, next step, missing evidence.">Rechts das Ergebnis lesen: Urteil, nächster Schritt, fehlende Nachweise.</li>
+        <li data-en="Change any answer on the left (e.g. tick “phase-out by 2030”) and watch the result update.">Links eine Angabe ändern (z. B. „Ausstieg bis 2030“ anhaken) und zusehen, wie sich das Ergebnis ändert.</li>
+      </ol>
+    </div>
+  </div>
+
   <div class="tabs no-print" role="tablist">
-    <button role="tab" data-tab="check" aria-selected="true">Einzelprüfung</button>
-    <button role="tab" data-tab="test" aria-selected="false">Richtlinie im Test</button>
-    <button role="tab" data-tab="method" aria-selected="false">Methodik</button>
+    <button role="tab" data-tab="check" aria-selected="true" data-en="Check a client">Kunden prüfen</button>
+    <button role="tab" data-tab="test" aria-selected="false" data-en="What testing revealed about the policy">Was der Test über die Richtlinie zeigt</button>
+    <button role="tab" data-tab="method" aria-selected="false" data-en="How it works">So funktioniert es</button>
   </div>
 
   <!-- ============ Einzelprüfung ============ -->
   <div data-panel="check">
-    <section class="card no-print">
-      <div class="row"><h2 style="margin:0">Testfall laden</h2><span class="spacer"></span>
-        <button class="btn small ghost" id="btnReset">Leeren Fall beginnen</button></div>
-      <p class="sub" style="margin-top:4px">Fiktive Fälle, die je eine Regel oder eine Lücke der Richtlinie zeigen. Alle Felder lassen sich danach ändern.</p>
+    <section class="card no-print" id="caseCard">
+      <div class="row"><h2 style="margin:0"><span class="stepnum">1</span><span data-en="Pick an example client">Beispielkunden wählen</span></h2><span class="spacer"></span>
+        <button class="btn small ghost" id="btnReset" data-en="Start with an empty case">Mit leerem Fall beginnen</button></div>
+      <p class="sub" style="margin-top:4px" data-en="Fictitious clients, each showing one rule or one gap in the policy. All answers can be changed afterwards.">Erfundene Kunden, die je eine Regel oder eine Lücke der Richtlinie zeigen. Alle Angaben lassen sich danach ändern.</p>
       <div class="picker" id="cases"></div>
     </section>
 
     <div class="layout">
       <section class="card no-print" id="formCard">
-        <h2>Fall erfassen</h2>
+        <h2 style="margin-bottom:4px"><span class="stepnum">2</span><span data-en="Describe the deal">Geschäft beschreiben</span></h2>
+        <p class="hint" style="margin:0 0 12px" data-en="Every change updates the result immediately. Sections with a number contain answers that matter for this case.">Jede Änderung aktualisiert sofort das Ergebnis. Abschnitte mit einer Zahl enthalten Angaben, die für diesen Fall zählen.</p>
         <div id="form"></div>
       </section>
       <section class="sticky">
@@ -111,22 +132,23 @@
 
   <!-- ============ Richtlinie im Test ============ -->
   <div data-panel="test" hidden>
+    <div class="note-box" style="margin-bottom:16px" data-en="Running all 13 example clients through the check is a stress test for the policy itself. It shows where the rules give no clear answer, which is useful input for the next policy revision.">Alle 13 Beispielkunden durch den Check zu schicken ist ein Belastungstest für die Richtlinie selbst. Er zeigt, wo die Regeln keine eindeutige Antwort geben. Das ist nützlicher Input für die nächste Überarbeitung der Richtlinie.</div>
     <div class="tiles" id="testTiles"></div>
     <section class="card">
-      <h2>Ergebnis über alle Testfälle</h2>
-      <p class="sub">Alle Testfälle laufen durch den Check. Die Tabelle zeigt das Ergebnis und die Stellen, an denen die Richtlinie keine eindeutige Antwort gibt. Klick auf eine Zeile öffnet den Fall in der Einzelprüfung.</p>
+      <h2 data-en="Results across all example clients">Ergebnis über alle Beispielkunden</h2>
+      <p class="sub" data-en="Click a row to open the case.">Klick auf eine Zeile öffnet den Fall.</p>
       <div class="dist" id="dist" role="img"></div>
       <div class="row muted" id="distLegend" style="font-size:13px;margin-bottom:12px"></div>
       <div class="tablewrap"><table id="matrix"></table></div>
     </section>
     <section class="card">
-      <h2>Wo die Richtlinie nachgeschärft werden könnte</h2>
-      <p class="sub">Unbestimmte Begriffe und Lücken, die der Check in den Testfällen gemeldet hat, nach Abschnitt sortiert.</p>
+      <h2 data-en="Where the policy could be sharpened">Wo die Richtlinie nachgeschärft werden könnte</h2>
+      <p class="sub" data-en="Vague terms and gaps the check flagged in the example cases, sorted by section.">Unbestimmte Begriffe und Lücken, die der Check in den Beispielfällen gemeldet hat, nach Abschnitt sortiert.</p>
       <div class="tablewrap"><table class="terms" id="terms"></table></div>
     </section>
     <section class="card">
-      <h2>Formale Befunde aus dem Lesen der Richtlinie</h2>
-      <ol class="formal">
+      <h2 data-en="Formal findings from reading the policy">Formale Befunde aus dem Lesen der Richtlinie</h2>
+      <ol class="formal" data-l="de">
         <li><strong>Verweis ins Leere, 5.5:</strong> Die Verlängerung des Kohleausstiegs verweist viermal auf „Chapter 5.5.1 … Decision Grid for Extension Period“. Dieses Kapitel fehlt in der öffentlichen Fassung, im Text wie im Inhaltsverzeichnis.</li>
         <li><strong>Falsche Querverweise:</strong> 3.1 verweist für die Eskalation auf Kapitel 3.3 (dort steht der Länderindex). 4.3.2 verweist auf „Chapter 3.4 – NFR-CI“, das es nicht gibt.</li>
         <li><strong>Uneinheitliche Begriffe:</strong> „NFR-CI“ und „NFR-CPI“ für denselben Index (4.3).</li>
@@ -134,32 +156,46 @@
         <li><strong>Widerspruch im Rüstungskapitel:</strong> Unter „Not eligible“ steht als Punkt iii, dass die Transaktion bei Compliance-Bedenken (AML, Sanktionen, Exportkontrolle) unter der Standard-Governance „may proceed“.</li>
         <li><strong>Kohleausstieg ist eskalierbar:</strong> Alle Kohleregeln sind „Not eligible“ und keine „Exclusion criteria“. Der Ausstieg 2030/2035 kann damit formal per NFR-Entscheid übersteuert werden.</li>
       </ol>
+      <ol class="formal" data-l="en">
+        <li><strong>Reference to a missing chapter, 5.5:</strong> The coal phase-out extension refers four times to “Chapter 5.5.1 … Decision Grid for Extension Period”. This chapter is missing from the public version, both in the text and in the table of contents.</li>
+        <li><strong>Wrong cross-references:</strong> 3.1 refers to chapter 3.3 for escalation (which contains the country index). 4.3.2 refers to “Chapter 3.4 – NFR-CI”, which does not exist.</li>
+        <li><strong>Inconsistent terms:</strong> “NFR-CI” and “NFR-CPI” are used for the same index (4.3).</li>
+        <li><strong>Wrong abbreviation:</strong> “IFC – Industry Foundation Classes” (ch. 8). What is meant is the International Finance Corporation (IFC Performance Standards in 6.1 and 6.5).</li>
+        <li><strong>Contradiction in the defence chapter:</strong> Under “Not eligible”, item iii says the transaction “may proceed” under standard governance if there are compliance concerns (AML, sanctions, export control).</li>
+        <li><strong>Coal phase-out can be escalated:</strong> All coal rules are “Not eligible”, not “Exclusion criteria”. Formally, the 2030/2035 phase-out can therefore be overridden by an NFR decision.</li>
+      </ol>
     </section>
   </div>
 
   <!-- ============ Methodik ============ -->
   <div data-panel="method" hidden>
     <section class="card">
-      <h2>Ergebnisstufen</h2>
-      <p class="sub">Die Stufen folgen der Unterscheidung in Abschnitt 3.1 und den Prozessschritten in 3.2 der Richtlinie. Bei mehreren Befunden bestimmt der strengste das Gesamtergebnis.</p>
+      <h2 data-en="Result levels">Ergebnisstufen</h2>
+      <p class="sub" data-en="The levels follow section 3.1 and the process steps in 3.2 of the policy. With several findings, the strictest one decides the overall result.">Die Stufen folgen Abschnitt 3.1 und den Prozessschritten in 3.2 der Richtlinie. Bei mehreren Befunden bestimmt der strengste das Gesamtergebnis.</p>
       <div class="tablewrap"><table class="levels" id="levels"></table></div>
     </section>
     <section class="card">
-      <h2>Wie der Check arbeitet</h2>
-      <ul>
+      <h2 data-en="How the check works">Wie der Check arbeitet</h2>
+      <ul data-l="de">
         <li><strong>Feste Regeln statt Modell:</strong> Jede Regel ist eine Bedingung im Code mit Verweis auf den Abschnitt der Richtlinie. Gleiche Eingaben führen immer zum gleichen Ergebnis. Das macht den Check prüfbar, auch für Revision und Aufsicht.</li>
         <li><strong>Unbestimmte Begriffe werden sichtbar:</strong> Wo die Richtlinie Begriffe wie „credible transition plan“ oder „severe controversy“ nicht definiert, gibt der Check keine Scheinsicherheit, sondern meldet Auslegungsbedarf.</li>
         <li><strong>Nachweise statt Häkchen:</strong> Für jede bedingte Freigabe listet der Check die Unterlagen, die vor der Entscheidung vorliegen müssen.</li>
-        <li><strong>Getestet:</strong> 20 automatische Tests sichern die Regeln und die Testfälle ab.</li>
+        <li><strong>Getestet:</strong> 21 automatische Tests sichern die Regeln und die Beispielfälle ab.</li>
       </ul>
-      <h3>Nicht abgebildet</h3>
-      <p class="sub" style="margin:0">Interne Werte, die nicht öffentlich sind: NFR-Country-Index, Responsible Gaming Score Card, die Entscheidungsraster (nur als Grafik bzw. fehlend). Sie werden als Eingaben behandelt. Ebenfalls nicht abgebildet: Sanktionsprüfung, Kreditentscheidung und die interne Governance.</p>
+      <ul data-l="en">
+        <li><strong>Fixed rules, not a model:</strong> Each rule is a condition in code that cites the policy section. The same input always gives the same result, which makes the check auditable, including for internal audit and supervisors.</li>
+        <li><strong>Vague terms become visible:</strong> Where the policy does not define terms such as “credible transition plan” or “severe controversy”, the check does not pretend to be certain but flags a need for interpretation.</li>
+        <li><strong>Evidence, not tick boxes:</strong> For every conditional approval, the check lists the documents that must be available before the decision.</li>
+        <li><strong>Tested:</strong> 21 automated tests cover the rules and the example cases.</li>
+      </ul>
+      <h3 data-en="Not covered">Nicht abgebildet</h3>
+      <p class="sub" style="margin:0" data-en="Internal values that are not public: the NFR country index, the Responsible Gaming Score Card and the decision grids (only shown as graphics or missing). They are treated as inputs. Also not covered: sanctions screening, the credit decision and internal governance.">Interne Werte, die nicht öffentlich sind: NFR-Country-Index, Responsible Gaming Score Card, die Entscheidungsraster (nur als Grafik bzw. fehlend). Sie werden als Eingaben behandelt. Ebenfalls nicht abgebildet: Sanktionsprüfung, Kreditentscheidung und die interne Governance.</p>
     </section>
   </div>
 </main>
 
 <footer class="sitefoot">
-  <p>Eigenständiges Demo-Projekt auf Basis des öffentlich verfügbaren Dokuments „Group Responsible Financing Policy“ (EG_A_40017, Disclosure: Public, Version 5.0). Nicht mit der Erste Group verbunden, keine Anwendung der Erste Group und keine Rechtsberatung. Alle Kundennamen sind erfunden.</p>
+  <p data-en="Independent demo project based on the publicly available document “Group Responsible Financing Policy” (EG_A_40017, Disclosure: Public, version 5.0). Not affiliated with Erste Group, not an Erste Group application and not legal advice. All client names are fictitious.">Eigenständiges Demo-Projekt auf Basis des öffentlich verfügbaren Dokuments „Group Responsible Financing Policy“ (EG_A_40017, Disclosure: Public, Version 5.0). Nicht mit der Erste Group verbunden, keine Anwendung der Erste Group und keine Rechtsberatung. Alle Kundennamen sind erfunden.</p>
 </footer>
 <div class="toast" id="toast"></div>
 
@@ -168,12 +204,19 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const EN = I18N.lang === "en";
+  const L = (x) => (Array.isArray(x) ? t(x[0], x[1]) : x);
+  const opts = { lang: I18N.lang };
   const ICON = { OK: "✓", COND: "!", NE: "↑", EX: "✕", OUT: "–" };
-  const SHORT = { OK: "Konform", COND: "Mit Nachweisen", NE: "Eskalation", EX: "Ausgeschlossen", OUT: "Nicht im Scope" };
+  const SHORT = EN
+    ? { OK: "Compliant", COND: "With evidence", NE: "Escalation", EX: "Excluded", OUT: "Out of scope" }
+    : { OK: "Konform", COND: "Mit Nachweisen", NE: "Eskalation", EX: "Ausgeschlossen", OUT: "Nicht im Scope" };
   const ORDER = ["EX", "NE", "COND", "OK", "OUT"];
+  const caseTitle = (c) => (EN ? c.title_en : c.titel);
+  const clientName = (s) => (EN ? String(s || "").replace("(fiktiv)", "(fictitious)") : s);
   let current = null, currentTitle = "", checked = new Set();
 
-  const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); };
+  const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1800); };
   const tag = (level) => `<span class="tag lv-${level}">${ICON[level]} ${SHORT[level]}</span>`;
 
   // ---------- Tabs ----------
@@ -185,73 +228,73 @@
 
   // ---------- Formular ----------
   const FORM = [
-    ["Geschäft", true, [
-      ["kunde", "Kunde", "text"],
-      ["segment", "Segment", "select", { corporate: "Corporates", markets: "Markets / Financial Institutions", retail: "Retail" }],
-      ["finanzierung", "Art", "select", { unternehmen: "Unternehmensfinanzierung", projekt: "Projektfinanzierung", handel: "Handelsfinanzierung" }],
-      ["betrag_eur", "Betrag (€)", "number"],
-      ["laufzeit_bis", "Laufzeit bis (Jahr)", "number"],
-      ["neukunde", "Neukunde", "cb"],
-      ["im_limit", "Innerhalb eines genehmigten Limits", "cb"],
-      ["passiv", "Bank nur passiver Intermediär", "cb"],
-      ["land", "Land Gegenpartei / Projekt", "select", { eu_home: "EU / Erste-Heimmärkte", nato: "NATO-Staat (außerhalb EU)", partner: "Strategischer EU-Partner", sonstig: "Sonstiges Land" }],
-      ["nfr_ci", "NFR-Länderindex (1–10, leer = unbekannt)", "number"],
-      ["taxonomie", "Als EU-taxonomiekonform eingestuft", "cb"],
+    [["Geschäft", "Deal"], true, [
+      ["kunde", ["Kunde", "Client"], "text"],
+      ["segment", ["Segment", "Segment"], "select", { corporate: ["Corporates", "Corporates"], markets: ["Markets / Financial Institutions", "Markets / financial institutions"], retail: ["Retail", "Retail"] }],
+      ["finanzierung", ["Art", "Type"], "select", { unternehmen: ["Unternehmensfinanzierung", "Corporate financing"], projekt: ["Projektfinanzierung", "Project finance"], handel: ["Handelsfinanzierung", "Trade finance"] }],
+      ["betrag_eur", ["Betrag (€)", "Amount (EUR)"], "number"],
+      ["laufzeit_bis", ["Laufzeit bis (Jahr)", "Tenor until (year)"], "number"],
+      ["neukunde", ["Neukunde", "New client"], "cb"],
+      ["im_limit", ["Innerhalb eines genehmigten Limits", "Within an approved limit"], "cb"],
+      ["passiv", ["Bank nur passiver Intermediär", "Bank only a passive intermediary"], "cb"],
+      ["land", ["Land Gegenpartei / Projekt", "Country of counterparty / project"], "select", { eu_home: ["EU / Erste-Heimmärkte", "EU / Erste home markets"], nato: ["NATO-Staat (außerhalb EU)", "NATO country (outside EU)"], partner: ["Strategischer EU-Partner", "Strategic EU partner"], sonstig: ["Sonstiges Land", "Other country"] }],
+      ["nfr_ci", ["NFR-Länderindex (1–10, leer = unbekannt)", "NFR country index (1–10, empty = unknown)"], "number"],
+      ["taxonomie", ["Als EU-taxonomiekonform eingestuft", "Classified as EU Taxonomy-aligned"], "cb"],
     ]],
-    ["Umsatzanteile (%)", true, [
-      ["anteil_kohle_bergbau", "Kohlebergbau", "number"], ["anteil_kohle_strom", "Kohleverstromung / -wärme", "number"],
-      ["anteil_oel_gas", "Öl & Gas", "number"], ["anteil_unkonventionell", "Unkonventionelle Förderung", "number"],
-      ["anteil_gluecksspiel", "Glücksspiel", "number"],
+    [["Umsatzanteile (%)", "Revenue shares (%)"], true, [
+      ["anteil_kohle_bergbau", ["Kohlebergbau", "Coal mining"], "number"], ["anteil_kohle_strom", ["Kohleverstromung / -wärme", "Coal power / heat"], "number"],
+      ["anteil_oel_gas", ["Öl & Gas", "Oil & gas"], "number"], ["anteil_unkonventionell", ["Unkonventionelle Förderung", "Unconventional oil & gas"], "number"],
+      ["anteil_gluecksspiel", ["Glücksspiel", "Gambling"], "number"],
     ]],
-    ["Öl & Gas", false, [
-      ["oelsand", "Ölsand-/Teersand-Bezug", "cb"], ["arktis", "Arktis (AMAP-Gebiet)", "cb"], ["fracking", "Fracking-Bezug", "cb"],
-      ["explorations_projekt", "Exploration / Greenfield", "cb"], ["gas_energiesicherheit", "Gas für Energiesicherheit / Russland-Unabhängigkeit", "cb"],
-      ["umwelt_aktionsplan", "Umwelt-Aktionsplan liegt vor", "cb"], ["stakeholder_plan", "Stakeholder-Plan liegt vor", "cb"], ["risikogebiet", "Überwiegend in Hochrisikogebiet", "cb"],
+    [["Öl & Gas", "Oil & gas"], false, [
+      ["oelsand", ["Ölsand-/Teersand-Bezug", "Oil sands / tar sands"], "cb"], ["arktis", ["Arktis (AMAP-Gebiet)", "Arctic (AMAP area)"], "cb"], ["fracking", ["Fracking-Bezug", "Fracking"], "cb"],
+      ["explorations_projekt", ["Exploration / Greenfield", "Exploration / greenfield"], "cb"], ["gas_energiesicherheit", ["Gas für Energiesicherheit / Russland-Unabhängigkeit", "Gas for energy security / independence from Russia"], "cb"],
+      ["umwelt_aktionsplan", ["Umwelt-Aktionsplan liegt vor", "Environmental action plan available"], "cb"], ["stakeholder_plan", ["Stakeholder-Plan liegt vor", "Stakeholder plan available"], "cb"], ["risikogebiet", ["Überwiegend in Hochrisikogebiet", "Mainly in a high-risk area"], "cb"],
     ]],
-    ["Kohle", false, [
-      ["kohle_asset_direkt", "Direkte Finanzierung eines Kohle-Assets", "cb"], ["kohle_wartung_sicherheit", "Nur Sicherheit / Wartung / Umweltverbesserung", "cb"],
-      ["kohle_ausbau", "Kunde baut Kohlekapazität aus", "cb"], ["kohle_lieferkette", "Dedizierte Kohle-Lieferkette", "cb"],
-      ["kohle_handel", "Kohlehandel / -lagerung", "cb"], ["petcoke", "Petrolkoks", "cb"], ["kohle_metallurgisch", "Industrieller Einsatz (Stahl, Zement …)", "cb"],
-      ["transitionsplan_2025", "Transitionsplan bis Ende 2025 eingereicht", "cb"], ["ausstieg_2030", "Ausstieg bis 2030 zugesagt", "cb"], ["verlaengerung", "Verlängerung gewährt", "cb"],
+    [["Kohle", "Coal"], false, [
+      ["kohle_asset_direkt", ["Direkte Finanzierung eines Kohle-Assets", "Direct financing of a coal asset"], "cb"], ["kohle_wartung_sicherheit", ["Nur Sicherheit / Wartung / Umweltverbesserung", "Only safety / maintenance / environmental upgrade"], "cb"],
+      ["kohle_ausbau", ["Kunde baut Kohlekapazität aus", "Client expands coal capacity"], "cb"], ["kohle_lieferkette", ["Dedizierte Kohle-Lieferkette", "Dedicated coal supply chain"], "cb"],
+      ["kohle_handel", ["Kohlehandel / -lagerung", "Coal trading / storage"], "cb"], ["petcoke", ["Petrolkoks", "Petroleum coke"], "cb"], ["kohle_metallurgisch", ["Industrieller Einsatz (Stahl, Zement …)", "Industrial use (steel, cement …)"], "cb"],
+      ["transitionsplan_2025", ["Transitionsplan bis Ende 2025 eingereicht", "Transition plan submitted by end of 2025"], "cb"], ["ausstieg_2030", ["Ausstieg bis 2030 zugesagt", "Phase-out by 2030 committed"], "cb"], ["verlaengerung", ["Verlängerung gewährt", "Extension granted"], "cb"],
     ]],
-    ["Kernenergie & Erneuerbare", false, [
-      ["kern", "Kernenergie", "select", { keine: "kein Bezug", bestand: "Bestandsanlage", neubau: "Neubau / Ausbau", uran: "Uran / Brennstoff", rueckbau: "Rückbau / Entsorgung" }],
-      ["kern_unverzichtbar", "Staatlich als unverzichtbar eingestuft", "cb"],
-      ["biomasse", "Biomasse / Biogas", "cb"], ["wasserkraft", "Wasserkraft", "cb"], ["kleinwasserkraft", "Kleinwasserkraft", "cb"],
-      ["uvp", "UVP liegt vor", "cb"], ["unabh_tdd", "Unabhängige technische DD liegt vor", "cb"],
+    [["Kernenergie & Erneuerbare", "Nuclear & renewables"], false, [
+      ["kern", ["Kernenergie", "Nuclear"], "select", { keine: ["kein Bezug", "none"], bestand: ["Bestandsanlage", "Existing plant"], neubau: ["Neubau / Ausbau", "New build / expansion"], uran: ["Uran / Brennstoff", "Uranium / fuel"], rueckbau: ["Rückbau / Entsorgung", "Decommissioning / disposal"] }],
+      ["kern_unverzichtbar", ["Staatlich als unverzichtbar eingestuft", "Classified as indispensable by the state"], "cb"],
+      ["biomasse", ["Biomasse / Biogas", "Biomass / biogas"], "cb"], ["wasserkraft", ["Wasserkraft", "Hydropower"], "cb"], ["kleinwasserkraft", ["Kleinwasserkraft", "Small hydropower"], "cb"],
+      ["uvp", ["UVP liegt vor", "EIA available"], "cb"], ["unabh_tdd", ["Unabhängige technische DD liegt vor", "Independent technical DD available"], "cb"],
     ]],
-    ["Rüstung", false, [
-      ["waffen", "Produkt", "select", { keine: "kein Bezug", kontrovers: "Kontroverse Waffen", gross_klein: "Groß- / Kleinwaffen", passiv: "Passiv (Schutzausrüstung)", neutral: "Neutral (Abrüstung)", dual_use: "Dual-Use", jagd_sport: "Jagd- / Sportwaffen" }],
-      ["mikrokunde", "Mikrokunde", "cb"], ["embargo", "Embargoland", "cb"], ["menschenrechte", "Bezug zu Menschenrechtsverletzungen", "cb"],
-      ["verurteilungen", "Einschlägige Verurteilungen", "cb"], ["kyc_aml", "KYC/AML aller Partner bestanden", "cb"],
+    [["Rüstung", "Defence"], false, [
+      ["waffen", ["Produkt", "Product"], "select", { keine: ["kein Bezug", "none"], kontrovers: ["Kontroverse Waffen", "Controversial weapons"], gross_klein: ["Groß- / Kleinwaffen", "Major / small arms"], passiv: ["Passiv (Schutzausrüstung)", "Passive (protective equipment)"], neutral: ["Neutral (Abrüstung)", "Neutral (disarmament)"], dual_use: ["Dual-Use", "Dual use"], jagd_sport: ["Jagd- / Sportwaffen", "Hunting / sporting weapons"] }],
+      ["mikrokunde", ["Mikrokunde", "Micro client"], "cb"], ["embargo", ["Embargoland", "Embargo country"], "cb"], ["menschenrechte", ["Bezug zu Menschenrechtsverletzungen", "Link to human rights violations"], "cb"],
+      ["verurteilungen", ["Einschlägige Verurteilungen", "Relevant convictions"], "cb"], ["kyc_aml", ["KYC/AML aller Partner bestanden", "KYC/AML passed for all parties"], "cb"],
     ]],
-    ["Biodiversität & Landwirtschaft", false, [
-      ["schutzgebiet", "In / mit Wirkung auf Schutzgebiet (UNESCO, Ramsar, IUCN I–II, Natura 2000)", "cb"],
-      ["grossprojekt", "UVP-pflichtiges Großprojekt", "cb"], ["entwaldung", "Primärwald- / HCV2-Rodung", "cb"],
-      ["forst_hochrisiko", "Forstbetrieb in Forest-500-Hochrisikoland", "cb"], ["fsc_pefc", "FSC / PEFC zertifiziert", "cb"],
-      ["palmoel", "Palmöl Anbau / Handel", "cb"], ["rspo", "RSPO-Mitglied und zertifiziert", "cb"],
-      ["soja_amazonas", "Soja aus dem Amazonasbecken", "cb"], ["rtrs", "RTRS-zertifiziert", "cb"],
-      ["monokultur_jahre", "Monokultur seit (Jahren)", "number"], ["bodenbearbeitung_pro_jahr", "Bodenbearbeitungen pro Jahr", "number"],
-      ["gewaesser_verstoss", "Verstoß Gewässer- / Grundwasserschutz", "cb"],
+    [["Biodiversität & Landwirtschaft", "Biodiversity & agriculture"], false, [
+      ["schutzgebiet", ["In / mit Wirkung auf Schutzgebiet (UNESCO, Ramsar, IUCN I–II, Natura 2000)", "In / affecting a protected area (UNESCO, Ramsar, IUCN I–II, Natura 2000)"], "cb"],
+      ["grossprojekt", ["UVP-pflichtiges Großprojekt", "Large project requiring an EIA"], "cb"], ["entwaldung", ["Primärwald- / HCV2-Rodung", "Primary forest / HCV2 clearing"], "cb"],
+      ["forst_hochrisiko", ["Forstbetrieb in Forest-500-Hochrisikoland", "Forestry in a Forest 500 high-risk country"], "cb"], ["fsc_pefc", ["FSC / PEFC zertifiziert", "FSC / PEFC certified"], "cb"],
+      ["palmoel", ["Palmöl Anbau / Handel", "Palm oil cultivation / trade"], "cb"], ["rspo", ["RSPO-Mitglied und zertifiziert", "RSPO member and certified"], "cb"],
+      ["soja_amazonas", ["Soja aus dem Amazonasbecken", "Soy from the Amazon basin"], "cb"], ["rtrs", ["RTRS-zertifiziert", "RTRS certified"], "cb"],
+      ["monokultur_jahre", ["Monokultur seit (Jahren)", "Monoculture for (years)"], "number"], ["bodenbearbeitung_pro_jahr", ["Bodenbearbeitungen pro Jahr", "Tillage operations per year"], "number"],
+      ["gewaesser_verstoss", ["Verstoß Gewässer- / Grundwasserschutz", "Breach of water / groundwater protection"], "cb"],
     ]],
-    ["Glücksspiel", false, [
-      ["gluecksspiel", "Tätigkeit", "select", { keins: "kein Bezug", lotterie: "Lotterie", gluecksspiel: "Glücksspiel / Casino", wetten: "Sportwetten" }],
-      ["scorecard", "Score Card Gesamtpunkte", "number"], ["scorecard_mindestwerte", "Mindestwerte Jugendschutz / Limits / Kredit erfüllt", "cb"],
-      ["humanitaer", "Staatlich / humanitärer Zweck", "cb"], ["top3_national", "Top 3 Score Card im Land", "cb"],
-      ["compliance_fragebogen", "Compliance-Fragebogen erfüllt", "cb"], ["rechtsstreit", "Verfahren mit Aufsicht", "cb"],
-      ["kontroverse", "Schwere Kontroverse", "cb"], ["kundengelder", "Hält Kundengelder über Minimum", "cb"],
+    [["Glücksspiel", "Gambling"], false, [
+      ["gluecksspiel", ["Tätigkeit", "Activity"], "select", { keins: ["kein Bezug", "none"], lotterie: ["Lotterie", "Lottery"], gluecksspiel: ["Glücksspiel / Casino", "Gaming / casino"], wetten: ["Sportwetten", "Sports betting"] }],
+      ["scorecard", ["Score Card Gesamtpunkte", "Score card total points"], "number"], ["scorecard_mindestwerte", ["Mindestwerte Jugendschutz / Limits / Kredit erfüllt", "Minimum scores for minors / limits / credit met"], "cb"],
+      ["humanitaer", ["Staatlich / humanitärer Zweck", "State-owned / humanitarian purpose"], "cb"], ["top3_national", ["Top 3 Score Card im Land", "Top 3 score card in the country"], "cb"],
+      ["compliance_fragebogen", ["Compliance-Fragebogen erfüllt", "Compliance questionnaire met"], "cb"], ["rechtsstreit", ["Verfahren mit Aufsicht", "Proceedings with the regulator"], "cb"],
+      ["kontroverse", ["Schwere Kontroverse", "Severe controversy"], "cb"], ["kundengelder", ["Hält Kundengelder über Minimum", "Holds client funds above minimum"], "cb"],
     ]],
   ];
   const NULLABLE = new Set(["nfr_ci", "scorecard", "laufzeit_bis"]);
 
   function renderForm() {
     $("form").innerHTML = FORM.map(([title, open, fields], i) =>
-      `<details class="sec-block" data-sec="${i}" ${open ? "open" : ""}><summary>${esc(title)}<span class="badge"></span></summary><div class="fields">` +
-      fields.map(([k, label, type, opts]) => {
+      `<details class="sec-block" data-sec="${i}" ${open ? "open" : ""}><summary>${esc(L(title))}<span class="badge"></span></summary><div class="fields">` +
+      fields.map(([k, label, type, o]) => {
         const id = "f_" + k;
-        if (type === "cb") return `<div class="f cb"><input type="checkbox" id="${id}" data-k="${k}"><label for="${id}">${esc(label)}</label></div>`;
-        if (type === "select") return `<div class="f"><label for="${id}">${esc(label)}</label><select id="${id}" data-k="${k}">${Object.entries(opts).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select></div>`;
-        return `<div class="f"><label for="${id}">${esc(label)}</label><input type="${type}" id="${id}" data-k="${k}" ${type === "number" ? 'step="any" inputmode="decimal"' : ""}></div>`;
+        if (type === "cb") return `<div class="f cb"><input type="checkbox" id="${id}" data-k="${k}"><label for="${id}">${esc(L(label))}</label></div>`;
+        if (type === "select") return `<div class="f"><label for="${id}">${esc(L(label))}</label><select id="${id}" data-k="${k}">${Object.entries(o).map(([v, l]) => `<option value="${v}">${esc(L(l))}</option>`).join("")}</select></div>`;
+        return `<div class="f"><label for="${id}">${esc(L(label))}</label><input type="${type}" id="${id}" data-k="${k}" ${type === "number" ? 'step="any" inputmode="decimal"' : ""}></div>`;
       }).join("") + `</div></details>`).join("");
     $("form").addEventListener("input", () => { markCase(null); currentTitle = ""; checked = new Set(); run(); });
   }
@@ -261,7 +304,7 @@
     document.querySelectorAll("#form [data-k]").forEach((el) => {
       const v = c[el.dataset.k];
       if (el.type === "checkbox") el.checked = !!v;
-      else el.value = v === null || v === undefined ? "" : v;
+      else el.value = v === null || v === undefined ? "" : (el.dataset.k === "kunde" ? clientName(v) : v);
     });
   }
 
@@ -291,35 +334,36 @@
   function run() {
     const input = readForm();
     updateBadges(input);
-    const r = PolicyCheck.evaluate(input);
+    const r = PolicyCheck.evaluate(input, opts);
     current = { input, r };
-    history.replaceState(null, "", "#fall=" + PolicyCheck.encodeCase(input));
+    history.replaceState(null, "", location.search + "#fall=" + PolicyCheck.encodeCase(input));
 
     const groups = {};
-    r.findings.forEach((f) => (groups[PolicyCheck.chapterOf(f.section)] ??= []).push(f));
+    r.findings.forEach((f) => (groups[PolicyCheck.chapterOf(f.section, I18N.lang)] ??= []).push(f));
     const done = r.evidence.filter((e) => checked.has(e)).length;
     const counts = ORDER.filter((l) => r.counts[l]).map((l) => `<span class="tag lv-${l}">${r.counts[l]} × ${SHORT[l]}</span>`).join("");
 
     $("result").innerHTML =
-      `<div class="print-only"><h2>Prüfbericht Responsible Financing</h2><p class="muted">Erstellt am ${new Date().toLocaleDateString("de-AT")} mit dem Prototyp „Responsible-Financing-Check“. ${esc(r.source)}.</p></div>` +
+      `<h2 class="no-print" style="margin:0 0 12px"><span class="stepnum">3</span>${t("Ergebnis", "Result")}</h2>` +
+      `<div class="print-only"><h2>${t("Prüfbericht Responsible Financing", "Responsible financing screening report")}</h2><p class="muted">${t("Erstellt am", "Created on")} ${new Date().toLocaleDateString(I18N.locale)} ${t("mit dem Prototyp „Responsible-Financing-Check“.", "with the prototype “Responsible Financing Check”.")} ${esc(r.source)}.</p></div>` +
       `<div class="verdict lv-${r.verdict}"><span class="icon">${ICON[r.verdict]}</span><div><div class="v-title">${esc(r.verdictLabel)}</div>` +
-      `<div class="v-sub">${esc(r.kunde || "Ohne Kundennamen")}${currentTitle ? " · " + esc(currentTitle) : ""}</div></div></div>` +
+      `<div class="v-sub">${esc(r.kunde || t("Ohne Kundennamen", "No client name"))}${currentTitle ? " · " + esc(currentTitle) : ""}</div></div></div>` +
       `<div class="counts">${counts}</div>` +
-      `<div class="note-box next"><b>Nächster Schritt (${esc(r.nextStep.section)})</b>${esc(r.nextStep.text)}</div>` +
-      `<div class="row actions no-print"><button class="btn small primary" id="btnPrint">Prüfbericht drucken / PDF</button><button class="btn small" id="btnLink">Link zu diesem Fall kopieren</button><button class="btn small ghost" id="btnJson">JSON</button></div>` +
-      (r.scopeReasons.length ? `<h3>Geltungsbereich</h3><ul class="scope">${r.scopeReasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "") +
-      `<h3>Befunde</h3>` +
+      `<div class="note-box next"><b>${t("Nächster Schritt", "Next step")} (${esc(r.nextStep.section)})</b>${esc(r.nextStep.text)}</div>` +
+      `<div class="row actions no-print"><button class="btn small primary" id="btnPrint">${t("Prüfbericht drucken / PDF", "Print report / PDF")}</button><button class="btn small" id="btnLink">${t("Link zu diesem Fall kopieren", "Copy link to this case")}</button><button class="btn small ghost" id="btnJson">JSON</button></div>` +
+      (r.scopeReasons.length ? `<h3>${t("Geltungsbereich", "Scope")}</h3><ul class="scope">${r.scopeReasons.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "") +
+      `<h3>${t("Befunde", "Findings")}</h3>` +
       Object.entries(groups).map(([ch, fs]) => `<div class="chapter"><h4>${esc(ch)}</h4>` +
         fs.map((f) => `<div class="finding"><div>${tag(f.level)}</div><div class="sec">${esc(f.section)}</div><div>${esc(f.text)}</div></div>`).join("") + `</div>`).join("") +
-      (r.evidence.length ? `<h3>Benötigte Nachweise <span class="muted" style="font-weight:500">(${done} von ${r.evidence.length} abgehakt)</span></h3>` +
+      (r.evidence.length ? `<h3>${t("Benötigte Nachweise", "Required evidence")} <span class="muted" style="font-weight:500">(${done} ${t("von", "of")} ${r.evidence.length} ${t("abgehakt", "ticked")})</span></h3>` +
         `<div class="progress"><i style="width:${(done / r.evidence.length) * 100}%"></i></div>` +
         `<ul class="checklist">${r.evidence.map((e, i) => `<li class="${checked.has(e) ? "done" : ""}"><input type="checkbox" id="ev${i}" data-ev="${esc(e)}" ${checked.has(e) ? "checked" : ""}><label for="ev${i}"><span>${esc(e)}</span></label></li>`).join("")}</ul>` : "") +
-      (r.interpretation.length ? `<h3>Auslegungsbedarf in der Richtlinie</h3>` + r.interpretation.map((i) =>
+      (r.interpretation.length ? `<h3>${t("Wo die Richtlinie unklar ist", "Where the policy is unclear")}</h3>` + r.interpretation.map((i) =>
         `<div class="interp"><b>${esc(i.section)}: ${esc(i.term)}</b>${esc(i.why)}</div>`).join("") : "") +
-      `<p class="meta">Quelle: ${esc(r.source)}. Ergebnis eines regelbasierten Prototyps, keine Kreditentscheidung.</p>`;
+      `<p class="meta">${t("Quelle", "Source")}: ${esc(r.source)}. ${t("Ergebnis eines regelbasierten Prototyps, keine Kreditentscheidung.", "Result of a rule-based prototype, not a credit decision.")}</p>`;
 
     $("btnPrint").onclick = () => window.print();
-    $("btnLink").onclick = () => navigator.clipboard.writeText(location.href).then(() => toast("Link kopiert"), () => toast("Kopieren nicht möglich"));
+    $("btnLink").onclick = () => navigator.clipboard.writeText(location.href).then(() => toast(t("Link kopiert", "Link copied")), () => toast(t("Kopieren nicht möglich", "Copying not possible")));
     $("btnJson").onclick = () => {
       const blob = new Blob([JSON.stringify({ eingabe: input, ergebnis: r }, null, 2)], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "policy-check.json"; a.click();
@@ -335,31 +379,32 @@
   function loadCase(id, scroll) {
     const c = PolicyCheck.CASES.find((x) => x.id === id);
     if (!c) return;
-    checked = new Set(); currentTitle = c.titel;
+    checked = new Set(); currentTitle = caseTitle(c);
     setForm(c.input); markCase(c.id); run();
     if (scroll) window.scrollTo({ top: $("formCard").getBoundingClientRect().top + scrollY - 12, behavior: "smooth" });
+    const res = $("result"); res.classList.remove("flash-target"); void res.offsetWidth; res.classList.add("flash-target");
   }
 
-  $("cases").innerHTML = PolicyCheck.CASES.map((c) => `<button data-id="${c.id}">${esc(c.titel)}</button>`).join("");
+  $("cases").innerHTML = PolicyCheck.CASES.map((c) => `<button data-id="${c.id}">${esc(caseTitle(c))}</button>`).join("");
   $("cases").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) loadCase(b.dataset.id, innerWidth < 960); });
   $("btnReset").onclick = () => { setForm({}); markCase(null); currentTitle = ""; checked = new Set(); run(); };
 
   // ---------- Richtlinie im Test ----------
-  const all = PolicyCheck.CASES.map((c) => ({ c, r: PolicyCheck.evaluate(c.input) }));
+  const all = PolicyCheck.CASES.map((c) => ({ c, r: PolicyCheck.evaluate(c.input, opts) }));
   const byLevel = {}; all.forEach(({ r }) => (byLevel[r.verdict] = (byLevel[r.verdict] || 0) + 1));
   const termMap = new Map();
   all.forEach(({ c, r }) => r.interpretation.forEach((i) => {
     const key = i.section + "|" + i.term;
     if (!termMap.has(key)) termMap.set(key, { ...i, cases: [] });
-    termMap.get(key).cases.push(c.titel);
+    termMap.get(key).cases.push(caseTitle(c));
   }));
   const terms = [...termMap.values()].sort((a, b) => a.section.localeCompare(b.section, "de", { numeric: true }));
 
   $("testTiles").innerHTML = [
-    ["Testfälle", all.length, "aus den Kapiteln 1, 4, 5, 6 und 7"],
-    ["Ausgeschlossen", byLevel.EX || 0, "keine Risikoakzeptanz möglich"],
-    ["Eskalation", byLevel.NE || 0, "NFR-Entscheid nötig"],
-    ["Stellen mit Auslegungsbedarf", terms.length, "unbestimmte Begriffe oder Lücken"],
+    [t("Beispielkunden", "Example clients"), all.length, t("aus den Kapiteln 1, 4, 5, 6 und 7", "from chapters 1, 4, 5, 6 and 7")],
+    [t("Ausgeschlossen", "Excluded"), byLevel.EX || 0, t("keine Risikoakzeptanz möglich", "no risk acceptance possible")],
+    [t("Eskalation", "Escalation"), byLevel.NE || 0, t("NFR-Entscheid nötig", "NFR decision needed")],
+    [t("Unklare Stellen", "Unclear points"), terms.length, t("unbestimmte Begriffe oder Lücken", "vague terms or gaps")],
   ].map(([l, v, n]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
 
   const lvls = ORDER.filter((l) => byLevel[l]);
@@ -367,22 +412,28 @@
   $("dist").innerHTML = lvls.map((l) => `<div class="lv-${l}" style="flex:${byLevel[l]}" title="${SHORT[l]}: ${byLevel[l]}">${byLevel[l]}</div>`).join("");
   $("distLegend").innerHTML = lvls.map((l) => tag(l)).join(" ");
 
-  $("matrix").innerHTML = `<tr><th>Testfall</th><th>Ergebnis</th><th>Wo die Richtlinie unklar ist</th></tr>` +
-    all.map(({ c, r }) => `<tr class="clickable" data-id="${c.id}"><td>${esc(c.titel)}</td><td>${tag(r.verdict)}</td><td>${r.interpretation.map((i) => `<div><span class="muted">${esc(i.section)}</span> ${esc(i.term)}</div>`).join("") || "–"}</td></tr>`).join("");
+  $("matrix").innerHTML = `<tr><th>${t("Beispielkunde", "Example client")}</th><th>${t("Ergebnis", "Result")}</th><th>${t("Wo die Richtlinie unklar ist", "Where the policy is unclear")}</th></tr>` +
+    all.map(({ c, r }) => `<tr class="clickable" data-id="${c.id}"><td>${esc(caseTitle(c))}</td><td>${tag(r.verdict)}</td><td>${r.interpretation.map((i) => `<div><span class="muted">${esc(i.section)}</span> ${esc(i.term)}</div>`).join("") || "–"}</td></tr>`).join("");
   $("matrix").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) { showTab("check"); loadCase(tr.dataset.id, true); } });
 
-  $("terms").innerHTML = `<tr><th>Abschnitt</th><th>Begriff / Lücke</th><th>Warum das ein Problem ist</th></tr>` +
-    terms.map((t) => `<tr><td>${esc(t.section)}</td><td><strong>${esc(t.term)}</strong></td><td>${esc(t.why)}</td></tr>`).join("");
+  $("terms").innerHTML = `<tr><th>${t("Abschnitt", "Section")}</th><th>${t("Begriff / Lücke", "Term / gap")}</th><th>${t("Warum das ein Problem ist", "Why it matters")}</th></tr>` +
+    terms.map((x) => `<tr><td>${esc(x.section)}</td><td><strong>${esc(x.term)}</strong></td><td>${esc(x.why)}</td></tr>`).join("");
 
   // ---------- Methodik ----------
-  const MEANING = {
+  const MEANING = EN ? {
+    EX: "Exclusion criterion under 3.1. Cannot be approved.",
+    NE: "Outside the pre-approved risk appetite. Stop or escalate within the NFR framework.",
+    COND: "Compliant, provided the listed evidence is available (prototype’s reading).",
+    OK: "Compliant, proceed without further steps.",
+    OUT: "Not in scope under 1.2.",
+  } : {
     EX: "Ausschlusskriterium nach 3.1. Nicht genehmigungsfähig.",
     NE: "Außerhalb des vorab genehmigten Risikoappetits. Abbruch oder Eskalation im NFR-Rahmen.",
     COND: "Konform, sofern die genannten Nachweise vorliegen (Lesart des Prototyps).",
     OK: "Richtlinienkonform, fortfahren ohne weitere Schritte.",
     OUT: "Nicht im Geltungsbereich nach 1.2.",
   };
-  $("levels").innerHTML = `<tr><th>Stufe</th><th>Bedeutung</th></tr>` + ORDER.map((l) => `<tr><td>${tag(l)}</td><td>${MEANING[l]}</td></tr>`).join("");
+  $("levels").innerHTML = `<tr><th>${t("Stufe", "Level")}</th><th>${t("Bedeutung", "Meaning")}</th></tr>` + ORDER.map((l) => `<tr><td>${tag(l)}</td><td>${MEANING[l]}</td></tr>`).join("");
 
   // ---------- Start ----------
   renderForm();

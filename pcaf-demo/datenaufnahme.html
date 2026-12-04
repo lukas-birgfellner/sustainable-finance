@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCAF-Datenaufnahme · Prototyp</title>
+<meta name="title-en" content="PCAF data intake · Prototype">
+<script src="../shared/i18n.js"></script>
 <link rel="stylesheet" href="../shared/theme.css">
 <style>
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
-  .steps div { background: var(--surface); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 13.5px; }
-  .steps b { display: block; color: var(--brand); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
-  @media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
   .controls { display: grid; grid-template-columns: 1fr auto; gap: 14px 18px; align-items: end; }
   .cases { display: flex; flex-wrap: wrap; gap: 8px; }
   .cases button { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; color: var(--text); }
@@ -67,70 +65,84 @@
 <body>
 <header class="topbar no-print">
   <div class="topbar-in">
-    <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small>Prototypen</small></a>
+    <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small data-en="Prototypes">Prototypen</small></a>
     <nav class="nav">
-      <a href="../">Übersicht</a>
+      <a href="../" data-en="Overview">Übersicht</a>
       <a href="../policy-check/">Policy-Check</a>
-      <a href="./">PCAF-Rechner</a>
-      <a href="datenaufnahme.html" aria-current="page">Datenaufnahme</a>
+      <a href="./" data-en="PCAF calculator">PCAF-Rechner</a>
+      <a href="datenaufnahme.html" aria-current="page" data-en="Data intake">Datenaufnahme</a>
     </nav>
   </div>
 </header>
 <section class="hero no-print">
   <div class="hero-in">
-    <div class="eyebrow">Prototyp · Datenaufnahme für PCAF</div>
-    <h1>Von verstreuten Kundendaten zum PCAF-Datensatz</h1>
-    <p>Die Zahlen für finanzierte Emissionen liegen selten an einem Ort: Umsatz in der Bilanz, Emissionen im Nachhaltigkeitsbericht, Verbräuche in Energierechnungen und Excel-Listen. Dieses Werkzeug liest sie heraus, zeigt zu jedem Wert die Fundstelle, prüft Widersprüche und Einheiten und übergibt den freigegebenen Datensatz an den PCAF-Rechner.</p>
-    <div class="chips"><span class="chip">Fundstelle zu jedem Wert</span><span class="chip">Widersprüche und Einheiten geprüft</span><span class="chip">Freigabe durch eine Person</span><span class="chip">Rechnung bleibt regelbasiert</span></div>
+    <div class="eyebrow" data-en="Prototype · data intake for PCAF">Prototyp · Datenaufnahme für PCAF</div>
+    <h1 data-en="From scattered client documents to a checked PCAF data set">Von verstreuten Kundenunterlagen zum geprüften PCAF-Datensatz</h1>
+    <p data-en="The tool reads the figures out of a client’s documents, shows where each value comes from, flags conflicts and wrong units, and passes the approved data set to the PCAF calculator.">Das Werkzeug liest die Kennzahlen aus den Unterlagen eines Kunden, zeigt zu jedem Wert die Fundstelle, meldet Widersprüche und falsche Einheiten und übergibt den freigegebenen Datensatz an den PCAF-Rechner.</p>
   </div>
 </section>
 
 <main>
-  <div class="steps">
-    <div><b>1 · Dokumente</b>Kreditakte, Abschluss, Bericht, Rechnungen</div>
-    <div><b>2 · Fundstellen</b>Regeln oder KI lesen Kennzahlen mit Zitat aus</div>
-    <div><b>3 · Prüfen &amp; freigeben</b>Widersprüche, Einheiten, Plausibilität</div>
-    <div><b>4 · PCAF</b>Score und finanzierte Emissionen, Protokoll</div>
+  <div class="intro">
+    <div>
+      <div class="k problem" data-en="The problem">Das Problem</div>
+      <p data-en="For a small business, the numbers PCAF needs sit in five places: revenue in the annual accounts, energy use in bills, fuel in an Excel list, sometimes in kWh, sometimes in MWh, often from different years. Copying them by hand is slow and error-prone, and afterwards nobody can tell where a number came from.">Bei einem KMU liegen die Zahlen, die PCAF braucht, an fünf Orten: Umsatz im Jahresabschluss, Energie in Rechnungen, Diesel in einer Excel-Liste, mal in kWh, mal in MWh, oft aus verschiedenen Jahren. Abtippen ist langsam und fehleranfällig, und danach weiß niemand mehr, woher eine Zahl stammt.</p>
+    </div>
+    <div>
+      <div class="k solution" data-en="What this tool does">Was das Werkzeug macht</div>
+      <p data-en="It finds the figures, converts the units, picks the newest and most suitable source, and checks for gaps and implausible values. Every value keeps a link to the line it came from. A person approves; the calculation stays rule-based.">Es findet die Kennzahlen, rechnet Einheiten um, wählt die neueste und passendste Quelle und prüft auf Lücken und unplausible Werte. Jeder Wert behält den Verweis auf seine Zeile im Dokument. Eine Person gibt frei; gerechnet wird regelbasiert.</p>
+    </div>
+    <div>
+      <div class="k how" data-en="Try it in 3 steps">In 3 Schritten ausprobieren</div>
+      <ol>
+        <li data-en="Pick an example client below. Its documents are read straight away.">Unten einen Beispielkunden wählen. Seine Dokumente werden sofort ausgelesen.</li>
+        <li data-en="Check the data set on the right: yellow lines in the document are the sources, warnings explain what to check.">Rechts den Datensatz prüfen: Gelb markierte Zeilen im Dokument sind die Fundstellen, Hinweise sagen, was zu prüfen ist.</li>
+        <li data-en="Approve the values and send them to the PCAF calculator. Below you see how the result improves compared with the credit file alone.">Werte freigeben und in den PCAF-Rechner übernehmen. Unten siehst du, wie sich das Ergebnis gegenüber der Kreditakte allein verbessert.</li>
+      </ol>
+    </div>
   </div>
 
   <section class="card">
+    <h2 style="margin-top:0"><span class="stepnum">1</span><span data-en="Pick a client">Kunden wählen</span></h2>
     <div class="controls">
       <div>
         <div class="cases" id="cases"></div>
         <div class="casenote" id="caseNote"></div>
       </div>
       <div class="mode">
-        <div><label for="mode">Auslesen mit</label>
-          <select id="mode"><option value="regel">Regeln (offline)</option><option value="ki">KI-Modell (eigener API-Key)</option></select></div>
-        <button class="btn primary" id="btnRun">Auslesen</button>
+        <div><label for="mode" data-en="Read with">Auslesen mit</label>
+          <select id="mode"><option value="regel" data-en="Rules (offline)">Regeln (offline)</option><option value="ki" data-en="Language model (your own API key)">Sprachmodell (eigener API-Key)</option></select></div>
+        <button class="btn primary" id="btnRun" data-en="Read again">Erneut auslesen</button>
       </div>
       <div class="ai" id="aiBox">
-        <div><label for="apiKey">Anthropic-API-Key</label><input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></div>
-        <div><label for="model">Modell</label><select id="model">
-          <option value="claude-opus-5-5">Claude Opus 5.5 (genaueste)</option>
+        <div><label for="apiKey" data-en="Anthropic API key">Anthropic-API-Key</label><input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></div>
+        <div><label for="model" data-en="Model">Modell</label><select id="model">
+          <option value="claude-opus-5-5" data-en="Claude Opus 5.5 (most accurate)">Claude Opus 5.5 (genaueste)</option>
           <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
-          <option value="claude-haiku-5-5">Claude Haiku 5.5 (schnell, günstig)</option></select></div>
-        <p>Der Key bleibt nur in diesem Browserfenster (nicht gespeichert) und geht direkt an api.anthropic.com, zusammen mit den Dokumenttexten. Nur fiktive oder freigegebene Dokumente verwenden und einen Key mit Ausgabenlimit nehmen. Im echten Betrieb liefe das über einen Server in der EU mit Auftragsverarbeitungsvertrag.</p>
+          <option value="claude-haiku-5-5" data-en="Claude Haiku 5.5 (fast, low cost)">Claude Haiku 5.5 (schnell, günstig)</option></select></div>
+        <p data-en="The key stays in this browser window only (not stored) and goes directly to api.anthropic.com together with the document texts. Use only fictitious or approved documents and a key with a spending limit. In production this would run through a server in the EU under a data processing agreement.">Der Key bleibt nur in diesem Browserfenster (nicht gespeichert) und geht direkt an api.anthropic.com, zusammen mit den Dokumenttexten. Nur fiktive oder freigegebene Dokumente verwenden und einen Key mit Ausgabenlimit nehmen. Im echten Betrieb liefe das über einen Server in der EU mit Auftragsverarbeitungsvertrag.</p>
       </div>
     </div>
   </section>
 
   <div class="grid2">
     <section class="card">
-      <div class="row"><h2 style="margin:0">Dokumente</h2><span class="spacer"></span><span class="muted" style="font-size:13px" id="docMeta"></span></div>
+      <div class="row"><h2 style="margin:0" data-en="The client’s documents">Unterlagen des Kunden</h2><span class="spacer"></span><span class="muted" style="font-size:13px" id="docMeta"></span></div>
+      <p class="sub" style="margin-top:6px" data-l="en">Highlighted lines are where a value was found. The example documents are in German, as an Austrian borrower’s documents would be.</p>
+      <p class="sub" style="margin-top:6px" data-l="de">Markierte Zeilen sind die Fundstellen. Ein Klick darauf springt zum Wert im Datensatz.</p>
       <div id="customBar" class="custombar" hidden>
-        <select id="newKind"><option value="kreditakte">Kreditakte</option><option value="jahresabschluss">Jahresabschluss</option><option value="nachhaltigkeit">Nachhaltigkeitsbericht</option><option value="energie">Energierechnung</option><option value="sonstiges">Sonstiges</option></select>
-        <button class="btn small" id="btnAddDoc">Dokument hinzufügen</button>
-        <label class="btn small">Text- oder CSV-Datei laden<input type="file" id="fileInput" accept=".txt,.csv,text/plain,text/csv" multiple></label>
+        <select id="newKind"><option value="kreditakte" data-en="Credit file">Kreditakte</option><option value="jahresabschluss" data-en="Annual accounts">Jahresabschluss</option><option value="nachhaltigkeit" data-en="Sustainability report">Nachhaltigkeitsbericht</option><option value="energie" data-en="Energy bill">Energierechnung</option><option value="sonstiges" data-en="Other">Sonstiges</option></select>
+        <button class="btn small" id="btnAddDoc" data-en="Add document">Dokument hinzufügen</button>
+        <label class="btn small"><span data-en="Load text or CSV file">Text- oder CSV-Datei laden</span><input type="file" id="fileInput" accept=".txt,.csv,text/plain,text/csv" multiple></label>
       </div>
       <div class="doctabs" id="docTabs" role="tablist" style="margin-top:12px"></div>
       <div id="docView"></div>
     </section>
 
     <section class="card">
-      <div class="row"><h2 style="margin:0">Datensatz</h2><span class="spacer"></span>
-        <button class="btn small" id="btnApproveAll">Alle gefundenen Werte freigeben</button></div>
-      <p class="sub" style="margin-top:6px">Werte lassen sich direkt korrigieren. Ein Klick auf die Quelle zeigt die Fundstelle im Dokument.</p>
+      <div class="row"><h2 style="margin:0"><span class="stepnum">2</span><span data-en="Check the data set">Datensatz prüfen</span></h2><span class="spacer"></span>
+        <button class="btn small" id="btnApproveAll" data-en="Approve all values found">Alle gefundenen Werte freigeben</button></div>
+      <p class="sub" style="margin-top:6px" data-en="Values can be corrected directly. Click a source to see the line in the document. Tick a value to approve it.">Werte lassen sich direkt korrigieren. Ein Klick auf die Quelle zeigt die Zeile im Dokument. Häkchen setzen, um einen Wert freizugeben.</p>
       <div class="tablewrap"><table class="fields" id="fieldTable"></table></div>
       <ul class="issues" id="issues"></ul>
       <div id="rejected"></div>
@@ -138,28 +150,35 @@
   </div>
 
   <section class="card">
-    <div class="row"><h2 style="margin:0">Ergebnis für diese Position</h2><span class="spacer"></span>
-      <button class="btn" id="btnAudit">Prüfprotokoll (JSON)</button>
-      <button class="btn primary" id="btnHandoff">In den PCAF-Rechner übernehmen</button></div>
+    <div class="row"><h2 style="margin:0"><span class="stepnum">3</span><span data-en="Result and hand-over">Ergebnis und Übergabe</span></h2><span class="spacer"></span>
+      <button class="btn" id="btnAudit" data-en="Audit log (JSON)">Prüfprotokoll (JSON)</button>
+      <button class="btn primary" id="btnHandoff" data-en="Send to PCAF calculator">In den PCAF-Rechner übernehmen</button></div>
     <p class="sub" style="margin-top:6px" id="approvalNote"></p>
     <div class="compare" id="compare"></div>
   </section>
 
   <section class="card how">
-    <h2>So ist es aufgebaut</h2>
-    <ol>
+    <h2 data-en="How it works">So funktioniert es</h2>
+    <ol data-l="de">
       <li><strong>Auslesen:</strong> Feste Regeln erkennen typische Formulierungen wie „Umsatzerlöse 38.412 TEUR“ oder „Wirkarbeit gesamt: 612.400 kWh“. Alternativ liest ein Sprachmodell die Dokumente. Beide liefern dasselbe: Feld, Wert, Einheit, Dokument und ein wörtliches Zitat.</li>
-      <li><strong>Absichern:</strong> Jede KI-Fundstelle wird gegen das Dokument geprüft. Steht das Zitat nicht Zeichen für Zeichen darin, wird sie verworfen und angezeigt. Das Modell schätzt und rechnet nichts.</li>
+      <li><strong>Absichern:</strong> Jede Fundstelle des Sprachmodells wird gegen das Dokument geprüft. Steht das Zitat nicht Zeichen für Zeichen darin, wird sie verworfen und angezeigt. Das Modell schätzt und rechnet nichts.</li>
       <li><strong>Zusammenführen:</strong> Einheiten werden umgerechnet (TEUR, Mio. €, kWh, GWh, kg). Gibt es mehrere Angaben, gewinnt das neuere Jahr und dann die fachlich passende Quelle, etwa der Nachhaltigkeitsbericht für Emissionen. Abweichungen über 2 % werden als Widerspruch gemeldet.</li>
       <li><strong>Prüfen:</strong> Pflichtangaben, Scope 1 ohne Scope 2, Emissionen weit weg vom Branchenwert (Hinweis auf kg statt t), veraltete Angaben und fehlende Energieträger.</li>
-      <li><strong>Freigeben und rechnen:</strong> Eine Person bestätigt oder korrigiert die Werte. Danach rechnet der unveränderte PCAF-Kern Score und finanzierte Emissionen. Das Prüfprotokoll hält für jeden Wert Quelle, Zitat, Weg (Regel, KI, manuell) und Freigabe fest.</li>
+      <li><strong>Freigeben und rechnen:</strong> Eine Person bestätigt oder korrigiert die Werte. Danach rechnet der unveränderte PCAF-Kern Score und finanzierte Emissionen. Das Prüfprotokoll hält für jeden Wert Quelle, Zitat, Weg (Regel, Sprachmodell, manuell) und Freigabe fest.</li>
     </ol>
-    <p class="muted" style="font-size:13.5px">Grenzen: Text- und CSV-Dateien; PDFs und Scans bräuchten eine vorgeschaltete Texterkennung. Die Regeln decken nur übliche Formulierungen ab. Emissionsfaktoren sind illustrativ. Alle Firmen und Dokumente sind erfunden.</p>
+    <ol data-l="en">
+      <li><strong>Read:</strong> Fixed rules recognise typical phrasings such as “Umsatzerlöse 38.412 TEUR” (revenue) or “Wirkarbeit gesamt: 612.400 kWh” (electricity). Alternatively, a language model reads the documents. Both return the same: field, value, unit, document and a verbatim quote.</li>
+      <li><strong>Safeguard:</strong> Every value found by the language model is checked against the document. If the quote is not in it character for character, it is rejected and shown. The model does not estimate or calculate anything.</li>
+      <li><strong>Merge:</strong> Units are converted (TEUR, EUR m, kWh, GWh, kg). If there are several figures, the newer year wins, then the more suitable source, e.g. the sustainability report for emissions. Differences above 2% are flagged as conflicts.</li>
+      <li><strong>Check:</strong> Mandatory fields, scope 1 without scope 2, emissions far from the sector value (hint at kg instead of t), outdated figures and missing energy sources.</li>
+      <li><strong>Approve and calculate:</strong> A person confirms or corrects the values. Then the unchanged PCAF core calculates the score and financed emissions. The audit log records source, quote, path (rule, language model, manual) and approval for every value.</li>
+    </ol>
+    <p class="muted" style="font-size:13.5px" data-en="Limits: text and CSV files only; PDFs and scans would need text recognition first. The rules only cover common phrasings in German documents. Emission factors are illustrative. All companies and documents are fictitious.">Grenzen: Text- und CSV-Dateien; PDFs und Scans bräuchten eine vorgeschaltete Texterkennung. Die Regeln decken nur übliche Formulierungen ab. Emissionsfaktoren sind illustrativ. Alle Firmen und Dokumente sind erfunden.</p>
   </section>
 </main>
 
 <footer class="sitefoot">
-  <p>Eigenständiges Demo-Projekt, nicht mit einer Bank verbunden. PCAF = Partnership for Carbon Accounting Financials, Standard Teil A. Keine Anlage- oder Rechtsberatung.</p>
+  <p data-en="Independent demo project, not affiliated with any bank. PCAF = Partnership for Carbon Accounting Financials, standard Part A. Not investment or legal advice.">Eigenständiges Demo-Projekt, nicht mit einer Bank verbunden. PCAF = Partnership for Carbon Accounting Financials, Standard Teil A. Keine Anlage- oder Rechtsberatung.</p>
 </footer>
 <div class="toast" id="toast"></div>
 
@@ -170,21 +189,27 @@
   const I = PCAFIntake;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const nf0 = new Intl.NumberFormat("de-AT", { maximumFractionDigits: 0 });
-  const nf2 = new Intl.NumberFormat("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
-  const KIND_LABEL = { kreditakte: "Kreditakte", jahresabschluss: "Jahresabschluss", nachhaltigkeit: "Nachhaltigkeitsbericht", energie: "Energierechnung", sonstiges: "Sonstiges" };
-  const UNIT_LABEL = { eur: "€", mwh: "MWh", t: "t CO₂e", liter: "Liter", text: "" };
+  const EN = I18N.lang === "en", LANG = I18N.lang;
+  const nf0 = new Intl.NumberFormat(I18N.locale, { maximumFractionDigits: 0 });
+  const nf2 = new Intl.NumberFormat(I18N.locale, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const KIND_LABEL = EN
+    ? { kreditakte: "Credit file", jahresabschluss: "Annual accounts", nachhaltigkeit: "Sustainability report", energie: "Energy bill", sonstiges: "Other" }
+    : { kreditakte: "Kreditakte", jahresabschluss: "Jahresabschluss", nachhaltigkeit: "Nachhaltigkeitsbericht", energie: "Energierechnung", sonstiges: "Sonstiges" };
+  const UNIT_LABEL = { eur: EN ? "EUR" : "€", mwh: "MWh", t: "t CO₂e", liter: EN ? "litres" : "Liter", text: "" };
+  const FL = (k) => (EN ? I.FIELDS[k]?.label_en : I.FIELDS[k]?.label) || k;
+  const VIA = (v) => (EN ? ({ Regel: "rule", KI: "language model", manuell: "manual" }[v] ?? v) : (v === "KI" ? "Sprachmodell" : v));
+  const clientName = (s) => (EN ? String(s || "").replace("(fiktiv, börsennotiert)", "(fictitious, listed)").replace("(fiktiv)", "(fictitious)") : s);
   const SHOWN = ["kreditnehmer", "anlageklasse", "nace", "ausstehend_eur", "bilanzsumme_eur", "marktkap_eur", "finanzschulden_eur",
     "umsatz_eur", "scope1_t", "scope2_t", "verifiziert", "strom_mwh", "gas_mwh", "diesel_l"];
 
   const state = { caseKey: "spedition", docs: [], activeDoc: null, candidates: [], rejected: [], overrides: {}, approved: new Set(), via: "Regel", ranAt: null, model: null };
 
-  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+  function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
   const pill = (s) => `<span class="pill" style="background:var(--q${s});color:${s <= 3 ? "#fff" : "#0b1f42"}">${s}</span>`;
 
   // ---------- Fälle ----------
-  const custom = { key: "eigene", title: "Eigene Dokumente", note: "Text einfügen oder .txt/.csv laden. Im Regelmodus läuft alles im Browser.", docs: [
-    { id: "dok1", kind: "kreditakte", title: "Dokument 1", text: "Kreditnehmer: \nNACE \nStichtag 31.12.2025: aushaftend  €" }] };
+  const custom = { key: "eigene", title: t("Eigene Dokumente", "Your own documents"), note: t("Text einfügen oder .txt/.csv laden. Im Regelmodus läuft alles im Browser.", "Paste text or load .txt/.csv files. In rule mode everything runs in the browser. The rules recognise German phrasings."), docs: [
+    { id: "dok1", kind: "kreditakte", title: t("Dokument 1", "Document 1"), text: "Kreditnehmer: \nNACE \nStichtag 31.12.2025: aushaftend  €" }] };
   const allCases = [...I.CASES, custom];
   $("cases").innerHTML = allCases.map((c) => `<button data-key="${c.key}">${esc(c.title)}</button>`).join("");
   $("cases").onclick = (e) => { const b = e.target.closest("button"); if (b) selectCase(b.dataset.key); };
@@ -192,10 +217,10 @@
   function selectCase(key) {
     state.caseKey = key;
     const c = allCases.find((x) => x.key === key);
-    state.docs = c.docs.map((d) => ({ ...d }));
+    state.docs = c.docs.map((d) => ({ ...d, title: EN && d.title_en ? d.title_en : d.title }));
     state.activeDoc = state.docs[0]?.id;
     [...$("cases").children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.key === key));
-    $("caseNote").textContent = c.note;
+    $("caseNote").textContent = EN && c.note_en ? c.note_en : c.note;
     $("customBar").hidden = key !== "eigene";
     extract();
   }
@@ -205,18 +230,18 @@
     state.overrides = {}; state.approved = new Set(); state.rejected = [];
     if ($("mode").value === "ki") {
       const key = $("apiKey").value.trim();
-      if (!key) { toast("Bitte API-Key eingeben oder Regelmodus wählen."); return; }
-      document.body.classList.add("busy"); $("btnRun").textContent = "Liest …";
+      if (!key) { toast(t("Bitte API-Key eingeben oder Regelmodus wählen.", "Please enter an API key or choose rule mode.")); return; }
+      document.body.classList.add("busy"); $("btnRun").textContent = t("Liest …", "Reading …");
       try {
         const items = await extractWithModel(key, $("model").value, state.docs);
         const g = I.groundCandidates(items, state.docs);
         state.candidates = g.kept; state.rejected = g.rejected; state.via = "KI"; state.model = $("model").value;
-        toast(`${g.kept.length} Fundstellen übernommen, ${g.rejected.length} verworfen.`);
+        toast(t(`${g.kept.length} Fundstellen übernommen, ${g.rejected.length} verworfen.`, `${g.kept.length} values accepted, ${g.rejected.length} rejected.`));
       } catch (err) {
-        toast("KI-Aufruf fehlgeschlagen: " + (err?.message || err));
+        toast(t("Aufruf des Sprachmodells fehlgeschlagen: ", "Language model call failed: ") + (err?.message || err));
         console.error(err);
         return;
-      } finally { document.body.classList.remove("busy"); $("btnRun").textContent = "Auslesen"; }
+      } finally { document.body.classList.remove("busy"); $("btnRun").textContent = t("Erneut auslesen", "Read again"); }
     } else {
       state.candidates = state.docs.flatMap(I.extractRules); state.via = "Regel"; state.model = null;
     }
@@ -234,8 +259,8 @@
       messages: [{ role: "user", content: I.buildUserMessage(docs) }],
       output_config: { format: { type: "json_schema", schema: I.EXTRACTION_SCHEMA } },
     });
-    if (msg.stop_reason === "refusal") throw new Error("Das Modell hat die Anfrage abgelehnt.");
-    if (msg.stop_reason === "max_tokens") throw new Error("Antwort abgeschnitten (max_tokens).");
+    if (msg.stop_reason === "refusal") throw new Error(t("Das Modell hat die Anfrage abgelehnt.", "The model declined the request."));
+    if (msg.stop_reason === "max_tokens") throw new Error(t("Antwort abgeschnitten (max_tokens).", "Response cut off (max_tokens)."));
     const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     const data = JSON.parse(text);
     return Array.isArray(data.items) ? data.items : [];
@@ -248,12 +273,12 @@
       if (val === null || val === "") { delete merged[k]; continue; }
       merged[k] = { field: k, value: val, docId: null, quote: null, year: merged[k]?.year ?? null, via: "manuell", alternatives: [], conflict: false, sources: 0, original: merged[k]?.value };
     }
-    const issues = I.validate(merged);
+    const issues = I.validate(merged, LANG);
     const row = I.toLoanRow(merged, "N-" + state.caseKey);
-    const result = PCAF.calcLoan(row);
+    const result = PCAF.calcLoan(row, LANG);
     const baseDocs = state.docs.filter((d) => d.kind === "kreditakte").map((d) => d.id);
     const baseRow = I.toLoanRow(I.mergeCandidates(state.candidates.filter((c) => baseDocs.includes(c.docId)), state.docs), "N-" + state.caseKey);
-    return { merged, issues, row, result, baseline: PCAF.calcLoan(baseRow) };
+    return { merged, issues, row, result, baseline: PCAF.calcLoan(baseRow, LANG) };
   }
 
   // ---------- Darstellung ----------
@@ -263,12 +288,12 @@
     const counts = {};
     state.candidates.forEach((c) => (counts[c.docId] = (counts[c.docId] || 0) + 1));
     $("docTabs").innerHTML = state.docs.map((d) => `<button role="tab" data-id="${esc(d.id)}" aria-selected="${d.id === state.activeDoc}">${esc(d.title)}<span class="n">${counts[d.id] ? "· " + counts[d.id] : ""}</span></button>`).join("");
-    $("docMeta").textContent = `${state.docs.length} Dokumente · ${state.candidates.length} Fundstellen (${state.via}${state.model ? ", " + state.model : ""})`;
+    $("docMeta").textContent = t(`${state.docs.length} Dokumente · ${state.candidates.length} Fundstellen`, `${state.docs.length} documents · ${state.candidates.length} values found`) + ` (${VIA(state.via)}${state.model ? ", " + state.model : ""})`;
     const d = state.docs.find((x) => x.id === state.activeDoc);
     if (!d) { $("docView").innerHTML = ""; return; }
     if (state.caseKey === "eigene") {
       $("docView").innerHTML = `<div class="kind">${KIND_LABEL[d.kind]} · ID <code>${esc(d.id)}</code></div><textarea class="doc" id="docText">${esc(d.text)}</textarea>
-        <div class="custombar"><button class="btn small" id="btnDelDoc">Dokument entfernen</button><span class="muted" style="font-size:13px">Nach dem Bearbeiten „Auslesen“ klicken.</span></div>`;
+        <div class="custombar"><button class="btn small" id="btnDelDoc">${t("Dokument entfernen", "Remove document")}</button><span class="muted" style="font-size:13px">${t("Nach dem Bearbeiten „Erneut auslesen“ klicken.", "After editing, click “Read again”.")}</span></div>`;
       $("docText").oninput = (e) => { d.text = e.target.value; };
       $("btnDelDoc").onclick = () => { state.docs = state.docs.filter((x) => x !== d); state.activeDoc = state.docs[0]?.id; render(); };
       return;
@@ -278,7 +303,7 @@
       .map((c) => ({ s: c.start, e: c.end, f: c.field, ki: c.via === "KI" }))
       .sort((a, b) => a.s - b.s);
     const fieldsAt = {};
-    ranges.forEach((r) => ((fieldsAt[r.s + ":" + r.e] ??= []).push(I.FIELDS[r.f].label)));
+    ranges.forEach((r) => ((fieldsAt[r.s + ":" + r.e] ??= []).push(FL(r.f))));
     let html = "", pos = 0;
     for (const r of ranges) {
       if (r.s < pos) continue;
@@ -296,74 +321,74 @@
     const m = current().merged[field];
     if (!m || !m.docId) return;
     state.activeDoc = m.docId; renderDocs();
-    const mark = [...document.querySelectorAll("pre.doc mark")].find((x) => x.dataset.field === field || x.title.includes(I.FIELDS[field].label));
+    const mark = [...document.querySelectorAll("pre.doc mark")].find((x) => x.dataset.field === field || x.title.includes(FL(field)));
     if (mark) { mark.scrollIntoView({ block: "center", behavior: "smooth" }); mark.classList.add("flash"); setTimeout(() => mark.classList.remove("flash"), 1600); }
   }
 
   function displayValue(field, v) {
     if (v === undefined || v === null) return "";
-    if (typeof v !== "number") return v;
+    if (typeof v !== "number") return field === "kreditnehmer" ? clientName(v) : v;
     const kind = I.FIELDS[field].kind;
-    return v.toLocaleString("de-AT", { maximumFractionDigits: kind === "eur" || kind === "liter" ? 0 : 1 });
+    return v.toLocaleString(I18N.locale, { maximumFractionDigits: kind === "eur" || kind === "liter" ? 0 : 1 });
   }
 
   function renderFields() {
     const c = current();
     const issueFields = new Set(c.issues.filter((i) => i.level !== "info").map((i) => i.field));
-    $("fieldTable").innerHTML = `<tr><th>Feld</th><th>Wert</th><th>Quelle</th><th>Status</th><th>Frei&shy;gabe</th></tr>` + SHOWN.map((k) => {
+    $("fieldTable").innerHTML = t(`<tr><th>Feld</th><th>Wert</th><th>Quelle</th><th>Status</th><th>Frei&shy;gabe</th></tr>`, `<tr><th>Field</th><th>Value</th><th>Source</th><th>Status</th><th>Approve</th></tr>`) + SHOWN.map((k) => {
       const m = c.merged[k], f = I.FIELDS[k];
       let st;
-      if (!m) st = `<span class="st miss">nicht gefunden</span>`;
-      else if (m.via === "manuell") st = `<span class="st man">manuell</span>`;
-      else if (issueFields.has(k)) st = `<span class="st chk">prüfen</span>`;
-      else st = `<span class="st ok">gefunden</span>`;
+      if (!m) st = `<span class="st miss">${t("nicht gefunden", "not found")}</span>`;
+      else if (m.via === "manuell") st = `<span class="st man">${t("manuell", "manual")}</span>`;
+      else if (issueFields.has(k)) st = `<span class="st chk">${t("prüfen", "check")}</span>`;
+      else st = `<span class="st ok">${t("gefunden", "found")}</span>`;
       const src = m && m.docId
-        ? `<span class="src" data-src="${k}">${esc(state.docs.find((d) => d.id === m.docId)?.title || m.docId)}${m.year ? ", " + m.year : ""} · ${m.via}${m.unitNote ? "<br>" + esc(m.unitNote) : ""}${m.sources > 1 ? `<br>${m.sources} Fundstellen` : ""}</span>`
-        : m ? `<span class="src">eingegeben${m.original !== undefined ? ` (vorher ${esc(displayValue(k, m.original))})` : ""}</span>` : "";
-      return `<tr class="${m ? "" : "missing"}"><td>${esc(f.label)}</td>
-        <td class="v"><input class="val" data-field="${k}" value="${esc(displayValue(k, m?.value))}" placeholder="–" aria-label="${esc(f.label)}"> <span class="unit">${UNIT_LABEL[f.kind]}</span></td>
+        ? `<span class="src" data-src="${k}">${esc(state.docs.find((d) => d.id === m.docId)?.title || m.docId)}${m.year ? ", " + m.year : ""} · ${VIA(m.via)}${m.unitNote && !EN ? "<br>" + esc(m.unitNote) : ""}${m.sources > 1 ? `<br>${m.sources} ${t("Fundstellen", "sources")}` : ""}</span>`
+        : m ? `<span class="src">${t("eingegeben", "entered")}${m.original !== undefined ? ` (${t("vorher", "before")} ${esc(displayValue(k, m.original))})` : ""}</span>` : "";
+      return `<tr class="${m ? "" : "missing"}"><td>${esc(FL(k))}</td>
+        <td class="v"><input class="val" data-field="${k}" value="${esc(displayValue(k, m?.value))}" placeholder="–" aria-label="${esc(FL(k))}"> <span class="unit">${UNIT_LABEL[f.kind]}</span></td>
         <td>${src}</td><td>${st}</td>
-        <td><input type="checkbox" data-approve="${k}" ${m ? "" : "disabled"} ${m && state.approved.has(k) ? "checked" : ""} aria-label="${esc(f.label)} freigeben"></td></tr>`;
+        <td><input type="checkbox" data-approve="${k}" ${m ? "" : "disabled"} ${m && state.approved.has(k) ? "checked" : ""} aria-label="${esc(FL(k))} ${t("freigeben", "approve")}"></td></tr>`;
     }).join("");
 
-    const order = { fehlt: 0, pruefen: 1, info: 2 }, label = { fehlt: "Fehlt", pruefen: "Prüfen", info: "Hinweis" };
+    const order = { fehlt: 0, pruefen: 1, info: 2 }, label = EN ? { fehlt: "Missing", pruefen: "Check", info: "Note" } : { fehlt: "Fehlt", pruefen: "Prüfen", info: "Hinweis" };
     $("issues").innerHTML = [...c.issues].sort((a, b) => order[a.level] - order[b.level])
       .map((i) => `<li class="${i.level}"><strong>${label[i.level]}:</strong> ${esc(i.text)}</li>`).join("");
     $("rejected").innerHTML = state.rejected.length
-      ? `<details class="rejected"><summary>${state.rejected.length} KI-Fundstelle(n) verworfen</summary><ul>${state.rejected.map((r) => `<li>${esc(I.FIELDS[r.field]?.label || r.field)}: „${esc(r.quote)}“ (${esc(r.doc_id)}) – ${esc(r.reason)}</li>`).join("")}</ul></details>` : "";
+      ? `<details class="rejected"><summary>${state.rejected.length} ${t("Fundstelle(n) des Sprachmodells verworfen", "value(s) from the language model rejected")}</summary><ul>${state.rejected.map((r) => `<li>${esc(FL(r.field))}: „${esc(r.quote)}“ (${esc(r.doc_id)}) – ${esc(r.reason)}</li>`).join("")}</ul></details>` : "";
     renderResult(c);
   }
 
   function box(title, res, cls) {
-    if (!res.ok) return `<div class="box ${cls}"><h3>${title}</h3><div class="meta">Keine Berechnung: ${esc(res.error)}</div></div>`;
+    if (!res.ok) return `<div class="box ${cls}"><h3>${title}</h3><div class="meta">${t("Keine Berechnung", "No calculation")}: ${esc(res.error)}</div></div>`;
     return `<div class="box ${cls}"><h3>${title}</h3>
-      <div class="big">${nf0.format(res.financed)} <span class="meta">t CO₂e finanziert</span></div>
+      <div class="big">${nf0.format(res.financed)} <span class="meta">${t("t CO₂e finanziert", "t CO₂e financed")}</span></div>
       <div class="meta" style="margin-top:6px">Score ${pill(res.score)} · ${esc(res.method)}</div>
-      <div class="meta">Zurechnungsfaktor ${res.af === null ? "–" : nf2.format(res.af)}${res.companyEmissions !== null ? ` · Kunde gesamt ${nf0.format(res.companyEmissions)} t` : ""}</div>
+      <div class="meta">${t("Zurechnungsfaktor", "Attribution factor")} ${res.af === null ? "–" : nf2.format(res.af)}${res.companyEmissions !== null ? ` · ${t("Kunde gesamt", "client total")} ${nf0.format(res.companyEmissions)} t` : ""}</div>
       ${res.warnings.length ? `<div class="meta">${res.warnings.map(esc).join(" · ")}</div>` : ""}</div>`;
   }
 
   function renderResult(c) {
-    $("compare").innerHTML = box("Nur mit der Kreditakte", c.baseline, "") + `<div class="arrow">→</div>` + box("Mit allen Dokumenten", c.result, "after");
+    $("compare").innerHTML = box(t("Nur mit der Kreditakte", "Credit file only"), c.baseline, "") + `<div class="arrow">→</div>` + box(t("Mit allen Dokumenten", "With all documents"), c.result, "after");
     const found = SHOWN.filter((k) => c.merged[k]);
     const open = found.filter((k) => !state.approved.has(k));
     const blocking = c.issues.filter((i) => i.level === "fehlt");
     $("approvalNote").textContent = open.length
-      ? `${found.length - open.length} von ${found.length} Werten freigegeben. Übernahme in den Rechner erst nach vollständiger Freigabe.`
-      : blocking.length ? "Alle Werte freigegeben, aber es fehlen Pflichtangaben." : "Alle Werte freigegeben.";
+      ? t(`${found.length - open.length} von ${found.length} Werten freigegeben. Übernahme in den Rechner erst nach vollständiger Freigabe.`, `${found.length - open.length} of ${found.length} values approved. Sending to the calculator is possible once all are approved.`)
+      : blocking.length ? t("Alle Werte freigegeben, aber es fehlen Pflichtangaben.", "All values approved, but mandatory data are missing.") : t("Alle Werte freigegeben.", "All values approved.");
     $("btnHandoff").disabled = open.length > 0 || !c.result.ok;
   }
 
   // ---------- Bearbeiten und Freigabe ----------
   $("fieldTable").addEventListener("change", (e) => {
-    const t = e.target;
-    if (t.dataset.approve) { t.checked ? state.approved.add(t.dataset.approve) : state.approved.delete(t.dataset.approve); renderResult(current()); return; }
-    if (t.dataset.field) {
-      const k = t.dataset.field, f = I.FIELDS[k], raw = t.value.trim();
+    const tg = e.target;
+    if (tg.dataset.approve) { tg.checked ? state.approved.add(tg.dataset.approve) : state.approved.delete(tg.dataset.approve); renderResult(current()); return; }
+    if (tg.dataset.field) {
+      const k = tg.dataset.field, f = I.FIELDS[k], raw = tg.value.trim();
       let val = raw;
-      if (raw !== "" && f.kind !== "text") { val = I.parseNumber(raw); if (val === null) { toast("Zahl nicht lesbar."); renderFields(); return; } }
-      if (raw !== "" && k === "nace") { val = I.naceToSector(raw); if (!val) { toast("Unbekannter NACE-Code."); renderFields(); return; } }
-      if (raw !== "" && k === "anlageklasse" && !["kredit", "boersennotiert"].includes(raw)) { toast("Anlageklasse: kredit oder boersennotiert"); renderFields(); return; }
+      if (raw !== "" && f.kind !== "text") { val = I.parseNumber(raw); if (val === null) { toast(t("Zahl nicht lesbar.", "Number not readable.")); renderFields(); return; } }
+      if (raw !== "" && k === "nace") { val = I.naceToSector(raw); if (!val) { toast(t("Unbekannter NACE-Code.", "Unknown NACE code.")); renderFields(); return; } }
+      if (raw !== "" && k === "anlageklasse" && !["kredit", "boersennotiert"].includes(raw)) { toast(t("Anlageklasse: kredit oder boersennotiert", "Asset class: kredit (loan) or boersennotiert (listed)")); renderFields(); return; }
       state.overrides[k] = raw === "" ? null : val;
       state.approved.delete(k);
       renderFields();

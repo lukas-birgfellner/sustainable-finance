@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCAF-Rechner · Prototyp</title>
+<meta name="title-en" content="PCAF calculator · Prototype">
+<script src="../shared/i18n.js"></script>
 <link rel="stylesheet" href="../shared/theme.css">
 <style>
   .toolbar { margin-bottom: 14px; }
@@ -47,42 +49,61 @@
 <body>
 <header class="topbar no-print">
   <div class="topbar-in">
-    <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small>Prototypen</small></a>
+    <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small data-en="Prototypes">Prototypen</small></a>
     <nav class="nav">
-      <a href="../">Übersicht</a>
+      <a href="../" data-en="Overview">Übersicht</a>
       <a href="../policy-check/">Policy-Check</a>
-      <a href="./" aria-current="page">PCAF-Rechner</a>
-      <a href="datenaufnahme.html">Datenaufnahme</a>
+      <a href="./" aria-current="page" data-en="PCAF calculator">PCAF-Rechner</a>
+      <a href="datenaufnahme.html" data-en="Data intake">Datenaufnahme</a>
     </nav>
   </div>
 </header>
 <section class="hero no-print">
   <div class="hero-in">
-    <div class="eyebrow">Prototyp · PCAF-Standard Teil A</div>
-    <h1>PCAF-Rechner: finanzierte Emissionen</h1>
-    <p>Wie viel CO₂ steckt in den Krediten und Beteiligungen einer Bank, wie gut sind die Daten, und mit welchen Kunden sollte die Bank zuerst sprechen? Berechnung nach dem PCAF-Standard für Unternehmenskredite, nicht börsennotiertes Eigenkapital sowie börsennotierte Aktien und Anleihen.</p>
-    <div class="chips"><span class="chip">Datenqualitäts-Score 1–5</span><span class="chip">Offenlegung je Anlageklasse</span><span class="chip">CSV-Import und -Export</span><span class="chip">Daten bleiben im Browser</span></div>
+    <div class="eyebrow" data-en="Prototype · PCAF Standard, Part A">Prototyp · PCAF-Standard Teil A</div>
+    <h1 data-en="How much CO₂ does a bank finance, and how reliable is that number?">Wie viel CO₂ finanziert eine Bank, und wie verlässlich ist die Zahl?</h1>
+    <p data-en="The calculator works out the financed emissions of a loan and securities portfolio according to PCAF, rates the data quality of every position and shows which clients the bank should talk to first.">Der Rechner ermittelt die finanzierten Emissionen eines Kredit- und Wertpapierportfolios nach PCAF, bewertet die Datenqualität jeder Position und zeigt, mit welchen Kunden die Bank zuerst sprechen sollte.</p>
   </div>
 </section>
 
 <main>
-  <div class="print-only"><h2>PCAF-Auswertung finanzierte Emissionen</h2><p class="muted" id="printMeta"></p></div>
+  <div class="intro no-print">
+    <div>
+      <div class="k problem" data-en="The problem">Das Problem</div>
+      <p data-en="Banks have to disclose the emissions they finance (CSRD, Pillar 3, climate risk). Most small and mid-sized borrowers publish no emission figures, so the number is a mix of reports, energy data and rough estimates, and nobody sees how solid it is.">Banken müssen die Emissionen offenlegen, die sie finanzieren (CSRD, Säule 3, Klimarisiko). Die meisten kleinen und mittleren Kreditnehmer veröffentlichen keine Emissionszahlen. Die Summe ist also ein Mix aus Berichten, Energiedaten und groben Schätzungen, und niemand sieht, wie belastbar sie ist.</p>
+    </div>
+    <div>
+      <div class="k solution" data-en="What this tool does">Was das Werkzeug macht</div>
+      <p data-en="It applies the PCAF standard to each position: it picks the best available data, calculates the bank’s share of the client’s emissions and gives a data quality score from 1 (verified) to 5 (rough estimate).">Es wendet den PCAF-Standard auf jede Position an: Es wählt die besten verfügbaren Daten, rechnet den Anteil der Bank an den Emissionen des Kunden und vergibt einen Datenqualitäts-Score von 1 (geprüft) bis 5 (grobe Schätzung).</p>
+    </div>
+    <div>
+      <div class="k how" data-en="Try it in 3 steps">In 3 Schritten ausprobieren</div>
+      <ol>
+        <li data-en="An example portfolio of 40 fictitious clients is already loaded. You can also upload your own CSV.">Ein Beispielportfolio mit 40 erfundenen Kunden ist schon geladen. Du kannst auch eine eigene CSV hochladen.</li>
+        <li data-en="Read the key figures below: total financed emissions, data quality, where the emissions sit.">Unten die Kennzahlen lesen: finanzierte Emissionen, Datenqualität, wo die Emissionen liegen.</li>
+        <li data-en="Go to <a href=&quot;#engage&quot;>Who to talk to first</a>: the clients whose real data would improve the result most.">Zu <a href="#engage">Mit wem zuerst sprechen</a> springen: die Kunden, deren echte Daten das Ergebnis am stärksten verbessern.</li>
+      </ol>
+      <p class="hint go" data-en="Where do the client data come from? See the <a href=&quot;datenaufnahme.html&quot;>data intake</a>.">Woher kommen die Kundendaten? Siehe <a href="datenaufnahme.html">Datenaufnahme</a>.</p>
+    </div>
+  </div>
+
+  <div class="print-only"><h2 data-en="PCAF financed emissions report">PCAF-Auswertung finanzierte Emissionen</h2><p class="muted" id="printMeta"></p></div>
 
   <div class="row toolbar no-print">
-    <button class="btn primary" id="btnSample">Beispielportfolio laden</button>
-    <label class="btn">Eigene CSV hochladen<input type="file" id="fileInput" accept=".csv,text/csv"></label>
-    <button class="btn" id="btnTemplate">CSV-Vorlage</button>
-    <button class="btn" id="btnExport">Ergebnis als CSV</button>
-    <button class="btn ghost" id="btnPrint">Bericht drucken / PDF</button>
+    <button class="btn primary" id="btnSample" data-en="Reload example portfolio">Beispielportfolio neu laden</button>
+    <label class="btn"><span data-en="Upload your own CSV">Eigene CSV hochladen</span><input type="file" id="fileInput" accept=".csv,text/csv"></label>
+    <button class="btn" id="btnTemplate" data-en="CSV template">CSV-Vorlage</button>
+    <button class="btn" id="btnExport" data-en="Export results (CSV)">Ergebnis als CSV</button>
+    <button class="btn ghost" id="btnPrint" data-en="Print report / PDF">Bericht drucken / PDF</button>
     <span class="spacer"></span><span class="source" id="source"></span>
   </div>
 
   <section class="card no-print">
     <div class="filters">
-      <div><label for="fClass">Anlageklasse</label><select id="fClass"><option value="">Alle</option><option value="kredit">Kredite & nicht börsennotiertes EK</option><option value="boersennotiert">Börsennotierte Aktien & Anleihen</option></select></div>
-      <div><label for="fSector">Branche</label><select id="fSector"><option value="">Alle Branchen</option></select></div>
-      <div><label for="fSearch">Kunde oder ID suchen</label><input type="search" id="fSearch" placeholder="z. B. Spedition oder K-1007"></div>
-      <div><button class="btn small ghost" id="btnClear">Filter zurücksetzen</button></div>
+      <div><label for="fClass" data-en="Asset class">Anlageklasse</label><select id="fClass"><option value="" data-en="All">Alle</option><option value="kredit" data-en="Business loans &amp; unlisted equity">Kredite & nicht börsennotiertes EK</option><option value="boersennotiert" data-en="Listed equity &amp; bonds">Börsennotierte Aktien & Anleihen</option></select></div>
+      <div><label for="fSector" data-en="Sector">Branche</label><select id="fSector"></select></div>
+      <div><label for="fSearch" data-en="Search client or ID">Kunde oder ID suchen</label><input type="search" id="fSearch" placeholder="z. B. Spedition oder K-1007" data-ph-en="e.g. Spedition or K-1007"></div>
+      <div><button class="btn small ghost" id="btnClear" data-en="Reset filters">Filter zurücksetzen</button></div>
     </div>
   </section>
 
@@ -92,64 +113,67 @@
 
   <div class="grid2">
     <section class="card">
-      <h2>Wo das Volumen liegt und wo die Emissionen</h2>
-      <p class="sub">Anteil je Branche am ausstehenden Betrag und an den finanzierten Emissionen, in %</p>
-      <div class="legend"><span><i style="background:var(--series-1)"></i>Anteil Volumen</span><span><i style="background:var(--series-2)"></i>Anteil finanzierte Emissionen</span></div>
+      <h2 data-en="Where the money is, and where the emissions are">Wo das Geld liegt und wo die Emissionen</h2>
+      <p class="sub" data-en="Share of each sector in the outstanding amount and in financed emissions, in %. A long orange bar next to a short blue one means a small part of the book causes a large part of the emissions.">Anteil je Branche am ausstehenden Betrag und an den finanzierten Emissionen, in %. Ein langer oranger neben einem kurzen blauen Balken heißt: ein kleiner Teil des Portfolios verursacht einen großen Teil der Emissionen.</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i><span data-en="Share of lending">Anteil Volumen</span></span><span><i style="background:var(--series-2)"></i><span data-en="Share of financed emissions">Anteil finanzierte Emissionen</span></span></div>
       <div class="bars" id="sectorBars"></div>
       <div class="axis"><span></span><div class="ticks" id="sectorTicks"></div></div>
     </section>
     <section class="card">
-      <h2>Datenqualität (PCAF-Score)</h2>
-      <p class="sub">Volumen nach Datenqualität; 1 = verifizierte Angaben, 5 = grobe Schätzung</p>
+      <h2 data-en="How good are the data? (PCAF score)">Wie gut sind die Daten? (PCAF-Score)</h2>
+      <p class="sub" data-en="Lending by data quality; 1 = verified figures, 5 = rough estimate. The more dark blue, the more reliable the total.">Volumen nach Datenqualität; 1 = geprüfte Angaben, 5 = grobe Schätzung. Je mehr Dunkelblau, desto verlässlicher die Summe.</p>
       <div class="stack" id="qualityStack" role="img"></div>
       <div id="qualityLegend"></div>
     </section>
   </div>
 
   <section class="card">
-    <h2>PCAF-Offenlegung je Anlageklasse</h2>
-    <p class="sub">So weist eine Bank finanzierte Emissionen aus: absolute Emissionen, wirtschaftliche Emissionsintensität und volumengewichteter Datenqualitäts-Score, getrennt nach Anlageklasse.</p>
+    <h2 data-en="PCAF disclosure by asset class">PCAF-Offenlegung je Anlageklasse</h2>
+    <p class="sub" data-en="This is how a bank reports financed emissions: absolute emissions, emission intensity and lending-weighted data quality score, by asset class.">So weist eine Bank finanzierte Emissionen aus: absolute Emissionen, Emissionsintensität und volumengewichteter Datenqualitäts-Score, getrennt nach Anlageklasse.</p>
     <div class="tablewrap"><table id="discTable"></table></div>
   </section>
 
-  <section class="card">
-    <h2>Mit wem die Bank zuerst sprechen sollte</h2>
-    <p class="sub">Kunden mit den höchsten <em>geschätzten</em> Emissionen (Score 4–5). Echte Daten von ihnen verbessern die Genauigkeit am stärksten und sind die Basis für Transitionsgespräche.</p>
-    <div class="slider no-print"><label for="engageN">Anzahl Kunden im Engagement-Programm:</label><input type="range" id="engageN" min="1" max="20" value="10"><b id="engageNVal">10</b></div>
+  <section class="card" id="engage">
+    <h2 data-en="Who to talk to first">Mit wem die Bank zuerst sprechen sollte</h2>
+    <p class="sub" data-en="Clients with the highest <em>estimated</em> emissions (score 4–5). Getting real data from them improves accuracy the most, and it is the natural start for transition conversations.">Kunden mit den höchsten <em>geschätzten</em> Emissionen (Score 4–5). Echte Daten von ihnen verbessern die Genauigkeit am stärksten und sind der natürliche Einstieg in Transitionsgespräche.</p>
+    <div class="slider no-print"><label for="engageN" data-en="Number of clients in the engagement programme:">Anzahl Kunden im Engagement-Programm:</label><input type="range" id="engageN" min="1" max="20" value="10"><b id="engageNVal">10</b></div>
     <div class="lever" id="lever"></div>
     <div class="tablewrap"><table id="engageTable"></table></div>
   </section>
 
   <section class="card">
-    <div class="row"><h2 style="margin:0">Alle Positionen</h2><span class="spacer"></span><span class="muted" style="font-size:13px">Spaltenkopf anklicken zum Sortieren</span></div>
+    <div class="row"><h2 style="margin:0" data-en="All positions">Alle Positionen</h2><span class="spacer"></span><span class="muted" style="font-size:13px" data-en="Click a column header to sort">Spaltenkopf anklicken zum Sortieren</span></div>
     <div class="tablewrap" style="margin-top:12px"><table id="loanTable"></table></div>
   </section>
 
   <section class="card method">
-    <h2>Methodik</h2>
-    <p><strong>Finanzierte Emissionen</strong> = Zurechnungsfaktor × Emissionen des Kunden (Scope 1+2).</p>
-    <p><strong>Zurechnungsfaktor</strong> = ausstehender Betrag ÷ (Eigenkapital + Fremdkapital) bei nicht börsennotierten Firmen bzw. ÷ EVIC (Unternehmenswert inkl. Barmittel) bei börsennotierten Firmen, höchstens 1. Die Bilanzsumme dient als Näherung für Eigen- plus Fremdkapital.</p>
-    <p>Für jede Position wird automatisch die beste verfügbare Datenquelle gewählt:</p>
-    <div class="tablewrap"><table>
-      <tr><th>Score</th><th>Datenbasis</th><th>Berechnung</th></tr>
-      <tr><td>1</td><td>Berichtete Emissionen, extern verifiziert</td><td>Faktor × berichtete t CO₂e</td></tr>
-      <tr><td>2</td><td>Berichtete Emissionen, nicht verifiziert</td><td>Faktor × berichtete t CO₂e</td></tr>
-      <tr><td>3</td><td>Energieverbrauch (Strom, Gas, Diesel)</td><td>Faktor × MWh × Emissionsfaktor</td></tr>
-      <tr><td>4</td><td>Umsatz des Kunden</td><td>Faktor × Umsatz × Branchenfaktor je Mio. € Umsatz</td></tr>
-      <tr><td>5</td><td>Nur ausstehender Betrag und Branche</td><td>Betrag × Branchenfaktor je Mio. € Bilanzsumme</td></tr>
-    </table></div>
-    <p><strong>Kennzahlen:</strong> Die wirtschaftliche Emissionsintensität ist finanzierte Emissionen ÷ ausstehender Betrag in Mio. €. Der Datenqualitäts-Score ist nach ausstehendem Betrag gewichtet, wie PCAF es für die Offenlegung verlangt. Die Datenabdeckung ist der Volumenanteil mit Unternehmensdaten (Score 1–3).</p>
-    <p><strong>Grenzen:</strong> Die Emissionsfaktoren sind <em>illustrative Werte</em> in der Größenordnung öffentlicher Input-Output-Datenbanken, keine geprüften Werte. In der Praxis kommen sie aus der PCAF-Emissionsfaktor-Datenbank oder EXIOBASE. Scope 3 der Kunden, Projektfinanzierungen, gewerbliche Immobilien und Hypotheken sind nicht abgebildet. Das Beispielportfolio und alle Firmennamen sind erfunden. Alle Berechnungen laufen lokal im Browser; hochgeladene Daten verlassen den Rechner nicht.</p>
+    <h2 data-en="Method">Methodik</h2>
+    <div data-l="de">
+      <p><strong>Finanzierte Emissionen</strong> = Zurechnungsfaktor × Emissionen des Kunden (Scope 1+2).</p>
+      <p><strong>Zurechnungsfaktor</strong> = ausstehender Betrag ÷ (Eigenkapital + Fremdkapital) bei nicht börsennotierten Firmen bzw. ÷ EVIC (Unternehmenswert inkl. Barmittel) bei börsennotierten Firmen, höchstens 1. Die Bilanzsumme dient als Näherung für Eigen- plus Fremdkapital.</p>
+      <p>Für jede Position wird automatisch die beste verfügbare Datenquelle gewählt:</p>
+    </div>
+    <div data-l="en">
+      <p><strong>Financed emissions</strong> = attribution factor × the client’s emissions (scope 1+2).</p>
+      <p><strong>Attribution factor</strong> = outstanding amount ÷ (equity + debt) for unlisted companies, or ÷ EVIC (enterprise value including cash) for listed companies, capped at 1. Total assets serve as a proxy for equity plus debt.</p>
+      <p>For each position, the best available data source is chosen automatically:</p>
+    </div>
+    <div class="tablewrap"><table id="scoreTable"></table></div>
+    <p data-l="de"><strong>Kennzahlen:</strong> Die Emissionsintensität ist finanzierte Emissionen ÷ ausstehender Betrag in Mio. €. Der Datenqualitäts-Score ist nach ausstehendem Betrag gewichtet, wie PCAF es für die Offenlegung verlangt. Die Datenabdeckung ist der Volumenanteil mit Unternehmensdaten (Score 1–3).</p>
+    <p data-l="en"><strong>Metrics:</strong> Emission intensity is financed emissions ÷ outstanding amount in EUR million. The data quality score is weighted by outstanding amount, as PCAF requires for disclosure. Data coverage is the share of lending with company data (score 1–3).</p>
+    <p data-l="de"><strong>Grenzen:</strong> Die Emissionsfaktoren sind <em>illustrative Werte</em> in der Größenordnung öffentlicher Input-Output-Datenbanken, keine geprüften Werte. In der Praxis kommen sie aus der PCAF-Emissionsfaktor-Datenbank oder EXIOBASE. Scope 3 der Kunden, Projektfinanzierungen, gewerbliche Immobilien und Hypotheken sind nicht abgebildet. Das Beispielportfolio und alle Firmennamen sind erfunden. Alle Berechnungen laufen lokal im Browser; hochgeladene Daten verlassen den Rechner nicht.</p>
+    <p data-l="en"><strong>Limits:</strong> The emission factors are <em>illustrative values</em> in the range of public input-output databases, not verified values. In practice they come from the PCAF emission factor database or EXIOBASE. Clients’ scope 3, project finance, commercial real estate and mortgages are not covered. The example portfolio and all company names are fictitious. All calculations run locally in the browser; uploaded data never leave your computer.</p>
     <details>
-      <summary>CSV-Format und Branchenfaktoren</summary>
-      <p>Spalten (Semikolon oder Komma, deutsches oder englisches Zahlenformat): <code>id</code>, <code>kreditnehmer</code>, <code>nace</code>, <code>anlageklasse</code> (<code>kredit</code> oder <code>boersennotiert</code>), <code>ausstehend_eur</code>, <code>bilanzsumme_eur</code>, <code>evic_eur</code>, <code>umsatz_eur</code>, <code>emissionen_t</code>, <code>verifiziert</code> (ja/nein), <code>strom_mwh</code>, <code>gas_mwh</code>, <code>diesel_l</code> (Liter). Leere Felder sind erlaubt.</p>
+      <summary data-en="CSV format and sector factors">CSV-Format und Branchenfaktoren</summary>
+      <p data-l="de">Spalten (Semikolon oder Komma, deutsches oder englisches Zahlenformat): <code>id</code>, <code>kreditnehmer</code>, <code>nace</code>, <code>anlageklasse</code> (<code>kredit</code> oder <code>boersennotiert</code>), <code>ausstehend_eur</code>, <code>bilanzsumme_eur</code>, <code>evic_eur</code>, <code>umsatz_eur</code>, <code>emissionen_t</code>, <code>verifiziert</code> (ja/nein), <code>strom_mwh</code>, <code>gas_mwh</code>, <code>diesel_l</code> (Liter). Leere Felder sind erlaubt.</p>
+      <p data-l="en">Columns (semicolon or comma, German or English number format): <code>id</code>, <code>kreditnehmer</code> (borrower), <code>nace</code>, <code>anlageklasse</code> (<code>kredit</code> = loan or <code>boersennotiert</code> = listed), <code>ausstehend_eur</code> (outstanding), <code>bilanzsumme_eur</code> (total assets), <code>evic_eur</code>, <code>umsatz_eur</code> (revenue), <code>emissionen_t</code> (emissions), <code>verifiziert</code> (ja/nein = yes/no), <code>strom_mwh</code> (electricity), <code>gas_mwh</code>, <code>diesel_l</code> (litres). Empty fields are allowed.</p>
       <div class="tablewrap"><table id="factorTable"></table></div>
     </details>
   </section>
 </main>
 
 <footer class="sitefoot">
-  <p>Eigenständiges Demo-Projekt, nicht mit einer Bank verbunden. PCAF = Partnership for Carbon Accounting Financials, „The Global GHG Accounting and Reporting Standard for the Financial Industry“, Teil A. Keine Anlage- oder Rechtsberatung.</p>
+  <p data-en="Independent demo project, not affiliated with any bank. PCAF = Partnership for Carbon Accounting Financials, “The Global GHG Accounting and Reporting Standard for the Financial Industry”, Part A. Not investment or legal advice.">Eigenständiges Demo-Projekt, nicht mit einer Bank verbunden. PCAF = Partnership for Carbon Accounting Financials, „The Global GHG Accounting and Reporting Standard for the Financial Industry“, Teil A. Keine Anlage- oder Rechtsberatung.</p>
 </footer>
 <div id="tip" role="tooltip"></div>
 
@@ -157,21 +181,27 @@
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const nf0 = new Intl.NumberFormat("de-AT", { maximumFractionDigits: 0 });
-  const nf1 = new Intl.NumberFormat("de-AT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const nf2 = new Intl.NumberFormat("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const pct = (x) => nf1.format(x * 100) + " %";
-  const mio = (x) => nf1.format(x / 1e6) + " Mio. €";
+  const EN = I18N.lang === "en";
+  const LANG = I18N.lang;
+  const nf0 = new Intl.NumberFormat(I18N.locale, { maximumFractionDigits: 0 });
+  const nf1 = new Intl.NumberFormat(I18N.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nf2 = new Intl.NumberFormat(I18N.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = (x) => nf1.format(x * 100) + (EN ? "%" : " %");
+  const mio = (x) => EN ? "EUR " + nf1.format(x / 1e6) + "m" : nf1.format(x / 1e6) + " Mio. €";
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const clientName = (s) => (EN ? String(s || "").replace("(fiktiv, börsennotiert)", "(fictitious, listed)").replace("(fiktiv)", "(fictitious)") : s);
+  const sectorName = (k) => (EN ? PCAF.SECTORS[k].name_en : PCAF.SECTORS[k].name);
+  const METHODS = EN ? PCAF.METHODS_EN : PCAF.METHODS;
+  const SAMPLE_LABEL = t("Beispielportfolio (fiktiv)", "Example portfolio (fictitious)");
 
   let allRows = [], sourceLabel = "", current = null, sort = { key: "financed", dir: "desc" };
 
   // ---------- Tooltip ----------
   const tip = $("tip");
   document.addEventListener("mousemove", (e) => {
-    const t = e.target.closest("[data-tip]");
-    if (!t) { tip.style.display = "none"; return; }
-    tip.innerHTML = t.dataset.tip; tip.style.display = "block";
+    const el = e.target.closest("[data-tip]");
+    if (!el) { tip.style.display = "none"; return; }
+    tip.innerHTML = el.dataset.tip; tip.style.display = "block";
     const w = tip.offsetWidth, h = tip.offsetHeight;
     let x = e.clientX + 14, y = e.clientY + 14;
     if (x + w > innerWidth - 8) x = e.clientX - w - 14;
@@ -182,9 +212,9 @@
   const pill = (score) => `<span class="pill" style="background:var(--q${score});color:${score <= 3 ? "#fff" : "#0b1f42"}">${score}</span>`;
 
   function load(rows, label) {
-    allRows = rows; sourceLabel = label;
+    allRows = rows.map((r) => ({ ...r, kreditnehmer: clientName(r.kreditnehmer) })); sourceLabel = label;
     const used = [...new Set(rows.map((r) => String(r.nace || "").toUpperCase()))].filter((k) => PCAF.SECTORS[k]).sort();
-    $("fSector").innerHTML = `<option value="">Alle Branchen</option>` + used.map((k) => `<option value="${k}">${esc(PCAF.SECTORS[k].name)}</option>`).join("");
+    $("fSector").innerHTML = `<option value="">${t("Alle Branchen", "All sectors")}</option>` + used.map((k) => `<option value="${k}">${esc(sectorName(k))}</option>`).join("");
     $("fClass").value = ""; $("fSearch").value = "";
     render();
   }
@@ -204,28 +234,28 @@
   function render() {
     const rows = filtered();
     const n = Number($("engageN").value);
-    const p = PCAF.calcPortfolio(rows, { engageTop: n });
+    const p = PCAF.calcPortfolio(rows, { engageTop: n, lang: LANG });
     current = p;
+    const tot = p.totals;
     const isFiltered = rows.length !== allRows.length;
-    $("source").textContent = `${sourceLabel} · ${p.totals.count} Positionen${isFiltered ? ` (gefiltert von ${allRows.length})` : ""}`;
-    $("printMeta").textContent = `${sourceLabel}, ${p.totals.count} Positionen, erstellt am ${new Date().toLocaleDateString("de-AT")} mit dem Prototyp „PCAF-Rechner“. Illustrative Emissionsfaktoren.`;
+    $("source").textContent = `${sourceLabel} · ${tot.count} ${t("Positionen", "positions")}${isFiltered ? ` (${t("gefiltert von", "filtered from")} ${allRows.length})` : ""}`;
+    $("printMeta").textContent = `${sourceLabel}, ${tot.count} ${t("Positionen, erstellt am", "positions, created on")} ${new Date().toLocaleDateString(I18N.locale)} ${t("mit dem Prototyp „PCAF-Rechner“. Illustrative Emissionsfaktoren.", "with the prototype “PCAF calculator”. Illustrative emission factors.")}`;
 
     $("errors").innerHTML = p.errors.length
-      ? `<div class="warn-box" style="margin-bottom:16px"><strong>${p.errors.length} Zeile(n) übersprungen:</strong> ` + p.errors.map((e) => `${esc(e.id || "ohne id")}: ${esc(e.error)}`).join(" · ") + `</div>` : "";
+      ? `<div class="warn-box" style="margin-bottom:16px"><strong>${p.errors.length} ${t("Zeile(n) übersprungen:", "row(s) skipped:")}</strong> ` + p.errors.map((e) => `${esc(e.id || t("ohne id", "no id"))}: ${esc(e.error)}`).join(" · ") + `</div>` : "";
 
-    const t = p.totals;
-    if (!t.count) {
+    if (!tot.count) {
       ["tiles", "sectorBars", "sectorTicks", "qualityStack", "qualityLegend", "discTable", "lever", "engageTable", "loanTable"].forEach((id) => ($(id).innerHTML = ""));
-      $("tiles").innerHTML = `<div class="note-box">Keine Positionen für diese Auswahl.</div>`;
+      $("tiles").innerHTML = `<div class="note-box">${t("Keine Positionen für diese Auswahl.", "No positions for this selection.")}</div>`;
       return;
     }
 
     $("tiles").innerHTML = [
-      ["Finanzierte Emissionen", nf0.format(t.financed), "t CO₂e", `aus ${mio(t.outstanding)} ausstehendem Betrag`],
-      ["Emissionsintensität", nf0.format(t.intensity), "t CO₂e / Mio. €", "Vergleichswert über Portfolios und Jahre"],
-      ["Datenqualität", nf2.format(t.weightedScore), "von 5", "volumengewichtet, 1 = beste"],
-      ["Datenabdeckung", pct(t.dataCoverage), "", "Volumen mit Unternehmensdaten (Score 1–3)"],
-      ["Top-5-Konzentration", pct(t.top5Share), "", "Anteil der 5 größten Emittenten"],
+      [t("Finanzierte Emissionen", "Financed emissions"), nf0.format(tot.financed), "t CO₂e", `${t("aus", "from")} ${mio(tot.outstanding)} ${t("ausstehendem Betrag", "outstanding")}`],
+      [t("Emissionsintensität", "Emission intensity"), nf0.format(tot.intensity), t("t CO₂e / Mio. €", "t CO₂e / EUR m"), t("vergleichbar über Portfolios und Jahre", "comparable across portfolios and years")],
+      [t("Datenqualität", "Data quality"), nf2.format(tot.weightedScore), t("von 5", "of 5"), t("volumengewichtet, 1 = beste", "lending-weighted, 1 = best")],
+      [t("Datenabdeckung", "Data coverage"), pct(tot.dataCoverage), "", t("Volumen mit Unternehmensdaten (Score 1–3)", "lending with company data (score 1–3)")],
+      [t("Top-5-Konzentration", "Top 5 concentration"), pct(tot.top5Share), "", t("Anteil der 5 größten Emittenten", "share of the 5 largest emitters")],
     ].map(([l, v, u, nn]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v} <span class="unit">${u}</span></div><div class="note">${nn}</div></div>`).join("");
 
     // Branchen
@@ -233,51 +263,52 @@
     const rest = p.sectors.slice(8);
     if (rest.length) secs.push(rest.reduce((a, s) => ({ ...a, outstanding: a.outstanding + s.outstanding, financed: a.financed + s.financed,
       shareOutstanding: a.shareOutstanding + s.shareOutstanding, shareFinanced: a.shareFinanced + s.shareFinanced, count: a.count + s.count }),
-      { name: "Übrige Branchen", outstanding: 0, financed: 0, shareOutstanding: 0, shareFinanced: 0, count: 0 }));
+      { name: t("Übrige Branchen", "Other sectors"), outstanding: 0, financed: 0, shareOutstanding: 0, shareFinanced: 0, count: 0 }));
     const maxShare = Math.max(...secs.flatMap((s) => [s.shareOutstanding, s.shareFinanced]));
     const axisMax = Math.min(1, Math.ceil(maxShare * 10) / 10) || 0.1;
     $("sectorBars").innerHTML = secs.map((s) => {
+      const nm = s.key ? sectorName(s.key) : s.name;
       const intensity = s.outstanding ? s.financed / (s.outstanding / 1e6) : 0;
-      const tipHtml = `<b>${esc(s.name)}</b>${s.count} Position(en)<br>Volumen: ${mio(s.outstanding)} (${pct(s.shareOutstanding)})<br>Finanzierte Emissionen: ${nf0.format(s.financed)} t (${pct(s.shareFinanced)})<br>Intensität: ${nf0.format(intensity)} t / Mio. €`;
-      return `<div class="cat">${esc(s.name)}</div><div class="track" data-tip="${esc(tipHtml)}">
+      const tipHtml = `<b>${esc(nm)}</b>${s.count} ${t("Position(en)", "position(s)")}<br>${t("Volumen", "Lending")}: ${mio(s.outstanding)} (${pct(s.shareOutstanding)})<br>${t("Finanzierte Emissionen", "Financed emissions")}: ${nf0.format(s.financed)} t (${pct(s.shareFinanced)})<br>${t("Intensität", "Intensity")}: ${nf0.format(intensity)} ${t("t / Mio. €", "t / EUR m")}`;
+      return `<div class="cat">${esc(nm)}</div><div class="track" data-tip="${esc(tipHtml)}">
         <div class="bar-row"><div class="bar" style="width:${(s.shareOutstanding / axisMax) * 100}%;background:var(--series-1)"></div><span class="bar-val">${pct(s.shareOutstanding)}</span></div>
         <div class="bar-row"><div class="bar" style="width:${(s.shareFinanced / axisMax) * 100}%;background:var(--series-2)"></div><span class="bar-val">${pct(s.shareFinanced)}</span></div></div>`;
     }).join("");
     $("sectorTicks").innerHTML = [0, 0.25, 0.5, 0.75, 1].map((f) => `<span>${nf0.format(axisMax * f * 100)}</span>`).join("");
 
     // Datenqualität
-    const total = t.outstanding;
+    const total = tot.outstanding;
     $("qualityStack").setAttribute("aria-label", p.byScore.map((q) => `Score ${q.score}: ${pct(q.outstanding / total)}`).join(", "));
     $("qualityStack").innerHTML = p.byScore.filter((q) => q.outstanding > 0).map((q) => {
       const share = q.outstanding / total;
-      const tipHtml = `<b>Score ${q.score}</b>${esc(PCAF.METHODS[q.score])}<br>${q.count} Position(en), ${mio(q.outstanding)} (${pct(share)})<br>${nf0.format(q.financed)} t CO₂e`;
+      const tipHtml = `<b>Score ${q.score}</b>${esc(METHODS[q.score])}<br>${q.count} ${t("Position(en)", "position(s)")}, ${mio(q.outstanding)} (${pct(share)})<br>${nf0.format(q.financed)} t CO₂e`;
       return `<div class="seg" style="flex:${share};background:var(--q${q.score});color:${q.score <= 3 ? "#fff" : "#0b1f42"}" data-tip="${esc(tipHtml)}">${share > 0.06 ? q.score : ""}</div>`;
     }).join("");
     $("qualityLegend").innerHTML = p.byScore.map((q) =>
-      `<div class="qrow"><i style="background:var(--q${q.score})"></i><span>Score ${q.score}: ${esc(PCAF.METHODS[q.score].replace(/ \(Option.*\)/, ""))}</span><span class="n">${pct(q.outstanding / total)}</span></div>`).join("");
+      `<div class="qrow"><i style="background:var(--q${q.score})"></i><span>Score ${q.score}: ${esc(METHODS[q.score].replace(/ \((Option|option).*\)/, ""))}</span><span class="n">${pct(q.outstanding / total)}</span></div>`).join("");
 
     // Offenlegung
     const acRows = p.byAssetClass.map((a) => `<tr><td>${esc(a.name)}</td><td class="num">${a.count}</td><td class="num">${mio(a.outstanding)}</td><td class="num">${nf0.format(a.financed)}</td><td class="num">${nf0.format(a.intensity)}</td><td class="num">${nf2.format(a.weightedScore)}</td></tr>`).join("");
-    $("discTable").innerHTML = `<tr><th>Anlageklasse</th><th class="num">Positionen</th><th class="num">Ausstehend</th><th class="num">Finanzierte Emissionen (t CO₂e)</th><th class="num">Intensität (t / Mio. €)</th><th class="num">Datenqualität</th></tr>` + acRows +
-      `<tr style="font-weight:700"><td>Gesamt</td><td class="num">${t.count}</td><td class="num">${mio(t.outstanding)}</td><td class="num">${nf0.format(t.financed)}</td><td class="num">${nf0.format(t.intensity)}</td><td class="num">${nf2.format(t.weightedScore)}</td></tr>`;
+    $("discTable").innerHTML = `<tr><th>${t("Anlageklasse", "Asset class")}</th><th class="num">${t("Positionen", "Positions")}</th><th class="num">${t("Ausstehend", "Outstanding")}</th><th class="num">${t("Finanzierte Emissionen (t CO₂e)", "Financed emissions (t CO₂e)")}</th><th class="num">${t("Intensität (t / Mio. €)", "Intensity (t / EUR m)")}</th><th class="num">${t("Datenqualität", "Data quality")}</th></tr>` + acRows +
+      `<tr style="font-weight:700"><td>${t("Gesamt", "Total")}</td><td class="num">${tot.count}</td><td class="num">${mio(tot.outstanding)}</td><td class="num">${nf0.format(tot.financed)}</td><td class="num">${nf0.format(tot.intensity)}</td><td class="num">${nf2.format(tot.weightedScore)}</td></tr>`;
 
     // Engagement
     const e = p.engagement;
     $("engageNVal").textContent = n;
     $("lever").innerHTML = e.loans.length
-      ? `<div><b>${nf2.format(t.weightedScore)} → ${nf2.format(e.scenarioScore)}</b><span>Datenqualität, wenn diese ${e.loans.length} Kunden eigene Emissionsdaten liefern</span></div>` +
-        `<div><b>${pct(e.financedShare)}</b><span>ihr Anteil an den finanzierten Emissionen</span></div>` +
-        `<div><b>${e.loans.length}</b><span>von ${t.count} Kunden – ein überschaubares Gesprächsprogramm</span></div>`
-      : `<div><b>–</b><span>Alle Positionen beruhen bereits auf berichteten oder Energiedaten.</span></div>`;
-    $("engageTable").innerHTML = `<tr><th>#</th><th>Kunde</th><th>Branche</th><th class="num">Ausstehend</th><th class="num">Finanzierte Emissionen</th><th class="num">Anteil</th><th class="num">Score</th></tr>` +
-      e.loans.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(l.name)}</td><td>${esc(l.sectorName)}</td><td class="num">${mio(l.outstanding)}</td><td class="num">${nf0.format(l.financed)} t</td><td class="num">${pct(l.financed / t.financed)}</td><td class="num">${pill(l.score)}</td></tr>`).join("");
+      ? `<div><b>${nf2.format(tot.weightedScore)} → ${nf2.format(e.scenarioScore)}</b><span>${t(`Datenqualität, wenn diese ${e.loans.length} Kunden eigene Emissionsdaten liefern`, `data quality if these ${e.loans.length} clients provide their own emission data`)}</span></div>` +
+        `<div><b>${pct(e.financedShare)}</b><span>${t("ihr Anteil an den finanzierten Emissionen", "their share of financed emissions")}</span></div>` +
+        `<div><b>${e.loans.length}</b><span>${t(`von ${tot.count} Kunden – ein überschaubares Gesprächsprogramm`, `of ${tot.count} clients: a manageable programme of conversations`)}</span></div>`
+      : `<div><b>–</b><span>${t("Alle Positionen beruhen bereits auf berichteten oder Energiedaten.", "All positions are already based on reported or energy data.")}</span></div>`;
+    $("engageTable").innerHTML = `<tr><th>#</th><th>${t("Kunde", "Client")}</th><th>${t("Branche", "Sector")}</th><th class="num">${t("Ausstehend", "Outstanding")}</th><th class="num">${t("Finanzierte Emissionen", "Financed emissions")}</th><th class="num">${t("Anteil", "Share")}</th><th class="num">Score</th></tr>` +
+      e.loans.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(l.name)}</td><td>${esc(l.sectorName)}</td><td class="num">${mio(l.outstanding)}</td><td class="num">${nf0.format(l.financed)} t</td><td class="num">${pct(l.financed / tot.financed)}</td><td class="num">${pill(l.score)}</td></tr>`).join("");
 
     renderLoans();
   }
 
   const COLS = [
-    ["id", "ID"], ["name", "Kunde"], ["sectorName", "Branche"], ["outstanding", "Ausstehend", true], ["af", "Zurechnung", true],
-    ["companyEmissions", "Emissionen Firma", true], ["financed", "Finanziert", true], ["score", "Score", true], ["method", "Methode / Hinweise"],
+    ["id", "ID"], ["name", t("Kunde", "Client")], ["sectorName", t("Branche", "Sector")], ["outstanding", t("Ausstehend", "Outstanding"), true], ["af", t("Zurechnung", "Attribution"), true],
+    ["companyEmissions", t("Emissionen Firma", "Company emissions"), true], ["financed", t("Finanziert", "Financed"), true], ["score", "Score", true], ["method", t("Methode / Hinweise", "Method / notes")],
   ];
   function renderLoans() {
     const p = current;
@@ -289,7 +320,7 @@
     });
     $("loanTable").innerHTML = `<tr>${COLS.map(([k, l, num]) => `<th class="sortable${num ? " num" : ""}" data-key="${k}" ${sort.key === k ? `data-dir="${sort.dir}"` : ""}>${l}</th>`).join("")}</tr>` +
       loans.map((l) => `<tr><td>${esc(l.id)}</td><td>${esc(l.name)}</td><td>${esc(l.sectorName)}</td><td class="num">${mio(l.outstanding)}</td>` +
-        `<td class="num">${l.af === null ? "–" : nf2.format(l.af * 100) + " %"}</td>` +
+        `<td class="num">${l.af === null ? "–" : nf2.format(l.af * 100) + (EN ? "%" : " %")}</td>` +
         `<td class="num">${l.companyEmissions === null ? "–" : nf0.format(l.companyEmissions) + " t"}</td>` +
         `<td class="num">${nf0.format(l.financed)} t</td><td class="num">${pill(l.score)}</td>` +
         `<td>${esc(l.method)}${l.warnings.length ? `<br><em class="muted">${esc(l.warnings.join("; "))}</em>` : ""}</td></tr>`).join("");
@@ -307,14 +338,22 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  $("factorTable").innerHTML = `<tr><th>nace</th><th>Branche</th><th class="num">t CO₂e je Mio. € Umsatz</th><th class="num">t CO₂e je Mio. € Bilanzsumme</th></tr>` +
-    Object.entries(PCAF.SECTORS).map(([k, s]) => `<tr><td><code>${k}</code></td><td>${esc(s.name)}</td><td class="num">${nf0.format(s.revEF)}</td><td class="num">${nf0.format(PCAF.assetEF(s))}</td></tr>`).join("");
+  $("scoreTable").innerHTML = `<tr><th>Score</th><th>${t("Datenbasis", "Data basis")}</th><th>${t("Berechnung", "Calculation")}</th></tr>` + [
+    [1, t("Berichtete Emissionen, extern geprüft", "Reported emissions, externally verified"), t("Faktor × berichtete t CO₂e", "factor × reported t CO₂e")],
+    [2, t("Berichtete Emissionen, nicht geprüft", "Reported emissions, not verified"), t("Faktor × berichtete t CO₂e", "factor × reported t CO₂e")],
+    [3, t("Energieverbrauch (Strom, Gas, Diesel)", "Energy consumption (electricity, gas, diesel)"), t("Faktor × Verbrauch × Emissionsfaktor", "factor × consumption × emission factor")],
+    [4, t("Umsatz des Kunden", "Client revenue"), t("Faktor × Umsatz × Branchenfaktor je Mio. € Umsatz", "factor × revenue × sector factor per EUR m revenue")],
+    [5, t("Nur ausstehender Betrag und Branche", "Only outstanding amount and sector"), t("Betrag × Branchenfaktor je Mio. € Bilanzsumme", "amount × sector factor per EUR m total assets")],
+  ].map(([s, a, b]) => `<tr><td>${pill(s)}</td><td>${a}</td><td>${b}</td></tr>`).join("");
+
+  $("factorTable").innerHTML = `<tr><th>nace</th><th>${t("Branche", "Sector")}</th><th class="num">${t("t CO₂e je Mio. € Umsatz", "t CO₂e per EUR m revenue")}</th><th class="num">${t("t CO₂e je Mio. € Bilanzsumme", "t CO₂e per EUR m total assets")}</th></tr>` +
+    Object.entries(PCAF.SECTORS).map(([k, s]) => `<tr><td><code>${k}</code></td><td>${esc(sectorName(k))}</td><td class="num">${nf0.format(s.revEF)}</td><td class="num">${nf0.format(PCAF.assetEF(s))}</td></tr>`).join("");
 
   ["fClass", "fSector"].forEach((id) => $(id).addEventListener("change", render));
   $("fSearch").addEventListener("input", render);
   $("engageN").addEventListener("input", render);
   $("btnClear").onclick = () => { $("fClass").value = ""; $("fSector").value = ""; $("fSearch").value = ""; render(); };
-  $("btnSample").onclick = () => load(PCAF.samplePortfolio(), "Beispielportfolio (fiktiv)");
+  $("btnSample").onclick = () => load(PCAF.samplePortfolio(), SAMPLE_LABEL);
   $("btnTemplate").onclick = () => download("pcaf-vorlage.csv", PCAF.toCSV(PCAF.samplePortfolio(10, 7), PCAF.COLUMNS));
   $("btnPrint").onclick = () => window.print();
   $("btnExport").onclick = () => {
@@ -325,7 +364,7 @@
   };
   $("fileInput").onchange = (ev) => {
     const f = ev.target.files[0]; if (!f) return;
-    f.text().then((txt) => load(PCAF.parseCSV(txt), `Datei: ${f.name}`));
+    f.text().then((txt) => load(PCAF.parseCSV(txt), `${t("Datei", "File")}: ${f.name}`));
     ev.target.value = "";
   };
 
@@ -333,18 +372,18 @@
   function showIntake() {
     const rows = JSON.parse(localStorage.getItem("pcafIntake") || "[]");
     if (!rows.length) { $("intake").innerHTML = ""; return; }
-    $("intake").innerHTML = `<div class="note-box no-print" style="margin-bottom:16px"><strong>${rows.length} Position(en) aus der Datenaufnahme:</strong> ${rows.map((r) => esc(r.kreditnehmer)).join(", ")}.
-      <button class="btn small primary" id="btnIntakeAdd">Zum Beispielportfolio hinzufügen</button> <button class="btn small ghost" id="btnIntakeDrop">Verwerfen</button></div>`;
+    $("intake").innerHTML = `<div class="note-box no-print" style="margin-bottom:16px"><strong>${rows.length} ${t("Position(en) aus der Datenaufnahme:", "position(s) from the data intake:")}</strong> ${rows.map((r) => esc(clientName(r.kreditnehmer))).join(", ")}.
+      <button class="btn small primary" id="btnIntakeAdd">${t("Zum Beispielportfolio hinzufügen", "Add to example portfolio")}</button> <button class="btn small ghost" id="btnIntakeDrop">${t("Verwerfen", "Discard")}</button></div>`;
     $("btnIntakeAdd").onclick = () => {
-      load([...rows, ...PCAF.samplePortfolio()], "Beispielportfolio (fiktiv) + Datenaufnahme");
+      load([...rows, ...PCAF.samplePortfolio()], SAMPLE_LABEL + t(" + Datenaufnahme", " + data intake"));
       $("fSearch").value = "N-"; render();
-      $("intake").innerHTML = `<div class="note-box no-print" style="margin-bottom:16px">${rows.length} Position(en) aus der Datenaufnahme hinzugefügt und unten gefiltert (Suche „N-“). <button class="btn small ghost" id="btnIntakeDrop2">Aus dem Speicher löschen</button></div>`;
-      $("btnIntakeDrop2").onclick = () => { localStorage.removeItem("pcafIntake"); load(PCAF.samplePortfolio(), "Beispielportfolio (fiktiv)"); showIntake(); };
+      $("intake").innerHTML = `<div class="note-box no-print" style="margin-bottom:16px">${rows.length} ${t("Position(en) aus der Datenaufnahme hinzugefügt und unten gefiltert (Suche „N-“).", "position(s) from the data intake added and filtered below (search “N-”).")} <button class="btn small ghost" id="btnIntakeDrop2">${t("Aus dem Speicher löschen", "Remove from storage")}</button></div>`;
+      $("btnIntakeDrop2").onclick = () => { localStorage.removeItem("pcafIntake"); load(PCAF.samplePortfolio(), SAMPLE_LABEL); showIntake(); };
     };
     $("btnIntakeDrop").onclick = () => { localStorage.removeItem("pcafIntake"); showIntake(); };
   }
 
-  load(PCAF.samplePortfolio(), "Beispielportfolio (fiktiv)");
+  load(PCAF.samplePortfolio(), SAMPLE_LABEL);
   showIntake();
   if (location.hash === "#aufnahme" && $("btnIntakeAdd")) $("btnIntakeAdd").click();
 })();

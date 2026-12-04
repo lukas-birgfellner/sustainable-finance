@@ -142,3 +142,34 @@ code { background: var(--page); padding: 1px 6px; border-radius: 4px; font-size:
   .card, .tile { box-shadow: none; border: 1px solid #ccd6e4; break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* ---------- Sprache ---------- */
+html.l-en [data-l="de"], html.l-de [data-l="en"] { display: none !important; }
+.langsw { margin-left: auto; display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; }
+.langsw button { background: transparent; color: #c9d6ea; border: 0; font: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 11px; cursor: pointer; }
+.langsw button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+.langsw button:hover { color: #fff; }
+.langsw button[aria-pressed="true"]:hover { color: var(--navy); }
+
+/* ---------- Einstieg: Problem, Lösung, drei Schritte ---------- */
+.intro { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 0; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; overflow: hidden; }
+.intro > div { padding: 18px 22px; }
+.intro > div + div { border-left: 1px solid var(--line); }
+.intro .k { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 6px; }
+.intro .k.problem { color: var(--ne); } .intro .k.solution { color: var(--ok); } .intro .k.how { color: var(--brand); }
+.intro p { margin: 0; font-size: 14.5px; }
+.intro ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.intro ol li { counter-increment: s; position: relative; padding-left: 34px; font-size: 14.5px; margin: 0 0 8px; }
+.intro ol li::before { content: counter(s); width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; position: absolute; left: 0; top: 1px; }
+.intro .go { margin-top: 6px; }
+@media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .intro > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+.stepnum { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 13px; font-weight: 800; margin-right: 8px; vertical-align: 1px; }
+.hint { font-size: 13px; color: var(--muted); }
+.flash-target { animation: flashT 1.4s ease-out; }
+@keyframes flashT { 0% { box-shadow: 0 0 0 3px var(--orange); } 100% { box-shadow: var(--shadow); } }
+/* Handy: Marke und Sprachschalter oben, Navigation darunter scrollbar */
+@media (max-width: 720px) {
+  .topbar-in { flex-wrap: wrap; height: auto; padding-top: 10px; row-gap: 6px; }
+  .topbar-in .nav { order: 3; width: 100%; height: 40px; overflow-x: auto; scrollbar-width: none; }
+  .topbar-in .nav a { white-space: nowrap; }
+}

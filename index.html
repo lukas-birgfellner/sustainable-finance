@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sustainable-Finance-Prototypen</title>
+<meta name="title-en" content="Sustainable finance prototypes">
+<script src="shared/i18n.js"></script>
 <link rel="stylesheet" href="shared/theme.css">
 <style>
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
@@ -14,6 +16,10 @@
   a.tool p { color: var(--muted); margin: 0 0 14px; }
   a.tool ul { margin: 0 0 18px; padding-left: 18px; font-size: 14px; }
   a.tool ul li { margin: 3px 0; }
+  a.tool .prob { background: var(--ne-bg); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 12px; color: var(--text); }
+  a.tool .prob b, a.tool .does b { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2px; }
+  a.tool .prob b { color: var(--ne); } a.tool .does b { color: var(--ok); }
+  a.tool .does { font-size: 14px; margin: 0 0 14px; }
   a.tool .go { margin-top: auto; font-weight: 700; color: var(--brand); }
   .why { margin-top: 18px; }
 </style>
@@ -21,20 +27,20 @@
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brandmark" href="./"><span class="dot">SF</span>Sustainable Finance <small>Prototypen</small></a>
+    <a class="brandmark" href="./"><span class="dot">SF</span>Sustainable Finance <small data-en="Prototypes">Prototypen</small></a>
     <nav class="nav">
-      <a href="./" aria-current="page">Übersicht</a>
+      <a href="./" aria-current="page" data-en="Overview">Übersicht</a>
       <a href="policy-check/">Policy-Check</a>
-      <a href="pcaf-demo/">PCAF-Rechner</a>
-      <a href="pcaf-demo/datenaufnahme.html">Datenaufnahme</a>
+      <a href="pcaf-demo/" data-en="PCAF calculator">PCAF-Rechner</a>
+      <a href="pcaf-demo/datenaufnahme.html" data-en="Data intake">Datenaufnahme</a>
     </nav>
   </div>
 </header>
 <section class="hero">
   <div class="hero-in">
-    <div class="eyebrow">Lukas Birgfellner · Demo-Projekte</div>
-    <h1>Richtlinien und Methoden in prüfbare Regeln und Daten übersetzen</h1>
-    <p>Drei Werkzeuge für Responsible Financing und Klimarisiko im Kreditgeschäft: ein regelbasierter Check gegen eine veröffentlichte Finanzierungsrichtlinie, ein Rechner für finanzierte Emissionen nach PCAF und eine Datenaufnahme, die die dafür nötigen Kundendaten aus verstreuten Dokumenten zusammenführt.</p>
+    <div class="eyebrow" data-en="Lukas Birgfellner · demo projects">Lukas Birgfellner · Demo-Projekte</div>
+    <h1 data-en="Three tools for sustainable finance in lending, ready to try in your browser">Drei Werkzeuge für Sustainable Finance im Kreditgeschäft, direkt im Browser ausprobieren</h1>
+    <p data-en="Each tool solves one concrete problem a bank faces with responsible financing and climate disclosure. No login, no installation: open a tool, pick an example, and you see the result straight away.">Jedes Werkzeug löst ein konkretes Problem, das eine Bank bei Responsible Financing und Klima-Offenlegung hat. Kein Login, keine Installation: Werkzeug öffnen, Beispiel wählen, Ergebnis sehen.</p>
   </div>
 </section>
 <main>
@@ -42,47 +48,32 @@
     <a class="tool" href="policy-check/">
       <span class="kicker">Responsible Financing</span>
       <h2>Policy-Check</h2>
-      <p>Prüft einen Kunden oder eine Finanzierung gegen die öffentliche Group Responsible Financing Policy v5.0 der Erste Group.</p>
-      <ul>
-        <li>Ergebnis mit Abschnitt der Richtlinie und nächstem Prozessschritt</li>
-        <li>Nachweis-Checkliste und druckbarer Prüfbericht</li>
-        <li>Meldet Auslegungsbedarf, wo die Richtlinie unbestimmt ist</li>
-        <li>13 Testfälle mit Auswertung über die ganze Richtlinie</li>
-      </ul>
-      <span class="go">Check öffnen →</span>
+      <div class="prob"><b data-en="Problem">Problem</b><span data-en="Is this client or deal allowed under the bank’s financing policy? Answering that means reading dozens of sector rules, and two analysts may answer differently.">Darf die Bank diesen Kunden finanzieren? Dafür müssen Dutzende Sektorregeln gelesen werden, und zwei Analysten antworten womöglich unterschiedlich.</span></div>
+      <div class="does"><b data-en="What it does">Was es macht</b><span data-en="Checks a client against Erste Group’s public Responsible Financing Policy v5.0 and returns the verdict, the section that applies, the next process step and the evidence still missing.">Prüft einen Kunden gegen die öffentliche Responsible Financing Policy v5.0 der Erste Group und liefert Ergebnis, zutreffenden Abschnitt, nächsten Prozessschritt und fehlende Nachweise.</span></div>
+      <span class="go" data-en="Try it: pick the coal power producer →">Ausprobieren: Kohlekraftwerk wählen →</span>
     </a>
     <a class="tool" href="pcaf-demo/">
-      <span class="kicker">Klimarisiko & Offenlegung</span>
-      <h2>PCAF-Rechner</h2>
-      <p>Berechnet die finanzierten Emissionen eines Portfolios aus Unternehmenskrediten, Beteiligungen, Aktien und Anleihen.</p>
-      <ul>
-        <li>Datenqualitäts-Score 1–5 je Position, automatisch gewählt</li>
-        <li>Offenlegung je Anlageklasse nach PCAF</li>
-        <li>Engagement-Liste: mit welchen Kunden zuerst sprechen</li>
-        <li>CSV-Import, Filter, Export; Daten bleiben im Browser</li>
-      </ul>
-      <span class="go">Rechner öffnen →</span>
+      <span class="kicker" data-en="Climate risk &amp; disclosure">Klimarisiko & Offenlegung</span>
+      <h2 data-en="PCAF calculator">PCAF-Rechner</h2>
+      <div class="prob"><b data-en="Problem">Problem</b><span data-en="Banks must disclose the emissions they finance, but most SME clients report none. The total mixes real data with rough estimates, and nobody sees how reliable it is.">Banken müssen ihre finanzierten Emissionen offenlegen, doch die meisten KMU-Kunden berichten keine. Die Summe mischt echte Daten mit groben Schätzungen, und niemand sieht, wie belastbar sie ist.</span></div>
+      <div class="does"><b data-en="What it does">Was es macht</b><span data-en="Calculates financed emissions by PCAF, rates data quality per position (score 1–5) and lists the clients whose real data would improve the result most.">Rechnet finanzierte Emissionen nach PCAF, bewertet die Datenqualität je Position (Score 1–5) und nennt die Kunden, deren echte Daten das Ergebnis am stärksten verbessern.</span></div>
+      <span class="go" data-en="Try it: example portfolio is preloaded →">Ausprobieren: Beispielportfolio ist geladen →</span>
     </a>
     <a class="tool" href="pcaf-demo/datenaufnahme.html">
-      <span class="kicker">Daten für PCAF</span>
-      <h2>Datenaufnahme</h2>
-      <p>Liest Kennzahlen aus verstreuten Kundendokumenten (Kreditakte, Bilanz, Nachhaltigkeitsbericht, Energierechnung) und baut daraus einen prüfbaren PCAF-Datensatz.</p>
-      <ul>
-        <li>Fundstelle mit Zitat zu jedem Wert</li>
-        <li>Widersprüche, Einheiten und Plausibilität geprüft</li>
-        <li>Optional KI-Auslesen; Zitate werden gegen das Dokument geprüft</li>
-        <li>Freigabe durch eine Person, Prüfprotokoll, Übergabe an den Rechner</li>
-      </ul>
-      <span class="go">Datenaufnahme öffnen →</span>
+      <span class="kicker" data-en="Data for PCAF">Daten für PCAF</span>
+      <h2 data-en="Data intake">Datenaufnahme</h2>
+      <div class="prob"><b data-en="Problem">Problem</b><span data-en="The figures PCAF needs sit in annual accounts, energy bills and Excel lists, in mixed units and years. Copying them by hand is slow, error-prone and leaves no trail.">Die Zahlen für PCAF stecken in Jahresabschlüssen, Energierechnungen und Excel-Listen, in gemischten Einheiten und Jahren. Abtippen ist langsam, fehleranfällig und nicht nachvollziehbar.</span></div>
+      <div class="does"><b data-en="What it does">Was es macht</b><span data-en="Reads the figures from the documents, shows the source line for each value, flags conflicts and wrong units, and sends the approved data set to the calculator.">Liest die Kennzahlen aus den Dokumenten, zeigt zu jedem Wert die Fundstelle, meldet Widersprüche und falsche Einheiten und übergibt den freigegebenen Datensatz an den Rechner.</span></div>
+      <span class="go" data-en="Try it: pick a client, approve, hand over →">Ausprobieren: Kunde wählen, freigeben, übergeben →</span>
     </a>
   </div>
   <section class="card why">
-    <h2>Warum regelbasiert</h2>
-    <p class="sub" style="margin:0">Eine Finanzierungsrichtlinie muss für jeden Fall gleich und nachvollziehbar angewendet werden. Deshalb entscheiden und rechnen alle Werkzeuge mit festen, getesteten Regeln. Ein Sprachmodell kommt nur optional beim Auslesen von Dokumenten zum Einsatz, und jede seiner Fundstellen wird gegen den Originaltext geprüft und von einer Person freigegeben. Gebaut wurden sie mit KI-Unterstützung; das Ergebnis jeder Prüfung lässt sich bis zum Abschnitt der Richtlinie bzw. zum Rechenschritt zurückverfolgen.</p>
+    <h2 data-en="Why rule-based">Warum regelbasiert</h2>
+    <p class="sub" style="margin:0" data-en="A financing policy has to be applied the same way in every case, and every result must be traceable. That is why all tools decide and calculate with fixed, tested rules. A language model is only an option for reading documents, and each value it finds is checked against the original text and approved by a person. The tools were built with AI support; every result can be traced back to the policy section or calculation step.">Eine Finanzierungsrichtlinie muss in jedem Fall gleich angewendet werden, und jedes Ergebnis muss nachvollziehbar sein. Deshalb entscheiden und rechnen alle Werkzeuge mit festen, getesteten Regeln. Ein Sprachmodell ist nur beim Auslesen von Dokumenten eine Option, und jede seiner Fundstellen wird gegen den Originaltext geprüft und von einer Person freigegeben. Gebaut wurden die Werkzeuge mit KI-Unterstützung; jedes Ergebnis lässt sich bis zum Abschnitt der Richtlinie bzw. zum Rechenschritt zurückverfolgen.</p>
   </section>
 </main>
 <footer class="sitefoot">
-  <p>Eigenständige Demo-Projekte, nicht mit der Erste Group oder einer anderen Bank verbunden. Keine Rechts- oder Anlageberatung. Alle Kundennamen und Portfoliodaten sind erfunden; die Emissionsfaktoren sind illustrativ.</p>
+  <p data-en="Independent demo projects, not affiliated with Erste Group or any other bank. Not legal or investment advice. All client names and portfolio data are fictitious; emission factors are illustrative.">Eigenständige Demo-Projekte, nicht mit der Erste Group oder einer anderen Bank verbunden. Keine Rechts- oder Anlageberatung. Alle Kundennamen und Portfoliodaten sind erfunden; die Emissionsfaktoren sind illustrativ.</p>
 </footer>
 </body>
 </html>
