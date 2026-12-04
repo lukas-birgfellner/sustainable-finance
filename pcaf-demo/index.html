@@ -52,6 +52,7 @@
       <a href="../">Übersicht</a>
       <a href="../policy-check/">Policy-Check</a>
       <a href="./" aria-current="page">PCAF-Rechner</a>
+      <a href="datenaufnahme.html">Datenaufnahme</a>
     </nav>
   </div>
 </header>
@@ -85,6 +86,7 @@
     </div>
   </section>
 
+  <div id="intake"></div>
   <div id="errors"></div>
   <div class="tiles" id="tiles"></div>
 
@@ -132,7 +134,7 @@
       <tr><th>Score</th><th>Datenbasis</th><th>Berechnung</th></tr>
       <tr><td>1</td><td>Berichtete Emissionen, extern verifiziert</td><td>Faktor × berichtete t CO₂e</td></tr>
       <tr><td>2</td><td>Berichtete Emissionen, nicht verifiziert</td><td>Faktor × berichtete t CO₂e</td></tr>
-      <tr><td>3</td><td>Energieverbrauch (Strom, Gas)</td><td>Faktor × MWh × Emissionsfaktor</td></tr>
+      <tr><td>3</td><td>Energieverbrauch (Strom, Gas, Diesel)</td><td>Faktor × MWh × Emissionsfaktor</td></tr>
       <tr><td>4</td><td>Umsatz des Kunden</td><td>Faktor × Umsatz × Branchenfaktor je Mio. € Umsatz</td></tr>
       <tr><td>5</td><td>Nur ausstehender Betrag und Branche</td><td>Betrag × Branchenfaktor je Mio. € Bilanzsumme</td></tr>
     </table></div>
@@ -140,7 +142,7 @@
     <p><strong>Grenzen:</strong> Die Emissionsfaktoren sind <em>illustrative Werte</em> in der Größenordnung öffentlicher Input-Output-Datenbanken, keine geprüften Werte. In der Praxis kommen sie aus der PCAF-Emissionsfaktor-Datenbank oder EXIOBASE. Scope 3 der Kunden, Projektfinanzierungen, gewerbliche Immobilien und Hypotheken sind nicht abgebildet. Das Beispielportfolio und alle Firmennamen sind erfunden. Alle Berechnungen laufen lokal im Browser; hochgeladene Daten verlassen den Rechner nicht.</p>
     <details>
       <summary>CSV-Format und Branchenfaktoren</summary>
-      <p>Spalten (Semikolon oder Komma, deutsches oder englisches Zahlenformat): <code>id</code>, <code>kreditnehmer</code>, <code>nace</code>, <code>anlageklasse</code> (<code>kredit</code> oder <code>boersennotiert</code>), <code>ausstehend_eur</code>, <code>bilanzsumme_eur</code>, <code>evic_eur</code>, <code>umsatz_eur</code>, <code>emissionen_t</code>, <code>verifiziert</code> (ja/nein), <code>strom_mwh</code>, <code>gas_mwh</code>. Leere Felder sind erlaubt.</p>
+      <p>Spalten (Semikolon oder Komma, deutsches oder englisches Zahlenformat): <code>id</code>, <code>kreditnehmer</code>, <code>nace</code>, <code>anlageklasse</code> (<code>kredit</code> oder <code>boersennotiert</code>), <code>ausstehend_eur</code>, <code>bilanzsumme_eur</code>, <code>evic_eur</code>, <code>umsatz_eur</code>, <code>emissionen_t</code>, <code>verifiziert</code> (ja/nein), <code>strom_mwh</code>, <code>gas_mwh</code>, <code>diesel_l</code> (Liter). Leere Felder sind erlaubt.</p>
       <div class="tablewrap"><table id="factorTable"></table></div>
     </details>
   </section>
@@ -327,7 +329,24 @@
     ev.target.value = "";
   };
 
+  // Übernahme aus der Datenaufnahme (datenaufnahme.html)
+  function showIntake() {
+    const rows = JSON.parse(localStorage.getItem("pcafIntake") || "[]");
+    if (!rows.length) { $("intake").innerHTML = ""; return; }
+    $("intake").innerHTML = `<div class="note-box no-print" style="margin-bottom:16px"><strong>${rows.length} Position(en) aus der Datenaufnahme:</strong> ${rows.map((r) => esc(r.kreditnehmer)).join(", ")}.
+      <button class="btn small primary" id="btnIntakeAdd">Zum Beispielportfolio hinzufügen</button> <button class="btn small ghost" id="btnIntakeDrop">Verwerfen</button></div>`;
+    $("btnIntakeAdd").onclick = () => {
+      load([...rows, ...PCAF.samplePortfolio()], "Beispielportfolio (fiktiv) + Datenaufnahme");
+      $("fSearch").value = "N-"; render();
+      $("intake").innerHTML = `<div class="note-box no-print" style="margin-bottom:16px">${rows.length} Position(en) aus der Datenaufnahme hinzugefügt und unten gefiltert (Suche „N-“). <button class="btn small ghost" id="btnIntakeDrop2">Aus dem Speicher löschen</button></div>`;
+      $("btnIntakeDrop2").onclick = () => { localStorage.removeItem("pcafIntake"); load(PCAF.samplePortfolio(), "Beispielportfolio (fiktiv)"); showIntake(); };
+    };
+    $("btnIntakeDrop").onclick = () => { localStorage.removeItem("pcafIntake"); showIntake(); };
+  }
+
   load(PCAF.samplePortfolio(), "Beispielportfolio (fiktiv)");
+  showIntake();
+  if (location.hash === "#aufnahme" && $("btnIntakeAdd")) $("btnIntakeAdd").click();
 })();
 </script>
 </body>

@@ -33,8 +33,9 @@
     M:   { name: "Freiberufliche Dienstleistungen", revEF: 12, turnover: 1.0 },
   };
 
-  // t CO2e je MWh (illustrativ; Strom standortbasiert für Österreich grob gerundet)
-  const ENERGY_EF = { strom: 0.15, gas: 0.201 };
+  // t CO2e je MWh (illustrativ; Strom standortbasiert für Österreich grob gerundet);
+  // Diesel in t CO2e je Liter (Verbrennung, gerundet)
+  const ENERGY_EF = { strom: 0.15, gas: 0.201, diesel_l: 0.00265 };
 
   const METHODS = {
     1: "Berichtete Emissionen, verifiziert (Option 1a)",
@@ -76,21 +77,22 @@
     const reported = num(raw.emissionen_t);
     const strom = num(raw.strom_mwh);
     const gas = num(raw.gas_mwh);
+    const diesel = num(raw.diesel_l);
     const revenue = num(raw.umsatz_eur);
 
     let score, companyEmissions = null, financed;
     if (af !== null && reported !== null && reported >= 0) {
       score = yes(raw.verifiziert) ? 1 : 2;
       companyEmissions = reported;
-    } else if (af !== null && (strom !== null || gas !== null)) {
+    } else if (af !== null && (strom !== null || gas !== null || diesel !== null)) {
       score = 3;
-      companyEmissions = (strom ?? 0) * ENERGY_EF.strom + (gas ?? 0) * ENERGY_EF.gas;
+      companyEmissions = (strom ?? 0) * ENERGY_EF.strom + (gas ?? 0) * ENERGY_EF.gas + (diesel ?? 0) * ENERGY_EF.diesel_l;
     } else if (af !== null && revenue > 0) {
       score = 4;
       companyEmissions = (revenue / 1e6) * sector.revEF;
     } else {
       score = 5;
-      if (af === null && (reported !== null || strom !== null || gas !== null || revenue > 0)) {
+      if (af === null && (reported !== null || strom !== null || gas !== null || diesel !== null || revenue > 0)) {
         warnings.push(listed ? "EVIC fehlt: bessere Daten nicht nutzbar" : "Bilanzsumme fehlt: bessere Daten nicht nutzbar");
       }
     }
@@ -195,8 +197,8 @@
 
   // ---------- CSV ----------
   const COLUMNS = ["id", "kreditnehmer", "nace", "anlageklasse", "ausstehend_eur", "bilanzsumme_eur",
-    "evic_eur", "umsatz_eur", "emissionen_t", "verifiziert", "strom_mwh", "gas_mwh"];
-  const NUMERIC = new Set(["ausstehend_eur", "bilanzsumme_eur", "evic_eur", "umsatz_eur", "emissionen_t", "strom_mwh", "gas_mwh"]);
+    "evic_eur", "umsatz_eur", "emissionen_t", "verifiziert", "strom_mwh", "gas_mwh", "diesel_l"];
+  const NUMERIC = new Set(["ausstehend_eur", "bilanzsumme_eur", "evic_eur", "umsatz_eur", "emissionen_t", "strom_mwh", "gas_mwh", "diesel_l"]);
 
   function splitLine(line, delim) {
     const out = []; let cur = "", q = false;
