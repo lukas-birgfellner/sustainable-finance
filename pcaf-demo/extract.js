@@ -282,7 +282,7 @@
     if (energyKeys.length && !(merged.scope1_t || merged.scope2_t)) {
       const relevant = ["strom_mwh", "gas_mwh", ...(["H", "F", "A"].includes(v("nace")) ? ["diesel_l"] : [])];
       const missing = relevant.filter((k) => !merged[k]).map(L);
-      if (missing.length) add("info", energyKeys[0], T(`Score 3 rechnet nur mit den gefundenen Energieträgern. Nicht gefunden: ${missing.join(", ")}. Fehlt ein relevanter Träger, sind die Emissionen zu niedrig.`, `Score 3 only uses the energy sources found. Not found: ${missing.join(", ")}. If a relevant source is missing, emissions are too low.`));
+      if (missing.length) add("info", energyKeys[0], T(`Die Berechnung über den Energieverbrauch (Option 2a) nutzt nur die gefundenen Energieträger. Nicht gefunden: ${missing.join(", ")}. Fehlt ein relevanter Träger, sind die Emissionen zu niedrig.`, `The energy-based calculation (option 2a) only uses the energy sources found. Not found: ${missing.join(", ")}. If a relevant source is missing, emissions are too low.`));
     }
     const mwh = (v("strom_mwh") ?? 0) + (v("gas_mwh") ?? 0);
     if (rev > 0 && mwh > 0 && mwh / (rev / 1e6) > 20000) add("pruefen", "strom_mwh", T("Energieverbrauch je Mio. € Umsatz sehr hoch. Einheit prüfen (kWh statt MWh?).", "Energy use per EUR m revenue is very high. Check the unit (kWh instead of MWh?)."));

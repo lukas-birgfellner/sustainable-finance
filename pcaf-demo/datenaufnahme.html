@@ -19,8 +19,9 @@
   .ai.on { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; align-items: end; }
   .ai p { grid-column: 1 / -1; margin: 0; color: var(--muted); }
   .ai input, .ai select { width: 100%; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; align-items: start; }
-  @media (max-width: 980px) { .grid2, .ai.on { grid-template-columns: 1fr; } }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 18px; align-items: start; }
+  .grid2 > section:first-child { position: sticky; top: 12px; }
+  @media (max-width: 980px) { .grid2, .ai.on { grid-template-columns: 1fr; } .grid2 > section:first-child { position: static; } }
   .doctabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .doctabs button { border: 0; background: var(--page); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--text); }
   .doctabs button[aria-selected="true"] { background: var(--brand-soft); color: var(--navy); font-weight: 700; }
@@ -35,7 +36,7 @@
   .custombar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
   table.fields td { vertical-align: top; }
   table.fields td.v { white-space: nowrap; }
-  table.fields input.val { width: 128px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: inherit; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  table.fields input.val { width: 150px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: inherit; font-size: 13.5px; font-variant-numeric: tabular-nums; }
   table.fields input.val:focus { border-color: var(--brand); outline: none; }
   table.fields tr.missing td { color: var(--muted); }
   table.fields .src { font-size: 12.5px; color: var(--muted); cursor: pointer; }
@@ -68,7 +69,7 @@
     <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small data-en="Prototypes">Prototypen</small></a>
     <nav class="nav">
       <a href="../" data-en="Overview">Übersicht</a>
-      <a href="../policy-check/">Policy-Check</a>
+      <a href="../policy-check/" data-en="Policy Check">Policy-Check</a>
       <a href="./" data-en="PCAF calculator">PCAF-Rechner</a>
       <a href="datenaufnahme.html" aria-current="page" data-en="Data intake">Datenaufnahme</a>
     </nav>

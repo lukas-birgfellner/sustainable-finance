@@ -52,7 +52,7 @@
     <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small data-en="Prototypes">Prototypen</small></a>
     <nav class="nav">
       <a href="../" data-en="Overview">Übersicht</a>
-      <a href="../policy-check/">Policy-Check</a>
+      <a href="../policy-check/" data-en="Policy Check">Policy-Check</a>
       <a href="./" aria-current="page" data-en="PCAF calculator">PCAF-Rechner</a>
       <a href="datenaufnahme.html" data-en="Data intake">Datenaufnahme</a>
     </nav>
@@ -319,7 +319,7 @@
       return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "de", { numeric: true })) * dir;
     });
     $("loanTable").innerHTML = `<tr>${COLS.map(([k, l, num]) => `<th class="sortable${num ? " num" : ""}" data-key="${k}" ${sort.key === k ? `data-dir="${sort.dir}"` : ""}>${l}</th>`).join("")}</tr>` +
-      loans.map((l) => `<tr><td>${esc(l.id)}</td><td>${esc(l.name)}</td><td>${esc(l.sectorName)}</td><td class="num">${mio(l.outstanding)}</td>` +
+      loans.map((l) => `<tr><td style="white-space:nowrap">${esc(l.id)}</td><td>${esc(l.name)}</td><td>${esc(l.sectorName)}</td><td class="num">${mio(l.outstanding)}</td>` +
         `<td class="num">${l.af === null ? "–" : nf2.format(l.af * 100) + (EN ? "%" : " %")}</td>` +
         `<td class="num">${l.companyEmissions === null ? "–" : nf0.format(l.companyEmissions) + " t"}</td>` +
         `<td class="num">${nf0.format(l.financed)} t</td><td class="num">${pill(l.score)}</td>` +
@@ -338,13 +338,14 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  $("scoreTable").innerHTML = `<tr><th>Score</th><th>${t("Datenbasis", "Data basis")}</th><th>${t("Berechnung", "Calculation")}</th></tr>` + [
-    [1, t("Berichtete Emissionen, extern geprüft", "Reported emissions, externally verified"), t("Faktor × berichtete t CO₂e", "factor × reported t CO₂e")],
-    [2, t("Berichtete Emissionen, nicht geprüft", "Reported emissions, not verified"), t("Faktor × berichtete t CO₂e", "factor × reported t CO₂e")],
-    [3, t("Energieverbrauch (Strom, Gas, Diesel)", "Energy consumption (electricity, gas, diesel)"), t("Faktor × Verbrauch × Emissionsfaktor", "factor × consumption × emission factor")],
-    [4, t("Umsatz des Kunden", "Client revenue"), t("Faktor × Umsatz × Branchenfaktor je Mio. € Umsatz", "factor × revenue × sector factor per EUR m revenue")],
-    [5, t("Nur ausstehender Betrag und Branche", "Only outstanding amount and sector"), t("Betrag × Branchenfaktor je Mio. € Bilanzsumme", "amount × sector factor per EUR m total assets")],
-  ].map(([s, a, b]) => `<tr><td>${pill(s)}</td><td>${a}</td><td>${b}</td></tr>`).join("");
+  $("scoreTable").innerHTML = `<tr><th>Score</th><th>${t("PCAF-Option", "PCAF option")}</th><th>${t("Datenbasis", "Data basis")}</th><th>${t("Berechnung", "Calculation")}</th></tr>` + [
+    [1, "1a", t("Berichtete Emissionen, extern geprüft", "Reported emissions, externally verified"), t("Faktor × berichtete t CO₂e", "factor × reported t CO₂e")],
+    [2, "1b", t("Berichtete Emissionen, nicht geprüft", "Reported emissions, not verified"), t("Faktor × berichtete t CO₂e", "factor × reported t CO₂e")],
+    [2, "2a", t("Energieverbrauch (Strom, Gas, Diesel)", "Energy consumption (electricity, gas, diesel)"), t("Faktor × Verbrauch × Emissionsfaktor", "factor × consumption × emission factor")],
+    [3, "2b", t("Produktionsmengen (z. B. t Zement)", "Production volumes (e.g. t of cement)"), t("in diesem Prototyp nicht abgebildet", "not covered in this prototype")],
+    [4, "3a", t("Umsatz des Kunden", "Client revenue"), t("Faktor × Umsatz × Branchenfaktor je Mio. € Umsatz", "factor × revenue × sector factor per EUR m revenue")],
+    [5, "3b", t("Nur ausstehender Betrag und Branche", "Only outstanding amount and sector"), t("Betrag × Branchenfaktor je Mio. € Bilanzsumme", "amount × sector factor per EUR m total assets")],
+  ].map(([s, o, a, b]) => `<tr><td>${pill(s)}</td><td>${o}</td><td>${a}</td><td>${b}</td></tr>`).join("");
 
   $("factorTable").innerHTML = `<tr><th>nace</th><th>${t("Branche", "Sector")}</th><th class="num">${t("t CO₂e je Mio. € Umsatz", "t CO₂e per EUR m revenue")}</th><th class="num">${t("t CO₂e je Mio. € Bilanzsumme", "t CO₂e per EUR m total assets")}</th></tr>` +
     Object.entries(PCAF.SECTORS).map(([k, s]) => `<tr><td><code>${k}</code></td><td>${esc(sectorName(k))}</td><td class="num">${nf0.format(s.revEF)}</td><td class="num">${nf0.format(PCAF.assetEF(s))}</td></tr>`).join("");

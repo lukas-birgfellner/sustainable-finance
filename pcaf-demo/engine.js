@@ -37,19 +37,29 @@
   // Diesel in t CO2e je Liter (Verbrennung, gerundet)
   const ENERGY_EF = { strom: 0.15, gas: 0.201, diesel_l: 0.00265 };
 
-  const METHODS_EN = {
-    1: "Reported emissions, verified (option 1a)",
-    2: "Reported emissions, unverified (option 1b)",
-    3: "Energy consumption × factor (option 2a)",
-    4: "Revenue × sector factor (option 3a)",
-    5: "Outstanding amount × asset-based sector factor (option 3b)",
+  // Datenqualität nach PCAF Teil A (Unternehmenskredite, Aktien, Anleihen):
+  // Score 1 = Option 1a, Score 2 = Option 1b oder 2a, Score 3 = Option 2b, Score 4 = Option 3a, Score 5 = Option 3b/3c.
+  const OPTIONS = {
+    "1a": { score: 1, de: "Berichtete Emissionen, verifiziert (Option 1a)", en: "Reported emissions, verified (option 1a)" },
+    "1b": { score: 2, de: "Berichtete Emissionen, nicht verifiziert (Option 1b)", en: "Reported emissions, unverified (option 1b)" },
+    "2a": { score: 2, de: "Energieverbrauch × Emissionsfaktor (Option 2a)", en: "Energy consumption × emission factor (option 2a)" },
+    "3a": { score: 4, de: "Umsatz × Branchenfaktor (Option 3a)", en: "Revenue × sector factor (option 3a)" },
+    "3b": { score: 5, de: "Kreditbetrag × Branchenfaktor je Bilanzsumme (Option 3b)", en: "Outstanding amount × sector factor per total assets (option 3b)" },
   };
+  // Kurzbeschreibung je Score (Legende, Tooltips)
   const METHODS = {
-    1: "Berichtete Emissionen, verifiziert (Option 1a)",
-    2: "Berichtete Emissionen, nicht verifiziert (Option 1b)",
-    3: "Energieverbrauch × Faktor (Option 2a)",
-    4: "Umsatz × Branchenfaktor (Option 3a)",
-    5: "Kreditbetrag × vermögensbasierter Branchenfaktor (Option 3b)",
+    1: "Berichtete Emissionen, verifiziert",
+    2: "Berichtete Emissionen (nicht verifiziert) oder Energieverbrauch",
+    3: "Produktionsmengen × Faktor (hier nicht abgebildet)",
+    4: "Umsatz × Branchenfaktor",
+    5: "Kreditbetrag × Branchenfaktor",
+  };
+  const METHODS_EN = {
+    1: "Reported emissions, verified",
+    2: "Reported emissions (unverified) or energy consumption",
+    3: "Production volumes × factor (not covered here)",
+    4: "Revenue × sector factor",
+    5: "Outstanding amount × sector factor",
   };
 
   const num = (v) => {
@@ -88,24 +98,25 @@
     const diesel = num(raw.diesel_l);
     const revenue = num(raw.umsatz_eur);
 
-    let score, companyEmissions = null, financed;
+    let option, companyEmissions = null, financed;
     if (af !== null && reported !== null && reported >= 0) {
-      score = yes(raw.verifiziert) ? 1 : 2;
+      option = yes(raw.verifiziert) ? "1a" : "1b";
       companyEmissions = reported;
     } else if (af !== null && (strom !== null || gas !== null || diesel !== null)) {
-      score = 3;
+      option = "2a";
       companyEmissions = (strom ?? 0) * ENERGY_EF.strom + (gas ?? 0) * ENERGY_EF.gas + (diesel ?? 0) * ENERGY_EF.diesel_l;
     } else if (af !== null && revenue > 0) {
-      score = 4;
+      option = "3a";
       companyEmissions = (revenue / 1e6) * sector.revEF;
     } else {
-      score = 5;
+      option = "3b";
       if (af === null && (reported !== null || strom !== null || gas !== null || diesel !== null || revenue > 0)) {
         warnings.push(listed ? T("EVIC fehlt: bessere Daten nicht nutzbar", "EVIC missing: better data cannot be used") : T("Bilanzsumme fehlt: bessere Daten nicht nutzbar", "Total assets missing: better data cannot be used"));
       }
     }
 
-    if (score === 5) {
+    const score = OPTIONS[option].score;
+    if (option === "3b") {
       financed = (outstanding / 1e6) * assetEF(sector);
       if (af !== null) companyEmissions = (denominator / 1e6) * assetEF(sector);
     } else {
@@ -114,8 +125,8 @@
 
     return {
       ok: true, id, name, sectorKey, sectorName: lang === "en" ? sector.name_en : sector.name, listed,
-      outstanding, af, companyEmissions, financed, score,
-      method: (lang === "en" ? METHODS_EN : METHODS)[score], warnings,
+      outstanding, af, companyEmissions, financed, score, option,
+      method: OPTIONS[option][lang === "en" ? "en" : "de"], warnings,
     };
   }
 
@@ -160,7 +171,7 @@
     const estimated = loans.filter((l) => l.score >= 4).sort((a, b) => b.financed - a.financed);
     const engage = estimated.slice(0, engageTop);
     const engageIds = new Set(engage.map((l) => l.id));
-    // Szenario: diese Kreditnehmer liefern berichtete (unverifizierte) Daten -> Score 2
+    // Szenario: diese Kreditnehmer liefern berichtete (unverifizierte) Daten oder Energiedaten -> Score 2
     const scenarioScore = totalOutstanding
       ? sum(loans, (l) => (engageIds.has(l.id) ? 2 : l.score) * l.outstanding) / totalOutstanding
       : null;
@@ -327,5 +338,5 @@
     return rows;
   }
 
-  return { SECTORS, ENERGY_EF, METHODS, METHODS_EN, COLUMNS, calcLoan, calcPortfolio, parseCSV, toCSV, samplePortfolio, assetEF };
+  return { SECTORS, ENERGY_EF, OPTIONS, METHODS, METHODS_EN, COLUMNS, calcLoan, calcPortfolio, parseCSV, toCSV, samplePortfolio, assetEF };
 });

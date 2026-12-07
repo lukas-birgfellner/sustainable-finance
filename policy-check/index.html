@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Policy-Check · Prototyp</title>
-<meta name="title-en" content="Policy check · prototype">
+<meta name="title-en" content="Policy Check · Prototype">
 <script src="../shared/i18n.js"></script>
 <link rel="stylesheet" href="../shared/theme.css">
 <style>
@@ -12,7 +12,7 @@
   .picker button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; text-align: left; }
   .picker button:hover { border-color: var(--brand); color: var(--brand); }
   .picker button.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .layout { display: grid; grid-template-columns: 440px 1fr; gap: 18px; align-items: start; }
+  .layout { display: grid; grid-template-columns: 500px 1fr; gap: 18px; align-items: start; }
   @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
   .sticky { position: sticky; top: 16px; }
   @media (max-width: 960px) { .sticky { position: static; } }
@@ -26,7 +26,7 @@
   .sec-block .badge { margin-left: auto; background: var(--brand-soft); color: var(--brand); border-radius: 999px; font-size: 12px; padding: 1px 9px; font-weight: 700; }
   .sec-block .badge:empty { display: none; }
   .fields { padding: 2px 14px 12px; }
-  .f { display: grid; grid-template-columns: 1fr 150px; gap: 10px; align-items: center; padding: 4px 0; }
+  .f { display: grid; grid-template-columns: 1fr 200px; gap: 10px; align-items: center; padding: 4px 0; }
   .f.cb { grid-template-columns: 18px 1fr; gap: 10px; }
   .f label { font-size: 14px; }
 
@@ -69,7 +69,7 @@
     <a class="brandmark" href="../"><span class="dot">SF</span>Sustainable Finance <small data-en="Prototypes">Prototypen</small></a>
     <nav class="nav">
       <a href="../" data-en="Overview">Übersicht</a>
-      <a href="./" aria-current="page">Policy-Check</a>
+      <a href="./" aria-current="page" data-en="Policy Check">Policy-Check</a>
       <a href="../pcaf-demo/" data-en="PCAF calculator">PCAF-Rechner</a>
       <a href="../pcaf-demo/datenaufnahme.html" data-en="Data intake">Datenaufnahme</a>
     </nav>
@@ -98,7 +98,7 @@
       <ol>
         <li data-en="Pick an example client below, e.g. the coal power producer.">Unten einen Beispielkunden wählen, z. B. den Kohleverstromer.</li>
         <li data-en="Read the result on the right: verdict, next step, missing evidence.">Rechts das Ergebnis lesen: Urteil, nächster Schritt, fehlende Nachweise.</li>
-        <li data-en="Change any answer on the left (e.g. tick “phase-out by 2030”) and watch the result update.">Links eine Angabe ändern (z. B. „Ausstieg bis 2030“ anhaken) und zusehen, wie sich das Ergebnis ändert.</li>
+        <li data-en="Change an answer on the left, e.g. untick “Extension granted” in the coal section: the result switches to “Not eligible”.">Links eine Angabe ändern, z. B. im Bereich Kohle das Häkchen bei „Verlängerung gewährt“ entfernen: Das Ergebnis springt auf „Nicht förderfähig“.</li>
       </ol>
     </div>
   </div>

@@ -194,6 +194,7 @@
       else if (c.transitionsplan_2025 && c.ausstieg_2030) add("COND", "5.5", "Bestandskunde mit glaubwürdigem Transitionsplan (eingereicht bis Ende 2025) und Kohleausstieg bis 2030.", "Existing client with a credible transition plan (submitted by end of 2025) and coal phase-out by 2030.");
       else if (c.verlaengerung) {
         add("COND", "5.5", "Bestandskunde mit gewährter Verlängerung gemäß Entscheidungsraster 5.5.1, abgestimmt mit dem NECP des Landes.", "Existing client with an extension granted under decision grid 5.5.1, aligned with the country’s NECP.");
+        need("Dokumentierte Verlängerungsentscheidung nach dem Raster 5.5.1 (5.5)", "Documented extension decision under decision grid 5.5.1 (5.5)");
         vague("5.5.1", ["Entscheidungsraster für die Verlängerung", "Decision grid for the extension"], "Die Richtlinie verweist auf Kapitel 5.5.1. Das Kapitel existiert in der öffentlichen Fassung nicht (auch nicht im Inhaltsverzeichnis).", "The policy refers to chapter 5.5.1, which does not exist in the public version (not even in the table of contents).");
       } else add("NE", "5.5", "Bestandskunde ohne Transitionsplan mit Ausstieg 2030 und ohne gewährte Verlängerung.", "Existing client without a transition plan with 2030 phase-out and without a granted extension.");
       need("Kohle-Transitionsplan mit Ausstiegsdatum, abgestimmt auf den NECP (5.5)", "Coal transition plan with phase-out date, aligned with the NECP (5.5)");
@@ -364,7 +365,7 @@
   const CASES = [
     { id: "kohle_bestand", titel: "Kohlekraftwerksbetreiber, Bestandskunde mit Transitionsplan", title_en: "Coal power operator, existing client with transition plan",
       input: { kunde: "Fernwärme Nord AG (fiktiv)", anteil_kohle_strom: 40, transitionsplan_2025: true, ausstieg_2030: true, laufzeit_bis: 2030, betrag_eur: 25e6 } },
-    { id: "kohle_verlaengerung", titel: "Kohleverstromer will Verlängerung über 2030 hinaus", title_en: "Coal power producer wants an extension beyond 2030",
+    { id: "kohle_verlaengerung", titel: "Kohleverstromer mit Verlängerung über 2030 hinaus", title_en: "Coal power producer with an extension beyond 2030",
       input: { kunde: "Energie Süd AG (fiktiv)", anteil_kohle_strom: 55, transitionsplan_2025: true, verlaengerung: true, laufzeit_bis: 2034, betrag_eur: 40e6 } },
     { id: "kohle_neukunde_klein", titel: "Neukunde mit 3 % Kohleumsatz", title_en: "New client with 3% coal revenue",
       input: { kunde: "Industriegruppe Ost (fiktiv)", neukunde: true, anteil_kohle_strom: 3, betrag_eur: 15e6 } },
